@@ -1,0 +1,20 @@
+{
+  "description": "Retrieval golden set. Each query should surface a passage from expected_chapter (within tolerance +/- 1 chapter) among the top k hits.",
+  "cases": [
+    {"query": "the old captain arrives at the inn with his sea-chest", "expected_chapter": 1},
+    {"query": "Black Dog confronts the captain and they fight with cutlasses", "expected_chapter": 2},
+    {"query": "the blind man delivers the black spot", "expected_chapter": 3},
+    {"query": "Jim and his mother open the dead captain's sea-chest", "expected_chapter": 4},
+    {"query": "Blind Pew is trampled to death by horses", "expected_chapter": 5},
+    {"query": "the squire and doctor examine Flint's map of the island", "expected_chapter": 6},
+    {"query": "Jim travels to Bristol to join the ship's crew", "expected_chapter": 7},
+    {"query": "Jim first meets the one-legged sea cook at the Spy-glass tavern", "expected_chapter": 8},
+    {"query": "Captain Smollett says he does not like the cruise or the crew", "expected_chapter": 9},
+    {"query": "Jim hides in the apple barrel and overhears the mutiny plot", "expected_chapter": 11},
+    {"query": "the council of war after discovering the planned mutiny", "expected_chapter": 12},
+    {"query": "Jim meets the marooned man Ben Gunn on the island", "expected_chapter": 15},
+    {"query": "Israel Hands and Jim struggle aboard the ship, dirk thrown", "expected_chapter": 26},
+    {"query": "the treasure hunt finds the cache already emptied", "expected_chapter": 32},
+    {"query": "Silver's fate and the division of the treasure at the end", "expected_chapter": 34}
+  ]
+}

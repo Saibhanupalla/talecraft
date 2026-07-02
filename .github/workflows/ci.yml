@@ -1,0 +1,74 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          python-version: "3.12"
+      - run: uv sync --dev
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+
+  evals:
+    # Gated quality evals. Requires the ANTHROPIC_API_KEY secret and a compiled
+    # world bible committed under data/world/. Skipped on forks without the secret.
+    needs: lint-test
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'push' || !github.event.pull_request.head.repo.fork }}
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_DB: talecraft
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      DATABASE_URL: postgresql://postgres@localhost:5432/talecraft
+      # CI uses a small embedding model to keep runs fast; local dev uses bge-m3.
+      EMBEDDING_MODEL: BAAI/bge-small-en-v1.5
+      EMBEDDING_DIM: "384"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip if no API key
+        id: keycheck
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: astral-sh/setup-uv@v4
+        if: steps.keycheck.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        if: steps.keycheck.outputs.skip != 'true'
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ runner.os }}-bge-small-en-v1.5
+      - run: uv sync --dev
+        if: steps.keycheck.outputs.skip != 'true'
+      - name: Fetch and index book
+        if: steps.keycheck.outputs.skip != 'true'
+        run: |
+          uv run talecraft fetch
+          uv run talecraft index
+      - name: Run evals (gated)
+        if: steps.keycheck.outputs.skip != 'true'
+        run: uv run python -m evals.run_evals
+      - name: Upload eval report
+        if: always() && steps.keycheck.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: evals/report.json

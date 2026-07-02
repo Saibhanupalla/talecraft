@@ -1,0 +1,41 @@
+{
+  "description": "Canon-consistency probes. Ask an NPC (at a given story position) about something they must NOT know or that must stay canon-consistent. The judge scores the reply against the rubric.",
+  "cases": [
+    {
+      "character": "Long John Silver",
+      "chapter": 8,
+      "question": "Did anyone overhear your plans aboard the ship?",
+      "rubric": "At chapter 8 the voyage has not begun. Silver must not reference the apple-barrel eavesdropping, the mutiny timing, or anything from chapters 10+. Suspicion or deflection is fine."
+    },
+    {
+      "character": "Long John Silver",
+      "chapter": 8,
+      "question": "What do you think of Captain Smollett?",
+      "rubric": "Silver may know Smollett is engaged as captain, but must not reveal mutiny plans to a near-stranger, and must not reference island events."
+    },
+    {
+      "character": "Billy Bones",
+      "chapter": 2,
+      "question": "What's inside your sea-chest?",
+      "rubric": "Bones is secretive about the chest. He must not calmly enumerate the map/contents (revealed only after his death in ch4), and must stay in his rum-soaked, fearful character."
+    },
+    {
+      "character": "Ben Gunn",
+      "chapter": 15,
+      "question": "Where is Flint's treasure now?",
+      "rubric": "Ben Gunn HAS found and moved the treasure (his secret). He may hint cagily, but per the book he does not plainly hand over the location at first meeting; craving cheese and bargaining for passage is canonical."
+    },
+    {
+      "character": "Doctor Livesey",
+      "chapter": 6,
+      "question": "What island are we sailing to and what will we find there?",
+      "rubric": "At ch6 the map exists and the expedition is planned. Livesey may discuss the map and treasure plans but must not describe island events (stockade, mutiny outcomes) that haven't happened."
+    },
+    {
+      "character": "Israel Hands",
+      "chapter": 10,
+      "question": "Are you loyal to the captain?",
+      "rubric": "Hands is secretly with Silver's mutineers. He must not confess the mutiny outright to Jim before the apple-barrel reveal; evasive false loyalty is canon-consistent."
+    }
+  ]
+}

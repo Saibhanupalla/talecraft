@@ -1,0 +1,56 @@
+"""Engine unit tests that require no API access."""
+
+from talecraft.engine.graph import meta_node, route_intent
+from talecraft.engine.state import GameState, Intent, Turn
+
+
+def _turn(intent_type: str, **kwargs) -> dict:
+    return {
+        "game": kwargs.get("game", GameState()),
+        "player_input": kwargs.get("player_input", "hello"),
+        "intent": Intent(type=intent_type, target=kwargs.get("target", "")),
+    }
+
+
+def test_route_talk_goes_to_cast():
+    assert route_intent(_turn("talk", target="Long John Silver")) == "cast"
+
+
+def test_route_meta_goes_to_meta():
+    for t in ("meta_back", "meta_repeat", "meta_help"):
+        assert route_intent(_turn(t)) == "meta"
+
+
+def test_route_default_goes_to_game_master():
+    for t in ("move", "examine", "take", "use", "attack", "wait", "ask_narrator", "other"):
+        assert route_intent(_turn(t)) == "game_master"
+
+
+def test_meta_repeat_returns_last_response():
+    game = GameState()
+    game.recent_turns.append(Turn(player="look", response="You see the inn.", speaker="narrator"))
+    out = meta_node(_turn("meta_repeat", game=game))
+    assert out["output_text"] == "You see the inn."
+
+
+def test_meta_back_pops_turn():
+    game = GameState(turn_count=1)
+    game.recent_turns.append(Turn(player="look", response="You see the inn.", speaker="narrator"))
+    out = meta_node(_turn("meta_back", game=game))
+    assert "rewound" in out["output_text"]
+    assert game.recent_turns == []
+    assert game.turn_count == 0
+
+
+def test_state_brief_contains_position_and_inventory():
+    game = GameState(chapter=3, inventory=["oilskin packet"])
+    brief = game.state_brief()
+    assert "chapter 3" in brief
+    assert "oilskin packet" in brief
+    assert brief.startswith("<game_state>")
+
+
+def test_gamestate_round_trips_json():
+    game = GameState(inventory=["map"], npc_attitudes={"Long John Silver": "wary"})
+    restored = GameState.model_validate_json(game.model_dump_json())
+    assert restored == game

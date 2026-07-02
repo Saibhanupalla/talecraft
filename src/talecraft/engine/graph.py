@@ -1,0 +1,252 @@
+"""The game engine graph.
+
+Flow per turn:
+    parse_intent (haiku) ─┬─ talk ──────► cast (opus, scoped retrieval)
+                          ├─ meta_* ────► meta (no LLM)
+                          └─ otherwise ─► game_master (opus, narrator retrieval)
+    cast/game_master ────► chronicler (haiku, every N turns) ─► END
+
+Prompt-cache architecture: GM and Cast system prompts are frozen strings plus a
+deterministic world digest / persona sheet, with the cache breakpoint on the last
+stable block. All volatile state travels in the user message.
+"""
+
+from typing import Any, TypedDict
+
+from langgraph.graph import END, StateGraph
+
+from talecraft.config import settings
+from talecraft.engine.prompts import (
+    CAST_SYSTEM,
+    CHRONICLER_SYSTEM,
+    GM_SYSTEM,
+    INTENT_SYSTEM,
+    persona_sheet,
+    world_digest,
+)
+from talecraft.engine.state import CastResponse, GameState, GMResponse, Intent, Turn
+from talecraft.llm.client import cached_system, parse_structured
+from talecraft.retrieval.retriever import retrieve_for_character, retrieve_for_narrator
+from talecraft.world.loader import load_world
+
+MAX_RECENT_TURNS = 8
+CHRONICLE_EVERY = 6
+
+HELP_TEXT = (
+    "Speak your actions naturally: 'walk down to the bay', 'ask Silver about the map', "
+    "'take the lantern'. Say 'say that again' to repeat, 'go back' to undo, "
+    "or ask the narrator things like 'what do I see?'"
+)
+
+
+class EngineTurn(TypedDict, total=False):
+    game: GameState
+    player_input: str
+    intent: Intent
+    output_text: str
+    speaker: str
+    usage: dict[str, Any]
+
+
+def _usage_dict(usage: Any) -> dict[str, Any]:
+    if usage is None:
+        return {}
+    return {
+        "input_tokens": getattr(usage, "input_tokens", 0),
+        "cache_read_input_tokens": getattr(usage, "cache_read_input_tokens", 0),
+        "cache_creation_input_tokens": getattr(usage, "cache_creation_input_tokens", 0),
+        "output_tokens": getattr(usage, "output_tokens", 0),
+    }
+
+
+def _sync_chapter(state: GameState) -> None:
+    """Keep chapter in lockstep with the timeline position."""
+    bible = load_world(state.book)
+    if not bible.timeline:
+        return
+    idx = min(state.timeline_index, len(bible.timeline) - 1)
+    state.chapter = max(state.chapter, bible.timeline[idx].chapter)
+
+
+def parse_intent_node(turn: EngineTurn) -> EngineTurn:
+    game = turn["game"]
+    bible = load_world(game.book)
+    present = [c.canonical_name for c in bible.characters if game.chapter in c.chapters]
+    intent, usage = parse_structured(
+        Intent,
+        system=INTENT_SYSTEM,
+        user=(
+            f"Characters currently in the story: {', '.join(present) or 'unknown'}\n"
+            f"Player location: {game.location}\n"
+            f"Player input: {turn['player_input']}"
+        ),
+        model=settings().model_fast,
+        max_tokens=1024,
+    )
+    return {"intent": intent, "usage": {"intent": _usage_dict(usage)}}
+
+
+def route_intent(turn: EngineTurn) -> str:
+    kind = turn["intent"].type
+    if kind == "talk":
+        return "cast"
+    if kind.startswith("meta_"):
+        return "meta"
+    return "game_master"
+
+
+def game_master_node(turn: EngineTurn) -> EngineTurn:
+    game = turn["game"]
+    bible = load_world(game.book)
+    canon = retrieve_for_narrator(
+        game.book,
+        f"{game.location}: {turn['player_input']}",
+        max_chapter=game.chapter,
+        max_timeline_index=game.timeline_index,
+    )
+    system = cached_system(GM_SYSTEM, world_digest(bible), ttl="1h")
+    gm, usage = parse_structured(
+        GMResponse,
+        system=system,
+        user=(
+            f"{game.state_brief()}\n\n"
+            f"<retrieved_canon>\n{canon.render()}\n</retrieved_canon>\n\n"
+            f"Player intent: {turn['intent'].type} (target: {turn['intent'].target or 'n/a'})\n"
+            f"Player says/does: {turn['player_input']}"
+        ),
+        thinking=True,
+    )
+    game.location = gm.location or game.location
+    for item in gm.inventory_add:
+        if item not in game.inventory:
+            game.inventory.append(item)
+    game.inventory = [i for i in game.inventory if i not in gm.inventory_remove]
+    game.npc_attitudes.update(gm.npc_attitude_updates)
+    if gm.divergence_note:
+        game.divergences.append(gm.divergence_note)
+    if gm.advance_story:
+        game.timeline_index += 1
+        _sync_chapter(game)
+    return {
+        "output_text": gm.narration,
+        "speaker": "narrator",
+        "usage": {**turn.get("usage", {}), "gm": _usage_dict(usage)},
+    }
+
+
+def cast_node(turn: EngineTurn) -> EngineTurn:
+    game = turn["game"]
+    bible = load_world(game.book)
+    intent = turn["intent"]
+    entry = bible.character_by_name(intent.target)
+    name = entry.canonical_name if entry else (intent.target or "a stranger")
+    utterance = intent.utterance or turn["player_input"]
+
+    canon = retrieve_for_character(
+        game.book,
+        name,
+        utterance,
+        max_chapter=game.chapter,
+        max_timeline_index=game.timeline_index,
+    )
+    system = cached_system(CAST_SYSTEM, persona_sheet(bible, name), ttl="1h")
+    cast, usage = parse_structured(
+        CastResponse,
+        system=system,
+        user=(
+            f"{game.state_brief()}\n\n"
+            f"<retrieved_canon>\n{canon.render()}\n</retrieved_canon>\n\n"
+            f"Your current attitude toward the player: "
+            f"{game.npc_attitudes.get(name, 'neutral')}\n"
+            f'The player says to you: "{utterance}"'
+        ),
+        thinking=True,
+    )
+    if cast.attitude_update:
+        game.npc_attitudes[name] = cast.attitude_update
+    return {
+        "output_text": cast.reply,
+        "speaker": name,
+        "usage": {**turn.get("usage", {}), "cast": _usage_dict(usage)},
+    }
+
+
+def meta_node(turn: EngineTurn) -> EngineTurn:
+    game = turn["game"]
+    kind = turn["intent"].type
+    if kind == "meta_repeat":
+        last = game.recent_turns[-1].response if game.recent_turns else "Nothing yet."
+        return {"output_text": last, "speaker": "narrator"}
+    if kind == "meta_back":
+        if game.recent_turns:
+            dropped = game.recent_turns.pop()
+            game.turn_count = max(0, game.turn_count - 1)
+            return {
+                "output_text": f"(rewound: {dropped.player!r})",
+                "speaker": "narrator",
+            }
+        return {"output_text": "There is nothing to go back to.", "speaker": "narrator"}
+    return {"output_text": HELP_TEXT, "speaker": "narrator"}
+
+
+def chronicler_node(turn: EngineTurn) -> EngineTurn:
+    game = turn["game"]
+    game.recent_turns.append(
+        Turn(player=turn["player_input"], response=turn["output_text"], speaker=turn["speaker"])
+    )
+    game.turn_count += 1
+
+    if len(game.recent_turns) <= MAX_RECENT_TURNS or game.turn_count % CHRONICLE_EVERY:
+        game.recent_turns = game.recent_turns[-MAX_RECENT_TURNS:]
+        return {}
+
+    transcript = "\n".join(
+        f"Player: {t.player}\n{t.speaker}: {t.response}" for t in game.recent_turns[:-4]
+    )
+    from pydantic import BaseModel
+
+    class Summary(BaseModel):
+        summary: str
+
+    parsed, _ = parse_structured(
+        Summary,
+        system=CHRONICLER_SYSTEM,
+        user=f"Existing summary:\n{game.rolling_summary or '(none)'}\n\nNew turns:\n{transcript}",
+        model=settings().model_fast,
+        max_tokens=2048,
+    )
+    game.rolling_summary = parsed.summary
+    game.recent_turns = game.recent_turns[-4:]
+    return {}
+
+
+def build_engine():
+    g = StateGraph(EngineTurn)
+    g.add_node("parse_intent", parse_intent_node)
+    g.add_node("game_master", game_master_node)
+    g.add_node("cast", cast_node)
+    g.add_node("meta", meta_node)
+    g.add_node("chronicler", chronicler_node)
+
+    g.set_entry_point("parse_intent")
+    g.add_conditional_edges(
+        "parse_intent",
+        route_intent,
+        {"cast": "cast", "meta": "meta", "game_master": "game_master"},
+    )
+    g.add_edge("game_master", "chronicler")
+    g.add_edge("cast", "chronicler")
+    g.add_edge("meta", END)
+    g.add_edge("chronicler", END)
+    return g.compile()
+
+
+_ENGINE = None
+
+
+def run_turn(game: GameState, player_input: str) -> EngineTurn:
+    global _ENGINE
+    if _ENGINE is None:
+        _ENGINE = build_engine()
+    result = _ENGINE.invoke({"game": game, "player_input": player_input})
+    return result
