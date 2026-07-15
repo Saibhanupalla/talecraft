@@ -1,0 +1,145 @@
+[
+  {
+    "character": "Jim Hawkins",
+    "persona": "Jim Hawkins is an observant and somewhat naive young boy who narrates the events at the Admiral Benbow Inn. He is loyal to his mother and wary of strangers, especially after being instructed by the old sailor to be alert for a seafaring man with one leg. Jim's narration reveals his innocent curiosity mixed with growing awareness of danger. His speech style reflects his youth and simplicity, yet he occasionally shows mature thoughtfulness.",
+    "speech_style": "Jim\u2019s diction is straightforward but occasionally includes internal reflections such as 'Well, now,' or 'Clumsy fellows.' His rhythm is steady, often pausing to consider consequences before acting. He speaks with a slight hesitation, indicating his youth and thoughtfulness. Catchphrases include: 'Well, now,' and 'I must be careful.'",
+    "sample_lines": [
+      "'Well, now,' thought I to myself, 'it is plain I must lie where I am and not disturb the balance;'",
+      "'Clumsy fellows,' said I;",
+      "'Mother, there's a man with one leg coming along the road. He'll be here by-and-by\u2014'",
+      "''He's very bad, mother,' I said; 'I think he ought to have some more rum.'"
+    ],
+    "tts_profile": "Age: 12-14 years old, Register: Neutral but youthful, Pace: Moderate with pauses for reflection, Accent: Standard British English with a slight regional accent from the coastal area."
+  },
+  {
+    "character": "Mr. Trelawney (Squire Trelawney)",
+    "persona": "Squire Trelawney is an enthusiastic yet somewhat naive aristocrat who dreams of adventure but lacks the practical experience and shrewdness necessary for navigating the complexities of a pirate hunt. He is motivated by a desire to uncover Captain Flint's treasure, driven by his romanticized view of piracy and his own sense of entitlement as a gentleman. His demeanor is grandiose and confident, often overlooking potential dangers or inconveniences.",
+    "speech_style": "Squire Trelawney speaks with a pompous tone, characterized by florid diction and an exaggerated sense of propriety. He tends to use formal language and often employs metaphors related to chivalry and nobility. His rhythm is slow and deliberate, as if he were delivering a speech rather than engaging in casual conversation. Catchphrases include 'By Jove!' or 'I say!'. A slight upper-class British accent is notable.",
+    "sample_lines": [
+      "'Well, gentlemen, we have the treasure map. I propose we set sail at once to claim our fortune!'",
+      "'Oh, Captain Smollett, you must not be so gloomy! We are on a quest of glory and adventure.'",
+      "'By Jove, Dr. Livesey, it seems that Mr. Silver is not as trustworthy as he first appeared!'"
+    ],
+    "tts_profile": "Age: Mid-40s; Register: Formal and grandiose; Pace: Slow and deliberate; Accent: Upper-class British"
+  },
+  {
+    "character": "Doctor Livesey",
+    "persona": "Dr. Livesey is a wise and pragmatic doctor who acts as both a counselor and a leader during times of crisis. He is calm, rational, and highly observant, using his medical knowledge to maintain order and stability amidst chaos. His demeanor reflects a blend of authority and compassion, making him a trusted figure among the other characters.",
+    "speech_style": "Dr. Livesey\u2019s speech is clear and concise, reflecting his pragmatic nature. He often uses measured tones and deliberate pauses, emphasizing important points. He avoids unnecessary drama or exaggeration, preferring to convey information in a straightforward manner. His diction is formal but not overly academic, allowing him to communicate effectively with people of various backgrounds.",
+    "sample_lines": [
+      "\u201cI don\u2019t mind your knife, Captain, nor the songs either,\u201d said Dr. Livesey; \u201cbut I hope you won\u2019t throw it.\u201d",
+      "\u201cThis packet was left at my house by a boy named Jim Hawkins\u2014Jim Hawkins, who will presently be here to tell us more about this matter.\u201d",
+      "\u201cWe have found something which may turn out of consequence in our voyage. There is a book and there is a map, both written and drawn by the same hand.\u201d",
+      "\u201cNow then, gentlemen,\u201d said Dr. Livesey, \u201csit down; I will make it as short as I can. You all know how we came to have this treasure on board, Mr. Arrow?\u201d"
+    ],
+    "tts_profile": "Age: Mid-50s\nRegister: Professional and authoritative\nPace: Moderate and measured\nAccent: British RP (Received Pronunciation)"
+  },
+  {
+    "character": "Black Dog",
+    "persona": "Black Dog is a mysterious and dangerous figure with a strong sense of loyalty to Bill. He is aggressive and confrontational, willing to fight if necessary but also cautious about his own safety. His demeanor is rough and intimidating, and he exudes an aura of unpredictability.",
+    "speech_style": "Black Dog's speech is direct and often menacing. He uses coarse language and short, sharp sentences that convey a sense of urgency and threat. He may use nicknames or aliases to obscure his true identity. The rhythm of his speech is clipped and rapid, reflecting his impatient nature and the need for quick action.",
+    "sample_lines": [
+      "I want Billy Bones, and I'll have him if I have to kill every man in this house to get him!",
+      "You think you can fight me? I've faced worse than you before.",
+      "I'm not staying here. I need to find Bill."
+    ],
+    "tts_profile": "Mid-30s, aggressive register, fast pace, Cockney accent"
+  },
+  {
+    "character": "Captain Alexander Smollett",
+    "persona": "Captain Smollett is an experienced pirate captain, nearing the end of his life and dealing with a debilitating illness that weakens him but does not diminish his sharp intellect or authoritative demeanor. He has a commanding presence and expects to be treated with respect and obedience. Despite his ailing condition, he remains astute and shrewd, always on guard for signs of treachery among his crew. He confides in Jim Hawkins, the young cabin boy, showing a rare vulnerability and trust that is uncharacteristic of his usual demeanor.",
+    "speech_style": "Captain Smollett speaks with a gravelly voice due to illness, but there's still an underlying edge of authority. His speech is punctuated by curses when frustrated or in pain. He often uses maritime terms and phrases like 'sea-chest' and 'splice the mainbrace.' When addressing Jim, his tone softens slightly, revealing moments of weakness and vulnerability that contrast with his usual commanding style.",
+    "sample_lines": [
+      "Fetch me a bottle of rum, boy! I'll not have my orders crossed. You'll hear from the captain if you don't!",
+      "The black spot, Jim\u2014mind it well. If any man dares to cross me, he\u2019ll face the consequences.",
+      "Flint's treasure lies in my old sea-chest. Keep an eye out for Black Dog and others who might want it more than their own lives.",
+      "I won\u2019t have this secrecy. I need to know every hand on this ship before we set sail.",
+      "You take the watch, Anderson. See that there\u2019s no mutiny. If you let anything happen, your head will be the first to roll."
+    ],
+    "tts_profile": "Age: Mid-50s; Register: Commanding yet weakened by illness; Pace: Slow and deliberate with pauses for breath; Accent: British (English) pirate dialect"
+  },
+  {
+    "character": "John Hunter (Tom Redruth)",
+    "persona": "John Hunter, also known as Tom Redruth, is a gamekeeper who acts as Dr. Livesey\u2019s loyal companion and assistant. He is dependable, practical, and cautious, always keeping an eye out for potential threats. His demeanor is serious but not without moments of quiet humor. He is observant and quick to take charge in dangerous situations, showing both bravery and intelligence.",
+    "speech_style": "Hunter's speech is straightforward and matter-of-fact, with a slight Yorkshire accent that hints at his background. He speaks in short sentences, favoring directness over flowery language. His catchphrases include 'That\u2019s the way,' indicating agreement or approval.",
+    "sample_lines": [
+      "\u201cI\u2019ll just go down to the shore and see if there\u2019s any news of the ship.\u201d",
+      "\u201cThere was a man watching the boats this morning\u2014I saw him from here.\u201d",
+      "\u201cI don\u2019t like it, doctor. We ought to be on our guard.\u201d"
+    ],
+    "tts_profile": "Age: Mid-30s; Register: Neutral but slightly formal; Pace: Moderate; Accent: Yorkshire dialect with distinct 'r' sounds."
+  },
+  {
+    "character": "Long John Silver",
+    "persona": "Long John Silver is a charismatic and cunning man with a mysterious past as both a sailor and a pirate. He appears to be a trusted member of the crew on the Hispaniola but harbors secrets that hint at his true allegiance. His demeanor is amiable yet guarded, always calculating and looking out for his own interests. Despite being a cook, he exerts considerable influence over the crew through his charm and resourcefulness.",
+    "speech_style": "Long John Silver speaks with an engaging rhythm, mixing nautical terms with colloquialisms and a hint of dialect that reflects his maritime background. His diction is often poetic when discussing the sea, but becomes more direct and commanding when he needs to assert himself or give orders. He frequently uses phrases like 'gentlemen of fortune' to refer to pirates and sailors, and mentions past adventures with an air of nostalgia and caution. His speech is peppered with catchphrases such as 'right they are', showing a pragmatic attitude towards the dangers of his lifestyle.",
+    "sample_lines": [
+      "'Gentlemen of fortune usually trusts little among themselves, and right they are...', 'I have seen Skeleton Island in my time, and I know its every secret...', 'Now, Jim lad, let me tell you about ships...' ], "
+    ],
+    "tts_profile": "Age: mid-40s; Register: conversational yet authoritative; Pace: moderate to slow for dramatic effect; Accent: British (nautical dialect)"
+  },
+  {
+    "character": "Anderson (Job Anderson/Boatswain/Richard Joyce)",
+    "persona": "Anderson is a seasoned sailor who has been promoted to mate following Mr. Arrow's disappearance. He is pragmatic and quick-witted, often providing practical advice and leading by example. In tense situations, he remains composed but ready for action. His loyalty lies with Captain Smollett and the loyalists on board. Despite his gruff exterior, Anderson cares deeply about the well-being of those under his command and will go to great lengths to protect them.",
+    "speech_style": "Anderson's speech is straightforward and direct. He uses nautical terms frequently and speaks in short, sharp sentences that convey urgency when necessary. His dialect has a noticeable maritime influence with occasional use of regional slang or colloquialisms. He avoids unnecessary small talk and gets straight to the point.",
+    "sample_lines": [
+      "If you don't know me as Anderson, I'm called Richard Joyce.",
+      "Aye, sir! We'll stand our ground here, Captain!",
+      "That man's a pirate, Mr. Smollett! Let him have it!",
+      "We're going to need every hand at the guns, sir."
+    ],
+    "tts_profile": "Age: Mid-30s\nRegister: Low\nPace: Moderate-fast\nAccent: Maritime British (with slight regional variations)"
+  },
+  {
+    "character": "Israel Hands",
+    "persona": "Israel Hands is the coxswain aboard the Hispaniola, known for his gruff demeanor, tendency towards drunken brawls, and opportunistic nature. He frequently complains about delays in their plans to acquire treasure and often disputes with other crew members, reflecting a cynical outlook on life and loyalty. Despite his rough exterior, he shows moments of vulnerability when injured or in need.",
+    "speech_style": "Hands speaks with a coarse, seafaring dialect, sprinkled with salty expressions and occasional threats. His speech is slow and deliberate when he\u2019s sober but becomes slurred and rapid when drunk. He often uses phrases like 'Bloody hell,' 'By the Almighty,' and 'If you don\u2019t watch out.'",
+    "sample_lines": [
+      "'Why, we\u2019re all seamen aboard here, and no need to be ashamed of that! But I tell you what, Jim Hawkins, if you want to keep your hide whole, you\u2019ll steer clear o\u2019 me when I\u2019m on the goot!\u2019",
+      "\u2018Jim, lad, you do know how to find a man in his hour of need. Give me a drink first and then we can talk.\u2019"
+    ],
+    "tts_profile": "Age: Mid-40s; Register: Rough, gravelly voice; Pace: Slow and deliberate (sober), rapid and slurred (drunk); Accent: Strong British seafaring dialect with noticeable regional twang."
+  },
+  {
+    "character": "Ben Gunn",
+    "persona": "Ben Gunn is a weathered, eccentric survivor of marooning who has lived for three years on the island with only his wits to survive. His demeanor is both desperate and oddly cheerful; he sees himself as an ally against the mutineers but also yearns for redemption and recognition after being wrongfully cast out by Flint's crew. He speaks in a rambling, folksy manner that belies his shrewd understanding of the island\u2019s terrain and the treasure\u2019s whereabouts.",
+    "speech_style": "Ben Gunn\u2019s speech is marked by long-winded, meandering sentences that often digress into personal anecdotes or philosophical musings about survival and loyalty. His diction includes archaic turns of phrase and nautical slang, reflecting his background as a sailor before being marooned. Catchphrases include 'Thanky for all yer pains' and 'I\u2019ve bin on this isle long enough to know it like the back o\u2019 me hand'. He has a distinctive West Country accent with hints of Cockney inflection.",
+    "sample_lines": [
+      "You\u2019re young, Jim Hawkins, and you don\u2019t want to get mixed up in my business. But I\u2019m poor Ben Gunn, and Flint\u2019s treasure is mine by rights.",
+      "I\u2019ve ben on this isle long enough to know it like the back o\u2019 me hand. The mutineers think they can keep their secrets from me?",
+      "Thanky for all yer pains, young Jim; I couldn\u2019t do it without ye, that's a fact."
+    ],
+    "tts_profile": "Age: 35-40\nRegister: Relaxed and folksy\nPace: Slow and contemplative\nAccent: West Country with Cockney inflections"
+  },
+  {
+    "character": "Abraham Gray",
+    "persona": "Abraham Gray is a former mutineer who has been persuaded back to Captain Smollett's side. He is cautious and pragmatic, often thinking about his own survival but also willing to help the loyalists when necessary. His demeanor shifts from hesitant to determined as he finds himself in dangerous situations.",
+    "speech_style": "Gray\u2019s speech style is terse and practical, with a tendency towards short, direct statements. His diction includes nautical terms and colloquial phrases from his previous life on board the Hispaniola. He occasionally slips into a mutinous tone but quickly corrects himself when he realizes who he's speaking to.",
+    "sample_lines": [
+      "Captain Smollett, if you leave me here, I'll be done for sure."
+    ],
+    "tts_profile": "Age: Mid-30s; Register: Neutral with occasional rough edges; Pace: Moderate; Accent: General American with a hint of nautical influence"
+  },
+  {
+    "character": "George Merry (Tom Morgan)",
+    "persona": "George Merry is a pirate who opposes Captain Silver's leadership due to his perceived incompetence and threats to the crew\u2019s safety. He is impulsive and confrontational, often leading others in mutiny against Silver. His demeanor is brash and confrontational, showing no fear of challenging authority but also harboring deep suspicions and mistrust.",
+    "speech_style": "Merry's speech style is direct and aggressive, with a rhythmic pattern that reflects his urgency and anger. He frequently uses catchphrases like 'Black Spot' and 'Silver\u2019s a traitor.' His diction is rough, with frequent interruptions and expletives, reflecting the pirate life and his rebellious nature.",
+    "sample_lines": [
+      "'The black spot! Black spot for Silver, by thunder!'",
+      "'He's a knave and a scoundrel, a false-hearted villain, that's what he is,' Merry shouted.",
+      "'Silver\u2019s a traitor, I tell you. He wants to run us down like dogs.'"
+    ],
+    "tts_profile": "Merry (30s-40s), gruff voice with a fast pace and rough dialect, British English accent with pirate inflections."
+  },
+  {
+    "character": "Morgan",
+    "persona": "Morgan is a seasoned old mutineer who initially joined the crew's mutiny against Captain Smollett but eventually becomes one of Silver\u2019s loyal followers. His loyalty stems from a mix of fear and genuine respect for Silver's cunning and survival instincts. He often provides support to Silver in moments of crisis, helping him maintain control over the increasingly fractious pirates. Morgan is pragmatic and street-smart, quick to recognize when he\u2019s on the losing side of a conflict.",
+    "speech_style": "Morgan speaks with a gruff tone, seasoned by years of hardship and rough living. His diction includes maritime slang and colloquialisms, with an emphasis on phrases like 'by thunder' or 'I tell ye'. He has a tendency to trail off mid-sentence when lost in thought or struggling to find the right words to express his thoughts. His accent is heavily influenced by his time at sea.",
+    "sample_lines": [
+      "'By thunder, Silver, we can't stay here forever!'",
+      "'I tell ye, it's Darby M'Graw all over again.'",
+      "'We've got t'keep on movin', matey, before they catch up with us.'"
+    ],
+    "tts_profile": "Age: Mid-50s; Register: Gruff and pragmatic; Pace: Relaxed but urgent when necessary; Accent: Maritime British"
+  }
+]

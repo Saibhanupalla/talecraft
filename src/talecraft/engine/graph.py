@@ -1,14 +1,15 @@
 """The game engine graph.
 
 Flow per turn:
-    parse_intent (haiku) ─┬─ talk ──────► cast (opus, scoped retrieval)
-                          ├─ meta_* ────► meta (no LLM)
-                          └─ otherwise ─► game_master (opus, narrator retrieval)
-    cast/game_master ────► chronicler (haiku, every N turns) ─► END
+    parse_intent (fast model) ─┬─ talk ──────► cast (primary model, scoped retrieval)
+                               ├─ meta_* ────► meta (no LLM)
+                               └─ otherwise ─► game_master (primary, narrator retrieval)
+    cast/game_master ────► chronicler (fast model, every N turns) ─► END
 
 Prompt-cache architecture: GM and Cast system prompts are frozen strings plus a
-deterministic world digest / persona sheet, with the cache breakpoint on the last
-stable block. All volatile state travels in the user message.
+deterministic world digest / persona sheet, kept byte-stable so Ollama's
+prompt-prefix KV cache is reused every turn. All volatile state travels in the
+user message.
 """
 
 from typing import Any, TypedDict
@@ -25,7 +26,8 @@ from talecraft.engine.prompts import (
     world_digest,
 )
 from talecraft.engine.state import CastResponse, GameState, GMResponse, Intent, Turn
-from talecraft.llm.client import cached_system, parse_structured
+from talecraft.llm.client import parse_structured, stable_system
+from talecraft.obs import observe_stage
 from talecraft.retrieval.retriever import retrieve_for_character, retrieve_for_narrator
 from talecraft.world.loader import load_world
 
@@ -46,6 +48,7 @@ class EngineTurn(TypedDict, total=False):
     output_text: str
     speaker: str
     usage: dict[str, Any]
+    trace: dict[str, Any]
 
 
 def _usage_dict(usage: Any) -> dict[str, Any]:
@@ -53,9 +56,9 @@ def _usage_dict(usage: Any) -> dict[str, Any]:
         return {}
     return {
         "input_tokens": getattr(usage, "input_tokens", 0),
-        "cache_read_input_tokens": getattr(usage, "cache_read_input_tokens", 0),
-        "cache_creation_input_tokens": getattr(usage, "cache_creation_input_tokens", 0),
         "output_tokens": getattr(usage, "output_tokens", 0),
+        "duration_ms": round(getattr(usage, "duration_ms", 0.0), 1),
+        "model": getattr(usage, "model", ""),
     }
 
 
@@ -72,17 +75,19 @@ def parse_intent_node(turn: EngineTurn) -> EngineTurn:
     game = turn["game"]
     bible = load_world(game.book)
     present = [c.canonical_name for c in bible.characters if game.chapter in c.chapters]
-    intent, usage = parse_structured(
-        Intent,
-        system=INTENT_SYSTEM,
-        user=(
-            f"Characters currently in the story: {', '.join(present) or 'unknown'}\n"
-            f"Player location: {game.location}\n"
-            f"Player input: {turn['player_input']}"
-        ),
-        model=settings().model_fast,
-        max_tokens=1024,
-    )
+    with observe_stage("intent") as span:
+        intent, usage = parse_structured(
+            Intent,
+            system=INTENT_SYSTEM,
+            user=(
+                f"Characters currently in the story: {', '.join(present) or 'unknown'}\n"
+                f"Player location: {game.location}\n"
+                f"Player input: {turn['player_input']}"
+            ),
+            model=settings().model_fast,
+            max_tokens=1024,
+        )
+        span.set_usage(usage)
     return {"intent": intent, "usage": {"intent": _usage_dict(usage)}}
 
 
@@ -98,24 +103,25 @@ def route_intent(turn: EngineTurn) -> str:
 def game_master_node(turn: EngineTurn) -> EngineTurn:
     game = turn["game"]
     bible = load_world(game.book)
-    canon = retrieve_for_narrator(
-        game.book,
-        f"{game.location}: {turn['player_input']}",
-        max_chapter=game.chapter,
-        max_timeline_index=game.timeline_index,
-    )
-    system = cached_system(GM_SYSTEM, world_digest(bible), ttl="1h")
-    gm, usage = parse_structured(
-        GMResponse,
-        system=system,
-        user=(
-            f"{game.state_brief()}\n\n"
-            f"<retrieved_canon>\n{canon.render()}\n</retrieved_canon>\n\n"
-            f"Player intent: {turn['intent'].type} (target: {turn['intent'].target or 'n/a'})\n"
-            f"Player says/does: {turn['player_input']}"
-        ),
-        thinking=True,
-    )
+    with observe_stage("gm") as span:
+        canon = retrieve_for_narrator(
+            game.book,
+            f"{game.location}: {turn['player_input']}",
+            max_chapter=game.chapter,
+            max_timeline_index=game.timeline_index,
+        )
+        system = stable_system(GM_SYSTEM, world_digest(bible))
+        gm, usage = parse_structured(
+            GMResponse,
+            system=system,
+            user=(
+                f"{game.state_brief()}\n\n"
+                f"<retrieved_canon>\n{canon.render()}\n</retrieved_canon>\n\n"
+                f"Player intent: {turn['intent'].type} (target: {turn['intent'].target or 'n/a'})\n"
+                f"Player says/does: {turn['player_input']}"
+            ),
+        )
+        span.set_usage(usage)
     game.location = gm.location or game.location
     for item in gm.inventory_add:
         if item not in game.inventory:
@@ -142,26 +148,27 @@ def cast_node(turn: EngineTurn) -> EngineTurn:
     name = entry.canonical_name if entry else (intent.target or "a stranger")
     utterance = intent.utterance or turn["player_input"]
 
-    canon = retrieve_for_character(
-        game.book,
-        name,
-        utterance,
-        max_chapter=game.chapter,
-        max_timeline_index=game.timeline_index,
-    )
-    system = cached_system(CAST_SYSTEM, persona_sheet(bible, name), ttl="1h")
-    cast, usage = parse_structured(
-        CastResponse,
-        system=system,
-        user=(
-            f"{game.state_brief()}\n\n"
-            f"<retrieved_canon>\n{canon.render()}\n</retrieved_canon>\n\n"
-            f"Your current attitude toward the player: "
-            f"{game.npc_attitudes.get(name, 'neutral')}\n"
-            f'The player says to you: "{utterance}"'
-        ),
-        thinking=True,
-    )
+    with observe_stage("cast") as span:
+        canon = retrieve_for_character(
+            game.book,
+            name,
+            utterance,
+            max_chapter=game.chapter,
+            max_timeline_index=game.timeline_index,
+        )
+        system = stable_system(CAST_SYSTEM, persona_sheet(bible, name))
+        cast, usage = parse_structured(
+            CastResponse,
+            system=system,
+            user=(
+                f"{game.state_brief()}\n\n"
+                f"<retrieved_canon>\n{canon.render()}\n</retrieved_canon>\n\n"
+                f"Your current attitude toward the player: "
+                f"{game.npc_attitudes.get(name, 'neutral')}\n"
+                f'The player says to you: "{utterance}"'
+            ),
+        )
+        span.set_usage(usage)
     if cast.attitude_update:
         game.npc_attitudes[name] = cast.attitude_update
     return {
@@ -208,13 +215,18 @@ def chronicler_node(turn: EngineTurn) -> EngineTurn:
     class Summary(BaseModel):
         summary: str
 
-    parsed, _ = parse_structured(
-        Summary,
-        system=CHRONICLER_SYSTEM,
-        user=f"Existing summary:\n{game.rolling_summary or '(none)'}\n\nNew turns:\n{transcript}",
-        model=settings().model_fast,
-        max_tokens=2048,
-    )
+    with observe_stage("chronicler") as span:
+        parsed, usage = parse_structured(
+            Summary,
+            system=CHRONICLER_SYSTEM,
+            user=(
+                f"Existing summary:\n{game.rolling_summary or '(none)'}\n\n"
+                f"New turns:\n{transcript}"
+            ),
+            model=settings().model_fast,
+            max_tokens=2048,
+        )
+        span.set_usage(usage)
     game.rolling_summary = parsed.summary
     game.recent_turns = game.recent_turns[-4:]
     return {}
@@ -248,5 +260,14 @@ def run_turn(game: GameState, player_input: str) -> EngineTurn:
     global _ENGINE
     if _ENGINE is None:
         _ENGINE = build_engine()
+    from talecraft import obs
+
+    trace = obs.start_turn(game.session_id, player_input)
     result = _ENGINE.invoke({"game": game, "player_input": player_input})
+    obs.end_turn(
+        trace,
+        speaker=result.get("speaker", "narrator"),
+        output_text=result.get("output_text", ""),
+    )
+    result["trace"] = trace.as_dict()
     return result

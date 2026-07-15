@@ -1,152 +1,200 @@
-"""Anthropic client wrapper.
+"""Local LLM client (Ollama).
 
-Centralizes the Claude API patterns used across Talecraft:
-- prompt caching (stable prefix blocks with a cache_control breakpoint)
-- structured outputs via ``client.messages.parse`` (Pydantic)
+Centralizes the local-inference patterns used across Talecraft:
+- structured outputs via Ollama's JSON-schema-constrained decoding (``format``)
 - streaming narration
-- Batches API for offline chapter-scale extraction (50% cost)
+- automatic prompt-prefix KV caching: Ollama reuses the KV cache for a stable
+  prompt prefix, so the frozen system prompt + world digest is only evaluated
+  once per model load. Keep those blocks byte-stable (see ``stable_system``).
+- sequential "batch" compilation (the hosted Batches API has no local
+  equivalent; offline compilation just iterates, which is free anyway)
 """
 
 import json
-import time
-from collections.abc import Iterable, Iterator
-from functools import lru_cache
+from collections.abc import Iterator
+from dataclasses import dataclass, field
 from typing import Any
 
-import anthropic
-from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
-from anthropic.types.messages.batch_create_params import Request
-from pydantic import BaseModel
+import httpx
+from pydantic import BaseModel, ValidationError
 
 from talecraft.config import settings
 
 
-@lru_cache
-def get_client() -> anthropic.Anthropic:
-    cfg = settings()
-    return anthropic.Anthropic(api_key=cfg.anthropic_api_key or None)
+@dataclass
+class Usage:
+    """Per-call accounting. Local models cost time, not dollars."""
+
+    input_tokens: int = 0
+    output_tokens: int = 0
+    duration_ms: float = 0.0
+    model: str = ""
+
+    @property
+    def tokens_per_second(self) -> float:
+        if self.duration_ms <= 0:
+            return 0.0
+        return self.output_tokens / (self.duration_ms / 1000)
 
 
-def cached_system(*stable_blocks: str, ttl: str | None = None) -> list[dict[str, Any]]:
-    """Build a system prompt as content blocks with a cache breakpoint on the last one.
+_http_client: httpx.Client | None = None
 
-    Put ONLY stable, byte-identical content here (frozen system prompt, world bible).
-    Volatile content (game state, timestamps) belongs in the user messages after
-    the breakpoint, otherwise the prefix cache is silently invalidated.
+
+def _http() -> httpx.Client:
+    global _http_client
+    if _http_client is None:
+        _http_client = httpx.Client(
+            base_url=settings().ollama_host,
+            timeout=httpx.Timeout(600.0, connect=10.0),
+        )
+    return _http_client
+
+
+def stable_system(*stable_blocks: str) -> str:
+    """Join system prompt blocks into one byte-stable string.
+
+    Put ONLY stable content here (frozen system prompt, world digest, persona
+    sheet). Volatile content (game state, timestamps) belongs in the user
+    message, otherwise Ollama's prompt-prefix KV cache is silently invalidated
+    and every turn pays full prompt evaluation.
     """
-    blocks: list[dict[str, Any]] = [{"type": "text", "text": text} for text in stable_blocks]
-    if blocks:
-        cache_control: dict[str, Any] = {"type": "ephemeral"}
-        if ttl:
-            cache_control["ttl"] = ttl
-        blocks[-1]["cache_control"] = cache_control
-    return blocks
+    return "\n\n".join(stable_blocks)
+
+
+def _messages(user: str, system: str | None) -> list[dict[str, str]]:
+    messages: list[dict[str, str]] = []
+    if system:
+        messages.append({"role": "system", "content": system})
+    messages.append({"role": "user", "content": user})
+    return messages
+
+
+def _options(max_tokens: int) -> dict[str, Any]:
+    cfg = settings()
+    return {
+        "num_ctx": cfg.llm_num_ctx,
+        "num_predict": max_tokens,
+        "temperature": cfg.llm_temperature,
+    }
+
+
+def _usage_from(data: dict[str, Any], model: str) -> Usage:
+    return Usage(
+        input_tokens=data.get("prompt_eval_count", 0) or 0,
+        output_tokens=data.get("eval_count", 0) or 0,
+        duration_ms=(data.get("total_duration", 0) or 0) / 1e6,
+        model=model,
+    )
 
 
 def parse_structured[T: BaseModel](
     output_format: type[T],
     *,
     user: str,
-    system: str | list[dict[str, Any]] | None = None,
+    system: str | None = None,
     model: str | None = None,
-    thinking: bool = False,
-    max_tokens: int = 16000,
-) -> tuple[T, Any]:
-    """One-shot structured extraction. Returns (parsed model, usage)."""
-    kwargs: dict[str, Any] = {}
-    if system is not None:
-        kwargs["system"] = system
-    if thinking:
-        kwargs["thinking"] = {"type": "adaptive"}
-    response = get_client().messages.parse(
-        model=model or settings().model_primary,
-        max_tokens=max_tokens,
-        messages=[{"role": "user", "content": user}],
-        output_format=output_format,
-        **kwargs,
+    max_tokens: int = 8192,
+    retries: int = 2,
+) -> tuple[T, Usage]:
+    """One-shot structured extraction. Returns (parsed model, usage).
+
+    Uses Ollama's schema-constrained decoding, so the raw output is valid JSON
+    matching the schema grammar; Pydantic validation catches semantic misses
+    (e.g. bad Literal values) and triggers a bounded retry.
+    """
+    schema = output_format.model_json_schema()
+    resolved_model = model or settings().model_primary
+    payload = {
+        "model": resolved_model,
+        "messages": _messages(user, system),
+        "stream": False,
+        "format": schema,
+        "options": _options(max_tokens),
+    }
+    last_error: Exception | None = None
+    for _ in range(retries + 1):
+        response = _http().post("/api/chat", json=payload)
+        response.raise_for_status()
+        data = response.json()
+        usage = _usage_from(data, resolved_model)
+        try:
+            return output_format.model_validate_json(data["message"]["content"]), usage
+        except (ValidationError, json.JSONDecodeError) as exc:
+            last_error = exc
+    raise RuntimeError(
+        f"Structured output failed validation after {retries + 1} attempts "
+        f"({output_format.__name__}, model {resolved_model}): {last_error}"
     )
-    return response.parsed_output, response.usage
 
 
 def stream_text(
     *,
     messages: list[dict[str, Any]],
-    system: str | list[dict[str, Any]] | None = None,
+    system: str | None = None,
     model: str | None = None,
-    thinking: bool = True,
-    max_tokens: int = 64000,
+    max_tokens: int = 8192,
 ) -> Iterator[str]:
-    """Stream narration text chunks. Caller is responsible for assembling history."""
-    kwargs: dict[str, Any] = {}
-    if system is not None:
-        kwargs["system"] = system
-    if thinking:
-        kwargs["thinking"] = {"type": "adaptive"}
-    with get_client().messages.stream(
-        model=model or settings().model_primary,
-        max_tokens=max_tokens,
-        messages=messages,
-        **kwargs,
-    ) as stream:
-        yield from stream.text_stream
-
-
-def structured_batch_request(
-    custom_id: str,
-    output_format: type[BaseModel],
-    *,
-    user: str,
-    system: str | list[dict[str, Any]] | None = None,
-    model: str | None = None,
-    thinking: bool = True,
-    max_tokens: int = 16000,
-) -> Request:
-    """Build a Batches API request with a JSON-schema-constrained output."""
-    params: dict[str, Any] = {
+    """Stream response text chunks. Caller is responsible for assembling history."""
+    all_messages = list(messages)
+    if system:
+        all_messages.insert(0, {"role": "system", "content": system})
+    payload = {
         "model": model or settings().model_primary,
-        "max_tokens": max_tokens,
-        "messages": [{"role": "user", "content": user}],
-        "output_config": {
-            "format": {
-                "type": "json_schema",
-                "schema": output_format.model_json_schema(),
-            }
-        },
+        "messages": all_messages,
+        "stream": True,
+        "options": _options(max_tokens),
     }
-    if system is not None:
-        params["system"] = system
-    if thinking:
-        params["thinking"] = {"type": "adaptive"}
-    return Request(custom_id=custom_id, params=MessageCreateParamsNonStreaming(**params))
+    with _http().stream("POST", "/api/chat", json=payload) as response:
+        response.raise_for_status()
+        for line in response.iter_lines():
+            if not line:
+                continue
+            data = json.loads(line)
+            chunk = data.get("message", {}).get("content", "")
+            if chunk:
+                yield chunk
+            if data.get("done"):
+                break
 
 
-def run_batch(
-    requests: Iterable[Request],
+@dataclass
+class StructuredRequest:
+    """A deferred structured call, for offline compilation passes."""
+
+    custom_id: str
+    output_format: type[BaseModel]
+    user: str
+    system: str | None = None
+    model: str | None = None
+    max_tokens: int = 8192
+    extra: dict[str, Any] = field(default_factory=dict)
+
+
+def run_many(
+    requests: list[StructuredRequest],
     *,
-    poll_seconds: int = 30,
-    on_status: Any = None,
-) -> dict[str, Any]:
-    """Submit a batch, poll to completion, and return {custom_id: Message | error string}."""
-    client = get_client()
-    batch = client.messages.batches.create(requests=list(requests))
-    while True:
-        batch = client.messages.batches.retrieve(batch.id)
-        if batch.processing_status == "ended":
-            break
-        if on_status:
-            on_status(batch)
-        time.sleep(poll_seconds)
+    on_progress: Any = None,
+) -> dict[str, BaseModel | str]:
+    """Run structured requests sequentially against the local model.
 
-    results: dict[str, Any] = {}
-    for result in client.messages.batches.results(batch.id):
-        if result.result.type == "succeeded":
-            results[result.custom_id] = result.result.message
-        else:
-            results[result.custom_id] = f"error:{result.result.type}"
+    Returns {custom_id: parsed model | "error:<message>"}. Sequential is the
+    right call locally: Ollama serializes requests per model anyway, and the
+    KV cache stays warm across same-system-prompt calls.
+    """
+    results: dict[str, BaseModel | str] = {}
+    for i, req in enumerate(requests):
+        try:
+            parsed, usage = parse_structured(
+                req.output_format,
+                user=req.user,
+                system=req.system,
+                model=req.model,
+                max_tokens=req.max_tokens,
+            )
+            results[req.custom_id] = parsed
+        except Exception as exc:  # noqa: BLE001 - collect per-item failures
+            results[req.custom_id] = f"error:{exc}"
+            usage = Usage()
+        if on_progress:
+            on_progress(i + 1, len(requests), req.custom_id, usage)
     return results
-
-
-def parse_batch_message[T: BaseModel](message: Any, output_format: type[T]) -> T:
-    """Validate a batch result message's JSON text against a Pydantic schema."""
-    text = next(b.text for b in message.content if b.type == "text")
-    return output_format.model_validate(json.loads(text))

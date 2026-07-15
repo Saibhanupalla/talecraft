@@ -1,0 +1,3919 @@
+{
+  "1": {
+    "summary": "In Chapter 1 of 'Treasure Island,' a mysterious old sailor with a sabre cut on one cheek arrives at the Admiral Benbow Inn. He introduces himself as Captain and pays for his stay with gold, but his presence is unsettling to both Jim Hawkins (the narrator) and other patrons due to his violent behavior and secretive nature. The captain warns Jim to be alert for 'a seafaring man with one leg' in exchange for monthly silver fourpenny pieces. Dr. Livesey intervenes when the captain disrupts a dinner conversation, threatening him with legal consequences if he continues drinking excessively.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "narrator",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "The Old Sailor (Captain)",
+        "aliases": [
+          "the old seaman with the sabre cut",
+          "captain"
+        ],
+        "role": "mysterious lodger",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "mentioned in prologue",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "intervening doctor",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Admiral Benbow Inn",
+        "description": "An isolated inn by the coast where the captain takes residence and Jim's father is the keeper."
+      },
+      {
+        "name": "The cove",
+        "description": "A small bay near the Admiral Benbow Inn that serves as a lookout point for the captain."
+      }
+    ],
+    "events": [
+      {
+        "summary": "An old sailor arrives at the Admiral Benbow Inn.",
+        "participants": [
+          "Jim Hawkins",
+          "Old Sailor (Captain)"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The captain introduces himself and pays for his stay with gold coins.",
+        "participants": [
+          "Old Sailor (Captain)",
+          "Keeper of the Admiral Benbow Inn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim Hawkins is instructed to be alert for a seafaring man with one leg in exchange for monthly silver fourpenny pieces.",
+        "participants": [
+          "Old Sailor (Captain)",
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "The captain's behavior is described as unsettling and he avoids speaking to seafaring men who stay at the inn.",
+        "participants": [
+          "Old Sailor (Captain)"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Inn patrons"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Dr. Livesey intervenes when the captain disrupts a dinner conversation by singing and threatening others with his knife.",
+        "participants": [
+          "Old Sailor (Captain)",
+          "Dr. Livesey"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Inn patrons"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience captures the eerie atmosphere of the Admiral Benbow Inn with its isolated location, the ominous presence of the captain, and the persistent rumbling of storms and seagulls. The sound of singing sea songs and clinking glasses add to the unsettling backdrop."
+  },
+  "2": {
+    "summary": "In this chapter, Jim Hawkins observes mysterious events surrounding Billy Bones at the Admiral Benbow Inn. It's winter, and Bones regularly walks along the beach with a cutlass and telescope. On one January morning, an unknown man named Black Dog visits the inn seeking Bones. After a tense confrontation and a brief fight in which Black Dog is wounded but escapes, Bones suffers what appears to be a stroke. Dr. Livesey intervenes, treating him and warning him about alcohol's dangers.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "narrator",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Billy Bones (Captain)",
+        "aliases": [],
+        "role": "unpleasant guest at the inn; has a cut on his right cheek and carries weapons",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Black Dog",
+        "aliases": [
+          "mate Bill"
+        ],
+        "role": "mysterious visitor seeking Billy Bones, wounded in shoulder during fight with him",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "visiting doctor who treats Billy Bones after his stroke",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Admiral Benbow Inn",
+        "description": "The setting of the chapter, an inn where Jim Hawkins and his mother run a business. The room is filled with tension when Black Dog arrives to confront Billy Bones."
+      },
+      {
+        "name": "Beach near Admiral Benbow Inn",
+        "description": "Billy Bones walks along this beach regularly in winter carrying weapons such as cutlass and telescope"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Black Dog visits the inn early one January morning.",
+        "participants": [
+          "Jim Hawkins",
+          "Black Dog"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Black Dog confronts Billy Bones in the parlour, leading to a fight.",
+        "participants": [
+          "Billy Bones",
+          "Black Dog"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "After the fight, Black Dog flees from the inn over the hill.",
+        "participants": [
+          "Billy Bones",
+          "Black Dog"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Billy Bones appears to suffer a stroke after the confrontation.",
+        "participants": [
+          "Billy Bones"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Mrs. Hawkins (mother of Jim)",
+          "Dr. Livesey"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "A pinching, frosty morning with grey hoar-frost covering the cove and soft ripples lapping onto stones; the sun is still low on the horizon."
+  },
+  "3": {
+    "summary": "Chapter 3: The Black Spot introduces Jim\u2019s interactions with an ill pirate captain who is lying in bed at the inn where his father works. The captain pleads for rum, warns about a 'black spot,' and confides information about Flint's treasure to Jim under threats from a man named Black Dog. A blind beggar arrives and conducts a mysterious transaction with the captain before leaving abruptly. The captain then dies suddenly from apoplexy.",
+    "characters": [
+      {
+        "name": "Jim",
+        "aliases": [],
+        "role": "protagonist, delivering medicine and rum to the sick pirate",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "The Captain",
+        "aliases": [
+          "the old buccaneer"
+        ],
+        "role": "ailing pirate who confides in Jim about Flint's treasure",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Black Dog",
+        "aliases": [],
+        "role": "mentioned as a threat to the captain",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Doctor",
+        "aliases": [],
+        "role": "medical provider for the captain, not present in this chapter but referenced multiple times",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Mother (unnamed)",
+        "aliases": [],
+        "role": "not directly interacted with, only mentioned by Jim",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Admiral Benbow Inn",
+        "description": "A coastal inn where the captain resides and Black Dog arrives."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim brings drinks and medicines to the ill pirate captain.",
+        "participants": [
+          "Jim",
+          "The Captain"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain requests Jim to fetch him rum, threatening consequences for denying it.",
+        "participants": [
+          "The Captain",
+          "Jim"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain curses doctors and warns of 'the black spot,' a form of disapproval from fellow pirates.",
+        "participants": [
+          "The Captain"
+        ],
+        "witnesses": [
+          "Jim"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Captain reveals to Jim that Flint's treasure is in his old sea-chest and gives him instructions for dealing with threats (Black Dog, others).",
+        "participants": [
+          "The Captain",
+          "Jim"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "A blind beggar arrives and conducts a mysterious transaction with the captain involving rum and an object.",
+        "participants": [
+          "Blind Beggar",
+          "The Captain",
+          "Jim"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Captain dies suddenly from apoplexy after the blind beggar leaves.",
+        "participants": [
+          "The Captain"
+        ],
+        "witnesses": [
+          "Jim"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience is characterized by a tense, eerie atmosphere in the inn. Sounds of a sick man pleading for rum and the sudden appearance of an ominous blind figure create a suspenseful soundscape."
+  },
+  "4": {
+    "summary": "In Chapter 4 of 'Treasure Island,' Jim Hawkins and his mother face a perilous situation after finding the dead body of Captain Flint at the Admiral Benbow Inn. They leave the house to seek help from nearby villagers but return with no assistance, carrying only a pistol for protection. Upon returning to the inn, they retrieve a chest belonging to Captain Flint that contains various items including weapons and foreign currency. As they count the money due them, they hear the approaching footsteps of the blind beggar, causing them to flee into hiding to avoid capture.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Narrator, protagonist who discovers Captain Flint's body and helps his mother retrieve money from the chest.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Mother (unnamed)",
+        "aliases": [],
+        "role": "Jim's mother, determined to retrieve the money owed by Captain Flint despite danger.",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Admiral Benbow Inn",
+        "description": "The setting where Jim and his mother confront the aftermath of Captain Flint's death, and where they attempt to retrieve the chest."
+      },
+      {
+        "name": "Nearby Hamlet",
+        "description": "A location visited by Jim and his mother for help but from which they return without assistance."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim informs his mother about Captain Flint's death.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [
+          "Mother"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim and his mother leave the Admiral Benbow Inn to seek help from nearby villagers.",
+        "participants": [
+          "Jim Hawkins",
+          "Mother"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Villagers refuse to accompany Jim and his mother back to the inn.",
+        "participants": [
+          "Local Villagers"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Mother"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim and his mother return to the Admiral Benbow Inn at night.",
+        "participants": [
+          "Jim Hawkins",
+          "Mother"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "They retrieve a chest from Captain Flint's room containing various items including foreign currency, pistols, and other valuables.",
+        "participants": [
+          "Jim Hawkins",
+          "Mother"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "As they count the money, Jim hears approaching footsteps of the blind beggar and warns his mother.",
+        "participants": [
+          "Jim Hawkins",
+          "Mother"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "They hide under a bridge when pursued by the blind man and others who are searching for them.",
+        "participants": [
+          "Jim Hawkins",
+          "Mother"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "A cold, frosty night with fog rolling in, low wash of waves from nearby coves, croaking of wood animals, and the red glow of a rising moon through the mist."
+  },
+  "5": {
+    "summary": "In Chapter 5 of 'Treasure Island', Jim Hawkins observes a group of buccaneers led by the blind beggar Pew attempting to search for treasure they believe is hidden at the Admiral Benbow inn. The intruders are interrupted by the arrival of revenue officers and local residents, leading to a chaotic confrontation and Pew's fatal encounter with horses. Jim helps convey this information to Supervisor Dance, who rides off to report the incident.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Narrator and protagonist",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Pew (the blind beggar)",
+        "aliases": [
+          "Old Pew"
+        ],
+        "role": "Leader of the buccaneers",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Bill (the dead captain)",
+        "aliases": [],
+        "role": "Former resident of Admiral Benbow",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Mother Hawkins",
+        "aliases": [],
+        "role": "Jim's mother, witness to events",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Supervisor Dance",
+        "aliases": [],
+        "role": "Revenue officer in charge of the area",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Admiral Benbow Inn",
+        "description": "The scene where Jim hides and observes the buccaneers searching for treasure."
+      },
+      {
+        "name": "Kitt's Hole",
+        "description": "Location of a lugger ship that has been alerted by Pew's activities at Admiral Benbow."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim Hawkins sneaks back to observe the approaching buccaneers.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Buccaneers arrive at Admiral Benbow and begin searching for treasure, led by Pew.",
+        "participants": [
+          "Pew",
+          "Bill (dead)",
+          "Other buccaneers"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "A whistle signal from the hillside warns of approaching danger, causing Pew to order his men to scatter.",
+        "participants": [
+          "Pew",
+          "Other buccaneers"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Horses and riders arrive on the scene, causing Pew to flee towards the hamlet.",
+        "participants": [
+          "Supervisor Dance",
+          "Revenue officers",
+          "Local residents"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Pew is trampled by horses and killed, leading to the arrival of Supervisor Dance.",
+        "participants": [
+          "Supervisor Dance",
+          "Revenue officers",
+          "Local residents"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim helps convey information about Pew and the treasure to Supervisor Dance.",
+        "participants": [
+          "Jim Hawkins",
+          "Supervisor Dance"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      }
+    ],
+    "ambience": "The dominant sensory backdrop is one of tension, fear, and chaos. Sounds include hurried footsteps, the clash of fighting, rattling feet pounding through the inn, breaking glass, shouts, curses, pistol shots, and distant hoofbeats."
+  },
+  "6": {
+    "summary": "Jim Hawkins delivers an oilskin packet to Dr. Livesey and Squire Trelawney after a harrowing encounter with Bill Bones' former shipmates at the Admiral Benbow Inn. The contents of the packet contain clues about Captain Flint's buried treasure, including a book detailing his pirate activities and a map showing the location of his hidden wealth. Dr. Livesey and Squire Trelawney are excited by this discovery and plan to set sail in search of the treasure.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Delivers the oilskin packet containing Captain Flint's clues about buried treasure to Dr. Livesey and Squire Trelawney.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "Examines the contents of the oilskin packet with Squire Trelawney, interpreting them as evidence of Captain Flint's wealth and planning a voyage to find it.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "Interprets the clues in the oilskin packet and enthusiastically plans an expedition to search for Flint's buried treasure.",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Dr. Livesey\u2019s House",
+        "description": "Where Jim Hawkins first delivers the oilskin packet, leading to a discussion with Dr. Livesey and Squire Trelawney about Captain Flint's treasure."
+      },
+      {
+        "name": "Squire Trelawney\u2019s Hall",
+        "description": "The location where Jim Hawkins meets Dr. Livesey and Squire Trelawney after delivering the oilskin packet from Bill Bones' inn."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim delivers an oilskin packet to Dr. Livesey at the squire\u2019s hall.",
+        "participants": [
+          "Jim Hawkins",
+          "Dr. Livesey"
+        ],
+        "witnesses": [
+          "Squire Trelawney"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Dr. Livesey and Squire Trelawney examine the contents of the oilskin packet, revealing a book detailing Captain Flint's pirate activities and a map showing his buried treasure.",
+        "participants": [
+          "Dr. Livesey",
+          "Squire Trelawney"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Dr. Livesey and Squire Trelawney plan an expedition to search for Captain Flint's buried treasure.",
+        "participants": [
+          "Dr. Livesey",
+          "Squire Trelawney"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience is set in the library of Squire Trelawney\u2019s hall, where a bright fire burns and the room is filled with bookcases and busts. The atmosphere is one of excitement and anticipation as the characters discuss plans for an adventure to search for Captain Flint's buried treasure."
+  },
+  "7": {
+    "summary": "Chapter VII details Tom's anticipation and excitement about joining the adventure aboard the Hispaniola in Bristol. Dr. Livesey sends a letter through Tom and Redruth, revealing that the ship is ready for sea, detailing its acquisition and crew recruitment, including Long John Silver as cook. Squire Trelawney meets Tom at Bristol where preparations are made for their imminent departure.",
+    "characters": [
+      {
+        "name": "Tom",
+        "aliases": [],
+        "role": "narrator",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "mentioned in letter, not present",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "letter writer and ship's benefactor",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Tom Redruth",
+        "aliases": [],
+        "role": "gamekeeper accompanying Tom",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "John Silver",
+        "aliases": [],
+        "role": "newly recruited ship\u2019s cook, mentioned in letter",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Hall",
+        "description": "Where Tom lives under the charge of Redruth."
+      },
+      {
+        "name": "Admiral Benbow",
+        "description": "Tom's mother runs this inn and it has been repaired by Squire Trelawney."
+      },
+      {
+        "name": "Royal George on the heath",
+        "description": "Where Tom and Redruth board the mail coach to Bristol."
+      },
+      {
+        "name": "Old Anchor Inn, Bristol",
+        "description": "Location of the letter regarding ship preparations."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Tom reads Dr. Livesey's letter delivered by Tom Redruth.",
+        "participants": [
+          "Tom",
+          "Tom Redruth"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Squire Trelawney meets Tom and Redruth in Bristol, discussing the imminent departure of Hispaniola.",
+        "participants": [
+          "Squire Trelawney",
+          "Tom",
+          "Tom Redruth"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Tom expresses excitement about joining Dr. Livesey and Squire Trelawney's adventure aboard Hispaniola.",
+        "participants": [
+          "Tom"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      }
+    ],
+    "ambience": "The chapter sets a backdrop of anticipation and maritime activity, with the scent of tar and salt air, the sounds of sailors working on ships, and distant singing from rigging. The excitement about sea travel is palpable."
+  },
+  "8": {
+    "summary": "In Chapter VIII of 'Treasure Island,' Jim meets Long John Silver at the Spy-glass tavern to deliver a note from Squire Trelawney. Upon entering, Jim recognizes Black Dog (a former buccaneer) and alerts Silver who sends someone after him but they lose track of him in the crowd. Silver claims innocence regarding this encounter and reassures Jim he will report the incident to Captain Trelawney. On their way back to the inn, Silver impresses Jim with his knowledge about ships and maritime lore. At the inn, Squire Trelawney and Dr. Livesey appreciate Silver\u2019s account but are disappointed Black Dog escaped.",
+    "characters": [
+      {
+        "name": "Jim",
+        "aliases": [],
+        "role": "The narrator and protagonist who meets Long John Silver at the Spy-glass tavern.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver",
+        "aliases": [
+          "John Silver"
+        ],
+        "role": "A one-legged tavern landlord and former seaman, met by Jim to deliver a note from Squire Trelawney.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Black Dog",
+        "aliases": [],
+        "role": "A former buccaneer who tries to avoid paying his bill at the Spy-glass tavern.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "The man who sent Jim to deliver a note to Long John Silver, mentioned but not present in this chapter.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "Discusses with the Squire about Long John Silver's account and approves of him.",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Spy-glass tavern",
+        "description": "A busy tavern in Bristol, located on the docks. It is a small place with newly painted signs, neat red curtains at windows, cleanly sanded floor and tobacco smoke inside."
+      },
+      {
+        "name": "Dock area of Bristol",
+        "description": "The setting where Jim travels to reach the Spy-glass tavern amidst crowds and busy dock activities."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim delivers a note from Squire Trelawney to Long John Silver.",
+        "participants": [
+          "Jim",
+          "Long John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver sends someone after Black Dog who escapes into the crowd.",
+        "participants": [
+          "Black Dog",
+          "Ben (unnamed)",
+          "Morgan",
+          "Long John Silver"
+        ],
+        "witnesses": [
+          "Jim"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Silver explains his innocence regarding Black Dog to Jim and promises to report the incident.",
+        "participants": [
+          "Jim",
+          "Long John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "On their way back, Silver educates Jim about ships and maritime lore.",
+        "participants": [
+          "Jim",
+          "Long John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Back at the inn, Squire Trelawney and Dr. Livesey discuss their impressions of Long John Silver's account.",
+        "participants": [
+          "Squire Trelawney",
+          "Dr. Livesey"
+        ],
+        "witnesses": [
+          "Jim",
+          "Long John Silver"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The setting is vibrant with the hustle and bustle of the Bristol docks, tobacco smoke inside the tavern, cheerful whistling from Long John Silver, loud conversations among seafaring men, and bustling crowd noises outside."
+  },
+  "9": {
+    "summary": "Chapter IX introduces conflicts aboard the Hispaniola. Captain Smollett expresses dissatisfaction with the voyage's secrecy, crew selection, and potential mutiny risks to Squire Trelawney, Dr. Livesey, and Mr. Arrow. He requests specific security measures which are accepted. Meanwhile, Long John Silver arrives on board, and the ship begins reconfiguring its layout for safety.",
+    "characters": [
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "captain of Hispaniola; concerned about voyage's secrecy and crew integrity",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "voyage's financier, confronts Captain Smollett over concerns",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "mediates conflict between Squire and Captain; advocates for security measures",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Mr. Arrow (mate)",
+        "aliases": [],
+        "role": "mates with Squire, but criticized by Captain Smollett for familiarity with crew",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver (cook)",
+        "aliases": [
+          "Jack"
+        ],
+        "role": "arrives on board and observes changes to ship layout",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Hispaniola",
+        "description": "Schooner sailing with the voyage's crew, undergoing reconfiguration of powder storage and cabin assignments."
+      },
+      {
+        "name": "port (departure point)",
+        "description": "Location where Hispaniola is docked before departure"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Hispaniola docks and Squire Trelawney meets with Mr. Arrow.",
+        "participants": [
+          "Squire Trelawney",
+          "Mr. Arrow"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain Smollett enters the cabin to speak privately with Squire Trelawney, Dr. Livesey and Mr. Arrow about his concerns regarding the voyage.",
+        "participants": [
+          "Captain Smollett",
+          "Squire Trelawney",
+          "Dr. Livesey",
+          "Mr. Arrow"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain Smollett expresses dissatisfaction with the secrecy of the voyage, crew selection and potential mutiny risks.",
+        "participants": [
+          "Captain Smollett",
+          "Squire Trelawney",
+          "Dr. Livesey"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain Smollett proposes security measures to prevent a possible mutiny and protect the cargo of powder and arms.",
+        "participants": [
+          "Captain Smollett",
+          "Squire Trelawney",
+          "Dr. Livesey"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Long John Silver arrives on board Hispaniola in a shore-boat with other crew members.",
+        "participants": [
+          "Long John Silver",
+          "other crew members"
+        ],
+        "witnesses": [
+          "Captain Smollett",
+          "Squire Trelawney",
+          "Dr. Livesey"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The ship's layout is changed to reconfigure powder storage and cabin assignments for increased security.",
+        "participants": [
+          "crew of Hispaniola"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "sounds of sailors working on the deck, shifting cargo, superintendence by Captain Smollett and Mr. Arrow, and general nautical activity aboard a ship preparing for sea."
+  },
+  "10": {
+    "summary": "Chapter 10 covers preparations for a voyage on the Hispaniola. The crew deals with Mr. Arrow's increasing drunkenness and his disappearance at sea, leading to the promotion of Job Anderson as mate. Long John Silver is introduced as the ship\u2019s cook, admired for his bravery and resourcefulness despite being disabled. He is also kind to Jim Hawkins, often engaging him in conversation about his parrot, Cap\u2019n Flint. The captain's distrust towards some crew members remains, while the squire and Captain Smollett maintain a tense relationship. Despite these challenges, morale aboard the ship is high with plenty of provisions. Near the end of the chapter, Jim overhears Long John Silver talking on deck, hinting at potential danger.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Narrator; main character",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver (Barbecue)",
+        "aliases": [],
+        "role": "Ship's cook; mysterious and influential figure among the crew",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "Voyage commander, skeptical about some of his crew members",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "Investor and sponsor of the voyage; distrustful of Captain Smollett",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Job Anderson (Boatswain)",
+        "aliases": [],
+        "role": "Promoted to mate following Mr. Arrow's disappearance",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Mr. Arrow",
+        "aliases": [],
+        "role": "First officer; becomes increasingly intoxicated and eventually disappears overboard at sea",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Hispaniola",
+        "description": "Ship on which the characters embark for Treasure Island"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Preparations and bustle as the Hispaniola sets sail.",
+        "participants": [
+          "crew"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Mr. Arrow's behavior deteriorates with increasing drunkenness, leading to his disappearance overboard.",
+        "participants": [
+          ""
+        ],
+        "witnesses": [
+          "crew"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Job Anderson is promoted as the new mate following Mr. Arrow\u2019s disappearance.",
+        "participants": [
+          "crew",
+          "Captain Smollett"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Long John Silver's resourcefulness and influence on board are detailed, including his interactions with Jim Hawkins.",
+        "participants": [
+          "Jim Hawkins",
+          "Long John Silver (Barbecue)"
+        ],
+        "witnesses": [
+          "crew"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Squire Trelawney and Captain Smollett maintain a tense relationship due to mutual distrust.",
+        "participants": [
+          "Squire Trelawney",
+          "Captain Smollett"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Jim overhears Long John Silver talking on deck, hinting at possible danger.",
+        "participants": [
+          "Long John Silver (Barbecue)"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      }
+    ],
+    "ambience": "The ambience is characterized by the sounds of a bustling ship preparing for departure: commands being shouted, the shrill note of the boatswain's whistle, men bustling around in lantern light. Later, it includes the sound of waves against the hull and the wind in the sails as they sail towards their destination."
+  },
+  "11": {
+    "summary": "In Chapter 11 of 'Treasure Island,' titled 'What I Heard in the Apple-Barrel (PART TWO--The Sea-cook),' Long John Silver holds a conversation with a young sailor named Dick and Israel Hands. Silver reminisces about his pirate past, emphasizing his skill at saving money and his fearlessness among pirates. He reassures Dick that they will wait until after finding the treasure to act on their plans. Meanwhile, Israel complains about waiting and expresses admiration for Silver's leadership. The trio discusses the fate of loyal crew members when they find the treasure, with Silver indicating a preference for execution. They drink rum together under the moonlight as land is spotted.",
+    "characters": [
+      {
+        "name": "Long John Silver",
+        "aliases": [
+          "Barbecue"
+        ],
+        "role": "quartermaster and cook",
+        "traits": [],
+        "speech_style": "'Gentlemen of fortune usually trusts little among themselves, and right they are...'"
+      },
+      {
+        "name": "Dick (unnamed in text)",
+        "aliases": [],
+        "role": "young sailor",
+        "traits": [],
+        "speech_style": "\u201cHe was the flower of the flock, was Flint!\u201d"
+      },
+      {
+        "name": "Israel Hands",
+        "aliases": [],
+        "role": "coxswain",
+        "traits": [],
+        "speech_style": "'Why, we\u2019re all seamen aboard here...'"
+      }
+    ],
+    "locations": [
+      {
+        "name": "ship's apple-barrel",
+        "description": "The scene of the conversation between Long John Silver and his crewmates."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Silver recounts past pirate adventures, emphasizing his survival skills and caution with money.",
+        "participants": [
+          "Long John Silver",
+          "Dick"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Israel Hands complains about waiting for the opportune moment to act on their plans.",
+        "participants": [
+          "Israel Hands",
+          "Long John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver outlines his plan to wait until after securing treasure before taking action against loyal crew members, expressing disapproval of the crew's drinking habits.",
+        "participants": [
+          "Long John Silver",
+          "Israel Hands"
+        ],
+        "witnesses": [
+          "Dick"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "The trio drinks rum together and discusses future plans under the moonlight.",
+        "participants": [
+          "Long John Silver",
+          "Dick",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "Aboard a ship, with sounds of conversation mingled with the creaking of the vessel and the distant call of the lookout spotting land."
+  },
+  "12": {
+    "summary": "Chapter XII of 'Treasure Island' details a critical moment aboard the Hispaniola as they approach an island with potential anchorage. Silver reveals his knowledge of Skeleton Island and its history, while Captain Smollett maintains command by praising the crew's efforts and arranging for a toast to their health. Jim Hawkins informs Dr. Livesey, Captain Smollett, and Squire Trelawney about Silver\u2019s mutinous plans overheard earlier. They discuss the precarious situation, acknowledging the need for careful planning as they have only seven loyal crew members against nineteen potential mutineers.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Narrator and protagonist",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "Commander of the ship",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "Confidant and advisor to Captain Smollett and Squire Trelawney",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "Ship's owner and financier of the voyage",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver",
+        "aliases": [
+          "John"
+        ],
+        "role": "Crew member with knowledge of Skeleton Island",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Hispaniola",
+        "description": "The ship on which the characters are traveling"
+      },
+      {
+        "name": "Skeleton Island",
+        "description": "An island with historical pirate significance, currently under consideration for anchorage and careening."
+      }
+    ],
+    "events": [
+      {
+        "summary": "All hands gather on deck as the Hispaniola approaches Skeleton Island.",
+        "participants": [
+          "Captain Smollett",
+          "Dr. Livesey",
+          "Squire Trelawney"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Hunter",
+          "Long John Silver"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver reveals knowledge about Skeleton Island, including its historical significance and anchorage details.",
+        "participants": [
+          "Captain Smollett",
+          "Silver"
+        ],
+        "witnesses": [
+          "Dr. Livesey",
+          "Squire Trelawney",
+          "Jim Hawkins",
+          "Hunter"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain Smollett commends the crew's efforts and organizes a toast to their health.",
+        "participants": [
+          "Captain Smollett"
+        ],
+        "witnesses": [
+          "crew members"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim Hawkins informs Dr. Livesey, Captain Smollett, and Squire Trelawney about Silver\u2019s mutinous plans overheard earlier.",
+        "participants": [
+          "Jim Hawkins",
+          "Dr. Livesey",
+          "Captain Smollett",
+          "Squire Trelawney"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "The group discusses the current situation and future strategy, acknowledging that only seven crew members are loyal to them.",
+        "participants": [
+          "Captain Smollett",
+          "Dr. Livesey",
+          "Squire Trelawney"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The deck of the Hispaniola is bustling with activity and tension as the ship approaches Skeleton Island under a crescent moon with fog lifting, creating an eerie yet hopeful atmosphere. The sound of crew members moving about the deck, issuing orders, and sharing in camaraderie through toasts sets the backdrop."
+  },
+  "13": {
+    "summary": "Chapter 13 of 'Treasure Island' describes Jim Hawkins' first day on the island as the Hispaniola approaches its anchorage. The ship is becalmed and rolling heavily in the ocean swell, with a gloomy and melancholy appearance of the island. Despite the oppressive heat and the grumbling crew, Jim volunteers for one of the boats to help anchor the ship near Skeleton Island. A growing sense of mutiny among the crew leads Captain Smollett and Dr. Livesey to consider allowing an afternoon ashore to ease tensions. This decision sparks a race to the beach, during which Jim slips away undetected, running into the island's dense foliage.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "protagonist and narrator",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver",
+        "aliases": [],
+        "role": "boatswain and apparent leader among crew members",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "ship's captain, concerned about the risk of mutiny",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "doctor aboard ship, expresses concern over potential illness on the island",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Treasure Island",
+        "description": "A gloomy and desolate island with grey woods, pine trees, and strange stone spires; the island is largely unexplored due to its remote and isolated nature."
+      },
+      {
+        "name": "Skeleton Island",
+        "description": "An unnamed part of Treasure Island where the ship anchors in a narrow passage behind it."
+      }
+    ],
+    "events": [
+      {
+        "summary": "The Hispaniola is becalmed half a mile from the island's coast.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [
+          "crew members"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The ship is anchored near Skeleton Island, and Jim volunteers to help with anchoring.",
+        "participants": [
+          "Jim Hawkins",
+          "Anderson (boat commander)",
+          "crew members"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Long John Silver stands by the steersman and guides the ship through the narrow passage around Skeleton Island.",
+        "participants": [
+          "Long John Silver",
+          "steersman"
+        ],
+        "witnesses": [
+          "crew members"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "A council is held in the cabin to discuss the risk of mutiny among the crew.",
+        "participants": [
+          "Captain Smollett",
+          "Dr. Livesey",
+          "squire"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The captain announces an afternoon ashore for the crew, hoping to ease tensions and prevent a mutiny.",
+        "participants": [
+          "Captain Smollett",
+          "crew members"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "A race ensues as the boats head towards the beach; Jim sneaks away from his boat undetected.",
+        "participants": [
+          "Jim Hawkins",
+          "crew members"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience is characterized by oppressive heat, sweltering conditions, and a pervasive sense of unease. The sound of the ship creaking and groaning under the swell of the ocean is punctuated by the grumbling of the crew members as they work to anchor the vessel. Additionally, there are sounds of birds crying in the distance from the island's shores, and the distant boom of surf against rocks and beaches."
+  },
+  "14": {
+    "summary": "[Chapter 14: The First Blow] Jim Hawkins explores an uninhabited part of Treasure Island after escaping Long John Silver. He encounters two pirates, Silver and Tom, who are discussing their plans near the marsh. During this conversation, a fellow pirate named Alan is killed in the distance. Silver then attacks and kills Tom when he defies him. Jim faints briefly from shock but regains consciousness to hear Silver blowing a whistle signal for other pirates. Terrified, Jim flees deeper into the island.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "protagonist",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver",
+        "aliases": [],
+        "role": "mutineer leader",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Tom",
+        "aliases": [],
+        "role": "pirate, victim of murder by Long John Silver",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Alan",
+        "aliases": [],
+        "role": "victim of murder by another pirate; mentioned only in passing",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "unspecified part of Treasure Island near the marsh and hills",
+        "description": "A stretch of sandy, undulating land with live oaks, twisted trees, and a reedy fen. It includes a small hill with two peaks."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim Hawkins explores an uninhabited part of the island after escaping Long John Silver.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Two pirates, Silver and Tom, discuss their plans near the marsh; a fellow pirate named Alan is killed in the distance.",
+        "participants": [
+          "Long John Silver",
+          "Tom"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Silver attacks and kills Tom after Tom defies him.",
+        "participants": [
+          "Long John Silver",
+          "Tom"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Silver blows a whistle signal for other pirates to gather.",
+        "participants": [
+          "Long John Silver"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Terrified, Jim flees deeper into the island and encounters live oaks that grow more widely apart with scattered pines.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience of the chapter includes the sounds of birds, rustling leaves in dense vegetation, and distant human voices. The marsh steams in strong sunlight, with occasional bird cries indicating nearby activity. After Alan's death, a long scream echoes through the landscape followed by silence until Jim hears hails between Silver and his comrades."
+  },
+  "15": {
+    "summary": "Jim encounters Ben Gunn, a marooned man who lived on the island for three years after being cast away by his shipmates. Despite initial fear, Jim learns Gunn wants to help him and offers assistance if he can receive financial compensation from Squire Trelawney. They discuss Flint's treasure, and as they run towards the anchorage where a battle is occurring, Gunn shares more about his time on the island.",
+    "characters": [
+      {
+        "name": "Jim",
+        "aliases": [],
+        "role": "protagonist",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Ben Gunn",
+        "aliases": [
+          "poor Ben Gunn"
+        ],
+        "role": "marooned man who offers help to Jim",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "The island with steep and stony hills, pine trees, and a cemetery",
+        "description": "A desolate place where Ben Gunn has lived for three years."
+      },
+      {
+        "name": "Anchorage area",
+        "description": "Where the Union Jack is seen fluttering above a wood during a battle."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim sees and hears something suspicious that makes him stop.",
+        "participants": [
+          "Jim"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "A figure flits around the trees, causing Jim to retreat towards the boats.",
+        "participants": [
+          "Jim",
+          "Ben Gunn (unseen)"
+        ],
+        "witnesses": [
+          "Jim"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Ben Gunn appears and tries to head off Jim.",
+        "participants": [
+          "Ben Gunn",
+          "Jim"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim recognizes Ben Gunn as a man, reassures himself, and recalls his pistol.",
+        "participants": [
+          "Jim",
+          "Ben Gunn (unseen)"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Ben Gunn kneels down and offers his hands in supplication to Jim.",
+        "participants": [
+          "Jim",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim asks who Ben Gunn is, and he introduces himself.",
+        "participants": [
+          "Jim",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Ben Gunn explains his situation of being marooned on the island for three years.",
+        "participants": [
+          "Jim",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Jim and Ben Gunn discuss Jim's predicament and plans to escape.",
+        "participants": [
+          "Jim",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Ben Gunn tells Jim about his time on the island and Flint's treasure.",
+        "participants": [
+          "Jim",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The sound of a cannon shot is heard, followed by gunfire.",
+        "participants": [
+          "Scurvy mutineers (indirect)"
+        ],
+        "witnesses": [
+          "Jim",
+          "Ben Gunn"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Jim and Ben Gunn run towards the anchorage where a battle is occurring.",
+        "participants": [
+          "Jim",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience includes sounds of gravel dislodging from steep stony hills, running footsteps, rustling trees and foliage as Ben Gunn moves swiftly, the distant thunder of a cannon shot and small arms fire."
+  },
+  "16": {
+    "summary": "In Chapter 16 of 'Treasure Island,' Dr. Livesey and Captain Smollett discuss their situation aboard the Hispaniola with no wind to help them escape from the mutineers who remain on board. Jim Hawkins is reported missing after leaving in a boat. Dr. Livesey and Hunter decide to go ashore for information but encounter two men guarding boats, leading Dr. Livesey to proceed cautiously. Upon reaching the stockade, he learns of Jim's potential danger and devises a plan involving provisions from the ship. With the help of Redruth, they load the jolly-boat with necessary supplies under threat from the mutineers on board and transfer them safely to shore. Captain Smollett then persuades Abraham Gray to join him by threatening to leave him behind. The group successfully escapes to the stockade while dealing cautiously with the remaining mutineers aboard.",
+    "characters": [
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "narrator, protagonist who devises and executes the plan to transfer provisions and personnel from the Hispaniola to shore",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "leads the crew aboard the Hispaniola and persuades Abraham Gray to join him",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "present but shaken, concerned about Jim Hawkins's safety",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Hunter",
+        "aliases": [],
+        "role": "helps Dr. Livesey execute the plan to transfer provisions and personnel from the Hispaniola to shore",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Abraham Gray",
+        "aliases": [],
+        "role": "mutineer persuaded by Captain Smollett to leave the ship",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Redruth",
+        "aliases": [],
+        "role": "serves as a lookout and assists in loading provisions onto the jolly-boat",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Hispaniola",
+        "description": "The ship where Dr. Livesey, Captain Smollett, and Squire Trelawney are discussing their situation with the mutineers aboard."
+      },
+      {
+        "name": "Anchorage near stockade",
+        "description": "Where two men guard boats during Dr. Livesey's and Hunter\u2019s journey to shore"
+      },
+      {
+        "name": "Stockade",
+        "description": "A fortified position on the island where provisions are transferred from the Hispaniola, also a location of strategic importance due to its water supply."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Dr. Livesey and Hunter plan their departure from the ship.",
+        "participants": [
+          "Dr. Livesey",
+          "Hunter"
+        ],
+        "witnesses": [
+          "Captain Smollett",
+          "Squire Trelawney"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Dr. Livesey and Hunter encounter two men guarding boats on shore, but proceed to the stockade.",
+        "participants": [
+          "Dr. Livesey",
+          "Hunter"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Upon reaching the stockade, Dr. Livesey realizes they lack water supplies.",
+        "participants": [
+          "Dr. Livesey"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "A man's death cry is heard on shore, alarming Dr. Livesey and suggesting Jim Hawkins' potential danger.",
+        "participants": [
+          "Dr. Livesey"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Dr. Livesey returns to the ship with a plan for provisioning the stockade.",
+        "participants": [
+          "Dr. Livesey",
+          "Hunter"
+        ],
+        "witnesses": [
+          "Captain Smollett",
+          "Squire Trelawney"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Redruth is posted in the galley as lookout while provisions are transferred.",
+        "participants": [
+          "Redruth"
+        ],
+        "witnesses": [
+          "Dr. Livesey",
+          "Hunter",
+          "Captain Smollett",
+          "Squire Trelawney"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The jolly-boat is loaded with supplies for the stockade, and Dr. Livesey and Hunter make two trips.",
+        "participants": [
+          "Dr. Livesey",
+          "Hunter"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain Smollett persuades Abraham Gray to leave the ship by threatening to abandon him.",
+        "participants": [
+          "Captain Smollett",
+          "Abraham Gray"
+        ],
+        "witnesses": [
+          "Redruth"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience is marked by tension and urgency. The air is filled with the sound of the sea, occasional shouts from the sailors on board and ashore, and the distant cry of a man in distress."
+  },
+  "17": {
+    "summary": "The fifth trip to the shore with an overloaded jolly boat faces several dangers including strong currents sweeping them off course and pirate threats. The crew tries to navigate against the tide, but pirates manage to retrieve Flint's gun from the Hispaniola. A shot is fired by Mr. Trelawney, one of the pirates falls, and the remaining pirates prepare to fire back. In a desperate attempt to evade the shot, the boat sinks slightly, causing its occupants to abandon it safely. The crew wades ashore with reduced supplies and weapons while facing the threat of being cut off from their fort by other approaching pirates.",
+    "characters": [
+      {
+        "name": "The Doctor",
+        "aliases": [],
+        "role": "narrator",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [
+          "captain"
+        ],
+        "role": "leader, rower",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Trelawney",
+        "aliases": [
+          "Mr. Trelawney",
+          "squire"
+        ],
+        "role": "rower, marksman",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Redruth",
+        "aliases": [],
+        "role": "rower",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Gray",
+        "aliases": [],
+        "role": "crew member",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "The Hispaniola's basin",
+        "description": "An area near the ship where strong currents and rippling water make navigation difficult."
+      },
+      {
+        "name": "Shore behind the point",
+        "description": "A landing place threatened by pirate boats approaching from both sea and land."
+      }
+    ],
+    "events": [
+      {
+        "summary": "The jolly-boat is overloaded with five men and supplies.",
+        "participants": [
+          "Captain Smollett",
+          "Trelawney",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Strong ebb current threatens to sweep the boat away from its intended landing place.",
+        "participants": [
+          "Captain Smollett",
+          "Trelawney",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain orders the crew to trim the boat and maintain a steady course despite the tide.",
+        "participants": [
+          "Captain Smollett",
+          "Trelawney",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Pirates are observed retrieving Flint's gun from Hispaniola, threatening the crew.",
+        "participants": [
+          "Israel Hands and four other pirates"
+        ],
+        "witnesses": [
+          "Captain Smollett",
+          "Trelawney",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "The captain asks Trelawney to shoot one of the pirates, specifically Israel Hands.",
+        "participants": [
+          "Captain Smollett",
+          "Trelawney"
+        ],
+        "witnesses": [
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Trelawney fires a shot, but misses the intended target and hits another pirate.",
+        "participants": [
+          "Trelawney"
+        ],
+        "witnesses": [
+          "Captain Smollett",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The crew hears approaching voices from pirates on shore.",
+        "participants": [],
+        "witnesses": [
+          "Captain Smollett",
+          "Trelawney",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "The boat sinks slightly after Trelawney's shot, leaving the crew and supplies in peril.",
+        "participants": [
+          "Captain Smollett",
+          "Trelawney",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The crew abandons the sinking boat and wades ashore with reduced supplies.",
+        "participants": [
+          "Captain Smollett",
+          "Trelawney",
+          "Redruth",
+          "Gray",
+          "Doctor"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The scene is marked by the sound of rushing water, splashes from waves and ripples, voices shouting orders, the ominous splash as a round shot is placed on deck, and the sharp crack of gunfire."
+  },
+  "18": {
+    "summary": "Chapter 18 of Treasure Island describes a tense confrontation between the protagonists and mutineers near the stockade. The main characters prepare for battle, with Jim Hawkins joining them later. Key events include exchanging weapons, firing at approaching enemies, discovering Tom Redruth wounded, and dealing with ongoing attacks from mutineers.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "cabin-boy; joins the protagonists near the end of the chapter",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "ship\u2019s doctor, actively involved in battle preparations and caring for wounded",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "owner; exchanges weapons with Jim Hawkins to ensure his weapon is effective",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Abraham Gray",
+        "aliases": [],
+        "role": "carpenter\u2019s mate; receives a cutlass from Dr. Livesey for self-defense",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "master of the ship; coordinates defensive efforts and sets up the British flag",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "John Hunter",
+        "aliases": [],
+        "role": "owner\u2019s servant, on guard duty",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Richard Joyce",
+        "aliases": [],
+        "role": "owner\u2019s servant, participates in defense",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Tom Redruth",
+        "aliases": [],
+        "role": "old gamekeeper; fatally wounded by a shot from the mutineers",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Stockade",
+        "description": "Enclosure on Treasure Island where protagonists prepare for and engage in battle against the mutineers."
+      },
+      {
+        "name": "Log-house",
+        "description": "Structure within the stockade used by the protagonists as a defensive position and shelter."
+      }
+    ],
+    "events": [
+      {
+        "summary": "The group makes their way to the stockade, encountering approaching mutineers.",
+        "participants": [
+          "Dr. Livesey",
+          "Squire Trelawney",
+          "Captain Smollett",
+          "Abraham Gray",
+          "John Hunter",
+          "Richard Joyce"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Tom Redruth is fatally wounded by a shot from the mutineers.",
+        "participants": [
+          "Dr. Livesey",
+          "Squire Trelawney"
+        ],
+        "witnesses": [
+          "Captain Smollett",
+          "John Hunter",
+          "Richard Joyce"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "The captain sets up a British flag at the corner of the log-house.",
+        "participants": [
+          "Captain Smollett",
+          "Hunter"
+        ],
+        "witnesses": [
+          "Dr. Livesey",
+          "Squire Trelawney",
+          "Abraham Gray",
+          "John Hunter",
+          "Richard Joyce"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Mutineers fire cannonballs at the stockade, causing minimal damage.",
+        "participants": [],
+        "witnesses": [
+          "Dr. Livesey",
+          "Squire Trelawney",
+          "Captain Smollett",
+          "Abraham Gray",
+          "John Hunter",
+          "Richard Joyce"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Gray and Hunter volunteer to retrieve stores, but encounter mutineers stealing supplies.",
+        "participants": [
+          "Gray",
+          "Hunter"
+        ],
+        "witnesses": [
+          "Dr. Livesey",
+          "Squire Trelawney",
+          "Captain Smollett",
+          "John Hunter",
+          "Richard Joyce"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim Hawkins arrives safely at the stockade.",
+        "participants": [],
+        "witnesses": [
+          "Hunter",
+          "Dr. Livesey",
+          "Squire Trelawney"
+        ],
+        "location": "",
+        "is_secret": true
+      }
+    ],
+    "ambience": "The setting is tense and dangerous, with sounds of approaching enemies, gunfire, and cannon fire creating a backdrop of conflict and urgency."
+  },
+  "19": {
+    "summary": "Jim Hawkins encounters Ben Gunn who advises caution about approaching the stockade. Gunfire from the mutineers causes Jim to hide until nightfall when he returns to find his friends. Inside the stockade, preparations are made for defense under Captain Smollett's leadership with discussions on strategy and morale-boosting activities.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Narrator",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Ben Gunn",
+        "aliases": [
+          "Gunn"
+        ],
+        "role": "Adviser to Jim",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "Leader of the loyalists in the stockade",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Doctor Livesey",
+        "aliases": [],
+        "role": "Part of the garrison in the stockade, discusses strategy with Captain Smollett and Jim Hawkins",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "Part of the garrison in the stockade",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Skeleton Island",
+        "description": "Island with a sandy spit and an anchorage."
+      },
+      {
+        "name": "Stockade",
+        "description": "A log-house made of pine trunks surrounded by a defensive enclosure on a knoll near the beach. Inside is a makeshift spring and fireplace, though it's cold and windy within."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim meets Ben Gunn who warns him against approaching the stockade.",
+        "participants": [
+          "Jim Hawkins",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Mutineers bombard the area near Jim and Ben, causing both to flee in different directions.",
+        "participants": [
+          "Jim Hawkins",
+          "Ben Gunn"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The HISPANIOLA flies the Jolly Roger flag during an attack on the stockade.",
+        "participants": [
+          "Mutineers"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Ben Gunn"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim returns to the stockade where he is warmly welcomed by his friends.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain Smollett organizes the loyalists into watches and assigns duties.",
+        "participants": [
+          "Captain Smollett",
+          "Doctor Livesey",
+          "Squire Trelawney",
+          "Gray",
+          "Hunter",
+          "Joyce"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Old Tom Redruth is buried under the Union Jack.",
+        "participants": [
+          "Captain Smollett's group"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The loyalists discuss their prospects, including the effect of rum and climate on the mutineers' morale and health.",
+        "participants": [
+          "Doctor Livesey",
+          "Captain Smollett",
+          "Squire Trelawney"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver approaches the stockade under a flag of truce, surprising those inside.",
+        "participants": [
+          "Silver"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Captain Smollett's group"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The sound of cannon fire, rustling leaves and sea breeze, and later the roaring and singing of mutineers late into the night."
+  },
+  "20": {
+    "summary": "Captain Smollett and his crew confront Long John Silver and another mutineer outside the stockade. Despite initial hostility, Silver attempts to negotiate terms for peace. After a heated exchange, negotiations fail when Captain Smollett refuses any compromise and threatens severe consequences if they continue their aggression.",
+    "characters": [
+      {
+        "name": "Captain Alexander Smollett",
+        "aliases": [],
+        "role": "Commander of the loyal crew",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver",
+        "aliases": [],
+        "role": "Leader of the mutineers, seeking to negotiate terms",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Mr. Gray",
+        "aliases": [],
+        "role": "Mentioned but does not appear in person",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Doctor Livesey",
+        "aliases": [],
+        "role": "Participates by taking a lookout position",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Acts as sentry on the east side of the stockade",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Stockade (outside and inside)",
+        "description": "A defensive fortification where Captain Smollett's crew is stationed, outside in the cold morning air with a misty environment from the nearby morass."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Two men approach the stockade, one waving a white cloth and the other being Long John Silver.",
+        "participants": [
+          "Captain Smollett",
+          "Long John Silver"
+        ],
+        "witnesses": [
+          "Doctor Livesey",
+          "Jim Hawkins",
+          "Mr. Gray"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Captain Smollett gives instructions to his crew to keep watch and load muskets in case of treachery.",
+        "participants": [
+          "Captain Smollett",
+          "Doctor Livesey",
+          "Jim Hawkins",
+          "Mr. Gray"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver negotiates with Captain Smollett for safe passage inside the stockade and proposes terms to end hostilities.",
+        "participants": [
+          "Long John Silver",
+          "Captain Smollett"
+        ],
+        "witnesses": [
+          "Doctor Livesey",
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The negotiation ends in failure as Captain Smollett refuses Silver's demands and threatens retaliation if the mutineers continue their aggression.",
+        "participants": [
+          "Long John Silver",
+          "Captain Smollett"
+        ],
+        "witnesses": [
+          "Doctor Livesey",
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The morning is extremely cold with a low mist from the nearby morass, creating an eerie and damp atmosphere. The environment contrasts sharply with the bright and cloudless sky above the trees."
+  },
+  "21": {
+    "summary": "In Chapter 21 of 'Treasure Island,' Captain Smollett prepares for an attack from mutineers led by Silver. He arranges his defenders and warns them to be disciplined. After a prolonged wait, the pirates begin their assault with gunfire; several are killed or injured before they manage to breach the stockade. The defenders engage in hand-to-hand combat outside the house, defeating the attackers. However, at least five of Smollett's men suffer injuries: Joyce is killed by gunfire, Hunter is knocked unconscious, and Captain Smollett himself is wounded while protecting Mr. Trelawney.",
+    "characters": [
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "Lead defender against the pirates",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey (Doctor)",
+        "aliases": [],
+        "role": "Defends the door and provides medical expertise",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Mr. Trelawney (Squire)",
+        "aliases": [],
+        "role": "One of the defenders, wounded in the attack",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Gray",
+        "aliases": [],
+        "role": "Reliable defender at his post",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Hunter",
+        "aliases": [],
+        "role": "Defender on east side, injured but survives",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Joyce",
+        "aliases": [],
+        "role": "Defender on west side, killed in the attack",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "The Block House (Stockade)",
+        "description": "A fortified structure with loopholes for muskets and a porch door."
+      },
+      {
+        "name": "Surrounding woods",
+        "description": "Area where the attacking pirates hide before launching their assault."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Captain Smollett organizes his men to prepare for an attack.",
+        "participants": [
+          "Captain Smollett",
+          "Dr. Livesey (Doctor)",
+          "Mr. Trelawney (Squire)",
+          "Gray",
+          "Hunter"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Joyce fires the first shot at a perceived pirate, signaling the start of the attack.",
+        "participants": [
+          "Joyce"
+        ],
+        "witnesses": [
+          "Captain Smollett",
+          "Dr. Livesey (Doctor)",
+          "Mr. Trelawney (Squire)"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Pirates launch a volley of gunfire from the surrounding woods.",
+        "participants": [],
+        "witnesses": [
+          "Captain Smollett",
+          "Dr. Livesey (Doctor)",
+          "Mr. Trelawney (Squire)"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "A group of pirates attacks by scaling the stockade, and fighting breaks out inside.",
+        "participants": [
+          "Job Anderson",
+          "Hunter",
+          "Gray",
+          "Dr. Livesey (Doctor)",
+          "Captain Smollett",
+          "Mr. Trelawney (Squire)"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Hand-to-hand combat occurs outside the stockade, resulting in several casualties on both sides.",
+        "participants": [
+          "Job Anderson",
+          "Hunter",
+          "Gray",
+          "Dr. Livesey (Doctor)",
+          "Captain Smollett",
+          "Mr. Trelawney (Squire)"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The defending party regroups inside the block house, with several casualties among their ranks.",
+        "participants": [
+          "Dr. Livesey (Doctor)",
+          "Gray",
+          "Mr. Trelawney (Squire)"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The setting features a tense atmosphere of anticipation and combat, with sounds of gunfire, shouting, and the clash of blades. The clearing around the block house is initially damp but soon becomes hot and dusty as the sun rises."
+  },
+  "22": {
+    "summary": "In Chapter 22 of 'Treasure Island,' Jim Hawkins begins his sea adventure by planning an escape from the island to find Ben Gunn's hidden boat. After treating his minor injuries and aiding with dinner preparations, Jim secretly takes biscuits and pistols before escaping the fort to explore the east coast of the island. He encounters Silver and another pirate on the Hispaniola but continues onward to discover a small homemade boat hidden in a dell near a white rock. Jim plans to cut the Hispaniola adrift to prevent the mutineers from leaving, and waits until nightfall to proceed with his risky plan.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Narrator, protagonist",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Squire Trelawney",
+        "aliases": [],
+        "role": "Supporting character",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Doctor Livesey",
+        "aliases": [
+          "the doctor"
+        ],
+        "role": "Doctor and consultant",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Smollett",
+        "aliases": [],
+        "role": "Ship's captain, injured but still in command",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Anderson",
+        "aliases": [
+          "Job"
+        ],
+        "role": "Pirate who shot the Captain initially",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Hunter",
+        "aliases": [],
+        "role": "One of the wounded men from the action, later dies",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Ben Gunn",
+        "aliases": [],
+        "role": "Mentioned as having a hidden boat on the island",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Silver",
+        "aliases": [
+          "Long John Silver"
+        ],
+        "role": "Pirate leader observed from afar by Jim Hawkins",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "The fort/palisade on Treasure Island",
+        "description": "A fortified area where the remaining loyal crew members are taking refuge after the skirmish with mutineers."
+      },
+      {
+        "name": "East coast of the island",
+        "description": "Where Jim explores to find Ben Gunn's hidden boat and plans his sabotage against the pirates' ship."
+      }
+    ],
+    "events": [
+      {
+        "summary": "No return of the mutineers; quiet time for treatment and recovery.",
+        "participants": [
+          "Captain Smollett",
+          "Doctor Livesey",
+          "Squire Trelawney"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Doctor Livesey leaves the fort to visit Ben Gunn.",
+        "participants": [
+          "Doctor Livesey"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Gray"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim secretly takes biscuits and pistols from the fort.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim escapes the fort and explores the island's east coast.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim observes Silver and another pirate on the Hispaniola.",
+        "participants": [
+          "Silver",
+          "Another pirate"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim discovers Ben Gunn's hidden boat near a white rock.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim plans to sabotage the Hispaniola by cutting it adrift at night.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The soundscape includes groans from the wounded, thundering surf along the coast, and the distant noise of waves running along the external coast. The atmosphere transitions from a stifling heat inside the fort to a cool evening breeze in the woods and fog gathering at nightfall."
+  },
+  "23": {
+    "summary": "Jim Hawkins navigates a coracle to board the Hispaniola. He overhears Israel Hands and an unnamed crewman arguing while drinking heavily in the cabin. Jim cuts the hawser holding the ship, allowing it to drift closer to shore as he follows on the coracle. Upon reaching the ship's cabin window, he observes a deadly struggle between Hands and his companion but decides not to intervene further.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Protagonist navigating the coracle towards Hispaniola.",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Israel Hands",
+        "aliases": [
+          "coxswain\u2019s",
+          "Flint's gunner"
+        ],
+        "role": "Coxswain of the Hispaniola, heavily intoxicated and arguing in the cabin.",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Coracle",
+        "description": "A small boat that Jim uses to reach the Hispaniola. It is difficult to handle but saves him due to the ebb-tide."
+      },
+      {
+        "name": "Hispaniola",
+        "description": "The ship Jim aims to board, currently anchored with a taut hawser and occupied by drunken crew members in conflict."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim navigates the coracle towards Hispaniola.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim hears drunken arguments between Israel Hands and another crewman in the cabin of the Hispaniola.",
+        "participants": [
+          "Israel Hands",
+          "Unnamed Crewman"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Jim cuts the hawser that holds the ship to its anchor, allowing it to drift closer to shore.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim observes a deadly struggle between Hands and his companion through the cabin window but decides not to intervene.",
+        "participants": [
+          "Israel Hands",
+          "Unnamed Crewman"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      }
+    ],
+    "ambience": "The scene is dominated by the sound of a strong ebb-tide, bubbling and chattering around the ship. Additionally, there are loud voices from within the cabin, oaths flying like hailstones, and in the background, a dull, old sailor's song with a droop and quaver at the end of each verse."
+  },
+  "24": {
+    "summary": "Jim Hawkins wakes up at sea off Treasure Island early one morning. He observes a dangerous shore near Haulbowline Head with large waves, rocks, and sea lions, making him hesitant to land there. Jim decides instead to navigate northward toward the Cape of the Woods, where the current is favorable. While paddling his coracle, he notices the Hispaniola sailing nearby under erratic conditions due to apparent lack of steering or crew control. Despite initial setbacks from waves and wind changes, Jim manages to paddle towards the ship and eventually leaps aboard when it passes near him.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Protagonist; narrator",
+        "traits": [],
+        "speech_style": "Thoughts: 'Well, now,' thought I to myself, 'it is plain I must lie where I am and not disturb the balance;' 'Clumsy fellows,' said I;"
+      }
+    ],
+    "locations": [
+      {
+        "name": "Treasure Island",
+        "description": "The setting includes Haulbowline Head, Mizzenmast Hill, Cape of the Woods with tall green pines descending to the sea, and nearby waters."
+      },
+      {
+        "name": "Coracle",
+        "description": "A small, light boat that can ride waves easily but requires careful handling to maintain stability."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim wakes up on a coracle at sea.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim observes the dangerous shore near Haulbowline Head and decides against landing there.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim notices a long stretch of yellow sand north of Haulbowline Head and decides to navigate towards the Cape of the Woods.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "While paddling, Jim observes that the Hispaniola is under erratic conditions with no apparent steering or crew control.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Despite initial setbacks from waves and wind changes, Jim manages to paddle towards the ship.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim leaps aboard the Hispaniola when it passes near him.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience includes a broad day with sunlight, the sound of waves spouting and bellowing against rocky shores, loud reverberations from sea lions, and the gentle blowing wind carrying the current northward along Treasure Island's coast."
+  },
+  "25": {
+    "summary": "[Chapter 25: I Strike the Jolly Roger] Jim Hawkins boards the Hispaniola to take command after encountering two watchmen, Israel Hands and Red-cap (O'Brien), both incapacitated from a fight. After securing his position as captain, he helps Hands by providing food, drink, and medical aid in exchange for navigation assistance. They set sail towards North Inlet with hopes of beaching the ship safely.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "protagonist; takes command of the Hispaniola after incapacitating the watchmen",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Israel Hands",
+        "aliases": [],
+        "role": "watchman on board; injured and drunk, agrees to help navigate in return for Jim's assistance",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Red-cap (O'Brien)",
+        "aliases": [
+          "O'Brien"
+        ],
+        "role": "dead body of a watchman found aboard the ship by Jim; indicates he was killed in a fight with Hands",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Hispaniola",
+        "description": "Schooner commandeered by Jim Hawkins after incapacitating two watchmen on board."
+      },
+      {
+        "name": "Treasure Island (coastline)",
+        "description": "Area where the Hispaniola sails along, transitioning from high lands to sandy country and rocky hill at northern tip of the island"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim Hawkins boards the Hispaniola after a close call with being tossed overboard.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim encounters two incapacitated watchmen, Israel Hands and Red-cap (O'Brien).",
+        "participants": [
+          "Israel Hands",
+          "Red-cap (O'Brien)"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Jim provides aid to the injured Israel Hands.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Hands and Jim strike a bargain for navigation assistance in exchange for medical care and provisions.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Hispaniola sets sail along the coast of Treasure Island towards North Inlet.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "Soundscape includes flapping sails, cracking jibs, groaning blocks and boom, rolling waves hitting the ship's bow, and occasional splashes of water over the bulwark. Background noise also features empty bottles clinking in corners due to the ship's movement."
+  },
+  "26": {
+    "summary": "In Chapter 26 of 'Treasure Island', Jim Hawkins navigates the Hispaniola towards North Inlet while Israel Hands plots to kill him. After a confrontation, Hands attempts to stab Jim but they are thrown off balance when the ship runs aground. A struggle ensues with both climbing the shrouds until Hands throws something sharp that pins Jim's shoulder to the mast. Both pistols discharge in the chaos and Hands falls into the water.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Protagonist, coxswain of the Hispaniola",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Israel Hands",
+        "aliases": [
+          "coxswain"
+        ],
+        "role": "Coxswain plotting to kill Jim",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "O'Brien",
+        "aliases": [],
+        "role": "Dead sailor lying on deck, mentioned but does not speak",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "North Inlet",
+        "description": "A narrow and shoal anchorage surrounded by thickly wooded shores"
+      },
+      {
+        "name": "Hispaniola",
+        "description": "The ship Jim is navigating towards North Inlet"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim Hawkins navigates the Hispaniola to North Inlet while Israel Hands plots against him.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Hands asks Jim for wine, a ploy to get rid of him.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim discovers that Hands has obtained and concealed a bloody knife.",
+        "participants": [
+          "Israel Hands"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Hands attempts to kill Jim but the ship runs aground, throwing them off balance.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Both climb up the shrouds as Hands tries to stab Jim with a dirk.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Hands throws something sharp which pins Jim's shoulder to the mast, and both pistols discharge.",
+        "participants": [
+          "Jim Hawkins",
+          "Israel Hands"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience is dominated by sounds of the sea\u2014lapping water against the ship, waves crashing on the shore\u2014and the creaking of wooden structures as the Hispaniola navigates through narrow and shallow waters. Additionally, there are moments of tension and sudden movements that create an atmosphere of suspense."
+  },
+  "27": {
+    "summary": "Chapter 27 describes Jim Hawkins' perilous escape from the Hispaniola after his encounter with Hands, who falls overboard and drowns. Jim faces the challenge of clearing the dead body of O'Brien from the ship, then secures himself by cutting through the halyards to manage the main-sail. He leaves the boat in shallow water near shore and sets off for home. Upon reaching a campfire that he suspects might be Ben Gunn's, he hears the parrot 'Captain Flint' announcing his arrival at the stockade, leading to his capture by Silver\u2019s crew who were lying in wait.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "protagonist, narrator",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Hands",
+        "aliases": [
+          "coxswain"
+        ],
+        "role": "deceased character (drowned)",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "O'Brien",
+        "aliases": [],
+        "role": "deceased character (killed by Israel)",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Israel Hands",
+        "aliases": [],
+        "role": "deceased character (fell overboard and drowned)",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Ben Gunn",
+        "aliases": [],
+        "role": "suspected nearby marooner",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Captain Kidd\u2019s anchorage",
+        "description": "The location where Jim encounters Hands and O'Brien."
+      },
+      {
+        "name": "Hispaniola",
+        "description": "The ship from which Jim escapes after securing it and disposing of the dead body of O\u2019Brien."
+      },
+      {
+        "name": "Block House",
+        "description": "Jim\u2019s destination where he is eventually captured by Silver's crew."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Hands falls overboard and drowns.",
+        "participants": [
+          "Hands"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim secures the dead body of O'Brien by pushing it overboard.",
+        "participants": [
+          "Jim Hawkins",
+          "O'Brien"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Jim cuts the halyards to manage the main-sail and leaves the ship on a shallow bank.",
+        "participants": [
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim hears Ben Gunn's parrot, 'Captain Flint', announcing his arrival at the stockade.",
+        "participants": [
+          "Jim Hawkins",
+          "Parrot (Captain Flint)"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim is captured by Silver\u2019s crew upon returning to the block house.",
+        "participants": [
+          "Jim Hawkins",
+          "Silver's crew members"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience includes the sounds of waves, seabirds and wind blowing through pines. There are also references to snoring from sleeping individuals and the clacking of a parrot\u2019s voice repeating 'Pieces of eight!'"
+  },
+  "28": {
+    "summary": "Chapter 28 describes Jim Hawkins' encounter with Captain Silver and other pirates in the block house. After realizing that his friends might be alive but in danger, Jim faces threats from the pirates, led by Captain Silver, who demand his allegiance or face death. Through boldness and wit, Jim reveals he is responsible for sabotaging their plans and warns them of future consequences if they do not change course. Silver, impressed with Jim\u2019s courage, decides to protect him despite the other pirates\u2019 dissatisfaction.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Protagonist",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain John Silver",
+        "aliases": [],
+        "role": "Villain/Leader of Pirates",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dick Johnson (wounded)",
+        "aliases": [],
+        "role": "Pirate, wounded in the head",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Hands (deceased)",
+        "aliases": [
+          "Handy"
+        ],
+        "role": "Former Pirate, now dead",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Tom Morgan",
+        "aliases": [],
+        "role": "Pirate, opposes Silver's leadership",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Doctor Livesey",
+        "aliases": [],
+        "role": "Not present but mentioned in conversation",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Black Dog (deceased)",
+        "aliases": [],
+        "role": "Former Pirate, now dead and not present",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Block House",
+        "description": "Interior where the pirates have taken over with stores including cognac and food supplies."
+      },
+      {
+        "name": "Schooner",
+        "description": "Ship that Jim Hawkins supposedly sabotaged"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Jim Hawkins finds himself in the block house occupied by six pirates, one wounded.",
+        "participants": [
+          "Jim Hawkins",
+          "Captain John Silver",
+          "Dick Johnson (wounded)",
+          "Other Pirates"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver interrogates Jim and offers him a choice to join their ranks or face consequences.",
+        "participants": [
+          "Jim Hawkins",
+          "Captain John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim reveals his knowledge of the pirates' plans and actions, threatening them with future consequences if they do not change course.",
+        "participants": [
+          "Jim Hawkins",
+          "Captain John Silver",
+          "Other Pirates"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Tom Morgan challenges Silver's leadership, leading to a council among other pirates against Silver.",
+        "participants": [
+          "Tom Morgan",
+          "Captain John Silver",
+          "Other Pirates"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Silver and Jim have a secret conversation where Silver pledges to protect Jim despite the danger from other pirates.",
+        "participants": [
+          "Jim Hawkins",
+          "Captain John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      }
+    ],
+    "ambience": "The block house is lit by the red glare of a torch, creating a dim and tense atmosphere. Sounds of whispering among the pirates and distant hisses can be heard."
+  },
+  "29": {
+    "summary": "In Chapter XXIX of 'Treasure Island', Silver faces a mutiny from his crew who present him with the Black Spot cut out of a Bible, accusing him of incompetence. Despite their grievances, Silver uses the chart he obtained to regain support and declares himself done as captain, leaving George Merry uneasy and threatening him with death if unfaithful.",
+    "characters": [
+      {
+        "name": "Silver",
+        "aliases": [],
+        "role": "Captain of the mutineers; clever and manipulative",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Jim (Huck)",
+        "aliases": [],
+        "role": "Witness to events; protagonist observing Silver's actions",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "George Merry",
+        "aliases": [],
+        "role": "Mutineer challenging Silver's authority; confrontational and suspicious",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Morgan",
+        "aliases": [],
+        "role": "Old mutineer supporting Silver; loyal follower",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dick",
+        "aliases": [],
+        "role": "Mutineer who cut out the Bible passage; uneasy about consequences",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "House on Treasure Island",
+        "description": "Setting where Silver and Jim are with mutineers, near a stockade and site of a former great fire."
+      },
+      {
+        "name": "Outside the House",
+        "description": "Area where mutineers gather to discuss their actions before entering the house"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Silver is presented with the Black Spot by mutinying crew members who accuse him of incompetence and endangerment.",
+        "participants": [
+          "George Merry",
+          "Dick",
+          "Morgan"
+        ],
+        "witnesses": [
+          "Jim",
+          "Silver"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver manipulates the situation using a chart he obtained to regain support from the mutineers, declaring his intention to resign as captain.",
+        "participants": [
+          "Silver"
+        ],
+        "witnesses": [
+          "George Merry",
+          "Morgan",
+          "Dick",
+          "Jim"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Mutineers continue to be suspicious and confrontational towards Silver despite his manipulation of the chart.",
+        "participants": [
+          "George Merry",
+          "Dick",
+          "Morgan"
+        ],
+        "witnesses": [
+          "Silver",
+          "Jim"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver threatens George Merry with death if he is unfaithful as a sentry, after the confrontation.",
+        "participants": [
+          "Silver",
+          "George Merry"
+        ],
+        "witnesses": [
+          "Dick",
+          "Morgan",
+          "Jim"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "Dark and tense atmosphere inside the house with flickering torchlight; outside it's moonlit and quiet near a burnt-out fire, with conspiratorial whispers from mutineers."
+  },
+  "30": {
+    "summary": "Dr. Livesey arrives early in the morning at the block house where Jim Hawkins is being held captive alongside other pirates who are ill from their camp's unhealthy location. Dr. Livesey treats them with authority and kindness, despite the danger of his situation among the mutineers. Silver arranges for a meeting between Dr. Livesey and Jim outside the stockade, playing up to both parties to secure his position while maintaining his promise to protect Jim. During their brief conversation, Jim reveals critical information about the ship's location to Dr. Livesey, who advises Silver to be cautious after they find the treasure.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Narrator and protagonist",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "Ship's doctor turned negotiator with pirates",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "John Silver",
+        "aliases": [
+          "Silver"
+        ],
+        "role": "Pirate leader who is instrumental in Jim's protection and negotiation with Dr. Livesey",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Block House",
+        "description": "A fortified structure where pirates hold captive the loyal crew members, including Jim Hawkins."
+      },
+      {
+        "name": "Camp Area Near Block House",
+        "description": "The location outside the block house stockade where Dr. Livesey meets with Jim and Silver during their morning interaction."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Dr. Livesey arrives at the block house to check on the sick pirates.",
+        "participants": [
+          "Dr. Livesey",
+          "John Silver"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver negotiates a meeting between Dr. Livesey and Jim outside the stockade.",
+        "participants": [
+          "John Silver",
+          "Dr. Livesey",
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Jim reveals confidential information about the ship's location to Dr. Livesey.",
+        "participants": [
+          "Jim Hawkins",
+          "Dr. Livesey"
+        ],
+        "witnesses": [
+          "John Silver"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Silver advises caution and warns that the deal with Dr. Livesey might be risky.",
+        "participants": [
+          "John Silver",
+          "Dr. Livesey"
+        ],
+        "witnesses": [
+          "Jim Hawkins"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The morning setting is cool and foggy, with a sense of danger lurking in the air as pirates are ill and guarded by sentinels."
+  },
+  "31": {
+    "summary": "Chapter 31 details a tense treasure hunt led by Long John Silver, who has Jim Hawkins as his captive. They join other pirates for breakfast and prepare to seek the treasure using Flint's map. Silver reassures the men about the plan but warns of potential dangers. The group sets out with tools and supplies, searching for clues amidst the island\u2019s dense vegetation. A human skeleton is discovered pointing towards Skeleton Island, confirming a significant clue on Flint\u2019s map. This revelation causes unease among the pirates due to the grim history associated with Captain Flint.",
+    "characters": [
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "captured by Long John Silver",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Long John Silver",
+        "aliases": [
+          "Barbecue"
+        ],
+        "role": "leading the treasure hunt and speaking encouragingly to his men",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Captain Flint (represented by a parrot)",
+        "aliases": [],
+        "role": "symbolically present, carried on Silver's shoulder",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "George Merry",
+        "aliases": [],
+        "role": "participates in the treasure hunt and examines the skeleton",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Tom Morgan",
+        "aliases": [],
+        "role": "discusses past encounters with deceased pirates",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Anchorage",
+        "description": "The starting point for the treasure hunt where they prepare and set off in the gigs."
+      },
+      {
+        "name": "Second River Mouth",
+        "description": "Where they land to begin their ascent towards the plateau."
+      },
+      {
+        "name": "Plateau Slope",
+        "description": "The area where they encounter heavy, miry ground and dense vegetation before reaching the plateau's brow."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Silver speaks to Jim about their mutual protection and future plans.",
+        "participants": [
+          "Jim Hawkins",
+          "Long John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "The group has breakfast by the fire on the beach before setting out for the treasure hunt.",
+        "participants": [
+          "pirates"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver reassures and motivates his men, emphasizing their need to be cautious after finding the skeleton clue.",
+        "participants": [
+          "Long John Silver",
+          "pirates"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The group sets out with tools and supplies on the boats for the treasure hunt.",
+        "participants": [
+          "pirates"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "A human skeleton is discovered pointing towards Skeleton Island, confirming Flint's map clues.",
+        "participants": [
+          "pirates",
+          "Long John Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      }
+    ],
+    "ambience": "The setting includes a hot sun, dense vegetation with pines and flowering shrubs, and the sound of pirates shouting and running through the woods. The atmosphere becomes tense when they discover Flint's clues."
+  },
+  "32": {
+    "summary": "In Chapter 32 of 'Treasure Island,' Captain Silver leads a group of pirates on a quest for buried treasure, but their progress is interrupted by supernatural occurrences that strike fear into their hearts. These events include hearing Flint's voice singing and calling out in the forest, causing panic among the pirates until Silver\u2019s rational arguments restore some courage. The search resumes cautiously, only to end abruptly upon discovering an excavated site where the treasure was once hidden but has since been stolen.",
+    "characters": [
+      {
+        "name": "Captain Silver",
+        "aliases": [],
+        "role": "Leader of the pirate crew searching for the treasure",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Morgan",
+        "aliases": [],
+        "role": "Pirate, shows fear and superstition",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "George Merry",
+        "aliases": [],
+        "role": "Pirate with a compass, aids in navigation",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dick (the servant)",
+        "aliases": [],
+        "role": "Holds the Bible and prays; falls sick during the expedition",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Plateau near Skeleton Island and Spy-glass Hill",
+        "description": "An elevated area with a wide view of the surrounding sea and islands. It is where Flint\u2019s treasure was expected to be found."
+      },
+      {
+        "name": "The Excavation Site",
+        "description": "A recently dug-up area that shows signs of being rifled, containing remnants of tools and packing cases marked 'Walrus.'"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Pirates rest on a plateau after ascending.",
+        "participants": [
+          "Captain Silver",
+          "Morgan",
+          "George Merry",
+          "Dick"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The pirates hear Flint's voice singing, causing fear and confusion.",
+        "participants": [
+          "Flint (voice only)"
+        ],
+        "witnesses": [
+          "Captain Silver",
+          "Morgan",
+          "George Merry",
+          "Dick"
+        ],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Pirates are startled by the call of 'Darby M'Graw', leading to a debate about its origin.",
+        "participants": [
+          "Flint (voice only)",
+          "Captain Silver",
+          "Morgan",
+          "George Merry",
+          "Dick"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": true
+      },
+      {
+        "summary": "Silver attempts to encourage the pirates and resumes their search for treasure, despite fears.",
+        "participants": [
+          "Captain Silver",
+          "Morgan",
+          "George Merry",
+          "Dick"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Pirates discover an excavation site where the treasure was expected to be found but has been stolen.",
+        "participants": [
+          "Captain Silver",
+          "Morgan",
+          "George Merry",
+          "Dick"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The ambience includes the sound of distant breakers, chirping insects, and eerie silence punctuated by the supernatural voices."
+  },
+  "33": {
+    "summary": "Captain Silver and Jim Hawkins confront a group of mutineers who were searching for buried treasure. The mutineers discover only two guineas in their excavation site, leading to frustration and accusations against Silver. Three shots from an ambush end the confrontation, with several mutineers fleeing or being killed. Dr. Livesey, Gray, Ben Gunn, and others join them, pursuing the remaining mutineers but finding they are already outdistanced. The group retrieves Jim and proceeds towards the boats to intercept any further threats. Silver is praised for his bravery and contribution in this scenario.",
+    "characters": [
+      {
+        "name": "Silver",
+        "aliases": [],
+        "role": "Captain of the mutiny, now allied with Dr. Livesey's group; known as Long John",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Jim Hawkins",
+        "aliases": [],
+        "role": "Young protagonist who is part of Dr. Livesey's group",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Dr. Livesey",
+        "aliases": [],
+        "role": "Leader of the loyalists on the island",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Gray",
+        "aliases": [],
+        "role": "Member of Dr. Livesey\u2019s team",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Ben Gunn",
+        "aliases": [],
+        "role": "Maroon who knows the location of Flint's treasure; also known as 'the maroon'",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Morgan",
+        "aliases": [],
+        "role": "Mutineer, wounded and bandaged",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Merry",
+        "aliases": [],
+        "role": "Mutineer; aggressive and confrontational towards Silver",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Pit (excavation site)",
+        "description": "Site where the mutineers were digging for treasure, only finding two guineas."
+      },
+      {
+        "name": "Mizzenmast Hill",
+        "description": "Destination of fleeing mutineers"
+      },
+      {
+        "name": "North Inlet",
+        "description": "Area near which HISPANIOLA was cruising"
+      },
+      {
+        "name": "Ben Gunn's cave",
+        "description": "Cave on the two-pointed hill where Flint\u2019s treasure is stored"
+      }
+    ],
+    "events": [
+      {
+        "summary": "Silver passes Jim a double-barreled pistol and starts moving northward.",
+        "participants": [
+          "Jim Hawkins",
+          "Silver"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Mutineers discover two guineas in the pit, leading to accusations against Silver.",
+        "participants": [
+          "Morgan",
+          "Merry",
+          "other mutineers"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Silver"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Three shots are fired from ambush, killing or wounding several mutineers including Merry and the man with a bandage.",
+        "participants": [
+          "Ben Gunn",
+          "Dr. Livesey",
+          "Gray",
+          "other loyalists"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "Silver"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver fires two barrels of a pistol into struggling Merry, killing him.",
+        "participants": [
+          "Silver",
+          "Merry"
+        ],
+        "witnesses": [
+          "Jim Hawkins",
+          "surviving mutineers"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The group pursues fleeing mutineers but finds them already outdistanced and proceeds to the boats.",
+        "participants": [
+          "Dr. Livesey",
+          "Gray",
+          "Ben Gunn",
+          "Silver",
+          "Jim Hawkins"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "At the cave, Silver thanks Dr. Livesey for not prosecuting him.",
+        "participants": [
+          "Silver",
+          "Dr. Livesey"
+        ],
+        "witnesses": [
+          "Squire Trelawney"
+        ],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": "The scene is tense and filled with the sounds of digging, shouting, gunfire, and hurried footsteps as mutineers flee."
+  },
+  "34": {
+    "summary": "Chapter XXXIV details the final stages of treasure collection and departure from Treasure Island. The work involves moving gold to the beach for transport by boat to Hispaniola, with little concern about remaining mutineers who are presumed incapacitated or drunk. Silver maintains a deceptive friendly demeanor despite his past treachery. The group leaves essential supplies for the stranded pirates but remains wary of them. Upon departing, they encounter one last desperate gunshot from a pirate as they leave the island. On reaching Spanish America, Ben Gunn confesses to aiding Silver\u2019s escape and stealing treasure; the crew is relieved at being rid of him. The narrative concludes with reflections on the survivors' fates, the fate of Treasure Island's buried wealth, and lingering fears associated with Captain Flint.",
+    "characters": [
+      {
+        "name": "Doctor (presumably Dr. Livesey)",
+        "aliases": [],
+        "role": "Leader and physician",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Silver",
+        "aliases": [],
+        "role": "Crew member; former mutineer",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Ben Gunn",
+        "aliases": [],
+        "role": "Former marooned prisoner, now loyal helper",
+        "traits": [],
+        "speech_style": ""
+      },
+      {
+        "name": "Gray",
+        "aliases": [],
+        "role": "Member of the crew",
+        "traits": [],
+        "speech_style": ""
+      }
+    ],
+    "locations": [
+      {
+        "name": "Treasure Island",
+        "description": "The island where treasure is buried and collected."
+      },
+      {
+        "name": "Spanish America",
+        "description": "Port visited after departing Treasure Island."
+      }
+    ],
+    "events": [
+      {
+        "summary": "Work begins on transporting gold from the cave to the beach.",
+        "participants": [
+          "Gray",
+          "Ben Gunn",
+          "Doctor"
+        ],
+        "witnesses": [
+          "Narrator"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Doctor and narrator encounter Silver on a hilltop.",
+        "participants": [
+          "Silver",
+          "Doctor",
+          "Narrator"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The Doctor and narrator hear mutineers singing or shrieking in the distance.",
+        "participants": [],
+        "witnesses": [
+          "Doctor",
+          "Narrator"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Silver warns that aiding the mutineers would be dangerous.",
+        "participants": [
+          "Silver"
+        ],
+        "witnesses": [
+          "Doctor",
+          "Narrator"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "The final supplies and treasure are loaded onto Hispaniola, and a farewell is given to the stranded pirates.",
+        "participants": [
+          "Doctor",
+          "Ben Gunn",
+          "Gray",
+          "Others"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "One pirate fires a gunshot as the ship leaves.",
+        "participants": [
+          "Unknown pirate"
+        ],
+        "witnesses": [
+          "All crew on Hispaniola"
+        ],
+        "location": "",
+        "is_secret": false
+      },
+      {
+        "summary": "Ben Gunn confesses to aiding Silver's escape and stealing treasure.",
+        "participants": [
+          "Ben Gunn",
+          "Doctor",
+          "Narrator"
+        ],
+        "witnesses": [],
+        "location": "",
+        "is_secret": false
+      }
+    ],
+    "ambience": ""
+  }
+}

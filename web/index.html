@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Talecraft — voice adventure</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a30;
+    --panel-2: #0e1526;
+    --ink: #e8ecf6;
+    --dim: #8b96b3;
+    --accent: #f0b35c;
+    --accent-2: #5cc8f0;
+    --narrator: #1c2743;
+    --npc: #23324f;
+    --player: #17253d;
+    --ok: #63d68f;
+    --err: #e46e6e;
+    font-size: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    margin: 0; background: radial-gradient(1200px 700px at 70% -10%, #17223f 0%, var(--bg) 55%);
+    color: var(--ink); font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+  }
+  header {
+    width: 100%; max-width: 860px; padding: 28px 20px 10px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  }
+  h1 { font-size: 1.5rem; margin: 0; letter-spacing: 0.04em; }
+  h1 .tc { color: var(--accent); }
+  #ambience-label {
+    font-size: 0.8rem; color: var(--dim); font-style: italic; text-align: right;
+  }
+  main {
+    width: 100%; max-width: 860px; flex: 1; display: flex; flex-direction: column;
+    padding: 0 20px 20px; gap: 14px;
+  }
+  #log {
+    flex: 1; min-height: 300px; max-height: 62vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid #1e2a4a; border-radius: 14px;
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    scroll-behavior: smooth;
+  }
+  .bubble { border-radius: 12px; padding: 12px 16px; line-height: 1.55; max-width: 92%; }
+  .bubble .who {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 4px; font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  .narrator { background: var(--narrator); align-self: flex-start; }
+  .npc { background: var(--npc); align-self: flex-start; }
+  .npc .who { color: var(--accent-2); }
+  .player { background: var(--player); align-self: flex-end; font-style: italic; }
+  .player .who { color: var(--dim); }
+  .sys { color: var(--dim); font-size: 0.85rem; align-self: center; font-style: italic; }
+  #controls {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+    background: var(--panel-2); border: 1px solid #1e2a4a; border-radius: 14px; padding: 12px 14px;
+  }
+  button {
+    font: inherit; border: 1px solid #2a3a63; background: #182449;
+    color: var(--ink); border-radius: 10px; padding: 10px 18px; cursor: pointer;
+  }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  #mic.live { background: #3d2a1c; border-color: var(--accent); box-shadow: 0 0 0 3px #f0b35c33; }
+  #status { font-size: 0.85rem; color: var(--dim); min-width: 130px; }
+  #status.err { color: var(--err); }
+  #typed { flex: 1; min-width: 180px; font: inherit; background: #0d1428; color: var(--ink);
+    border: 1px solid #223258; border-radius: 10px; padding: 10px 14px; }
+  #typed::placeholder { color: #566181; }
+  footer {
+    width: 100%; max-width: 860px; padding: 0 20px 22px; color: var(--dim);
+    font-size: 0.75rem; display: flex; justify-content: space-between; gap: 10px;
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  #latency { text-align: right; }
+  .meter {
+    display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+    background: #3a4666; margin-right: 6px; vertical-align: baseline;
+  }
+  .meter.on { background: var(--ok); }
+  .meter.talk { background: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="tc">Tale</span>craft <span style="color:var(--dim);font-size:0.8rem">· Treasure Island</span></h1>
+  <div id="ambience-label">ambience: —</div>
+</header>
+<main>
+  <div id="log"><div class="sys">Press “Set sail” to begin. Grant microphone access and speak your actions.</div></div>
+  <div id="controls">
+    <button id="connect">Set sail</button>
+    <button id="mic" disabled>🎙 Mic off</button>
+    <input id="typed" placeholder="…or type an action and press Enter" disabled />
+    <span id="status"><span class="meter" id="dot"></span>idle</span>
+  </div>
+</main>
+<footer>
+  <span id="session-label"></span>
+  <span id="latency"></span>
+</footer>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const log = $("log");
+let ws = null, micOn = false, playing = false;
+
+/* ---------------- UI ---------------- */
+function addBubble(cls, who, text) {
+  const div = document.createElement("div");
+  div.className = "bubble " + cls;
+  div.innerHTML = `<div class="who"></div><div class="txt"></div>`;
+  div.querySelector(".who").textContent = who;
+  div.querySelector(".txt").textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+function addSys(text) {
+  const div = document.createElement("div");
+  div.className = "sys"; div.textContent = text;
+  log.appendChild(div); log.scrollTop = log.scrollHeight;
+}
+function setStatus(text, err = false) {
+  $("status").className = err ? "err" : "";
+  $("status").innerHTML = `<span class="meter ${playing ? "talk" : micOn ? "on" : ""}" id="dot"></span>${text}`;
+}
+
+/* ---------------- Audio out: streaming PCM playback ---------------- */
+const outCtx = new (window.AudioContext || window.webkitAudioContext)();
+let playHead = 0, outRate = 24000, activeSources = 0;
+function playChunk(f32) {
+  const buf = outCtx.createBuffer(1, f32.length, outRate);
+  buf.copyToChannel(f32, 0);
+  const src = outCtx.createBufferSource();
+  src.buffer = buf; src.connect(outCtx.destination);
+  const t = Math.max(outCtx.currentTime + 0.05, playHead);
+  src.start(t);
+  playHead = t + buf.duration;
+  activeSources++; playing = true; setStatus("speaking…");
+  src.onended = () => {
+    if (--activeSources === 0) { playing = false; setStatus(micOn ? "listening…" : "idle"); }
+  };
+}
+
+/* ---------------- Mic in: worklet capture -> 16 kHz float32 ---------------- */
+let micCtx = null, micNode = null, micStream = null;
+const WORKLET = `
+class Tap extends AudioWorkletProcessor {
+  process(inputs) {
+    const ch = inputs[0][0];
+    if (ch) this.port.postMessage(ch.slice(0));
+    return true;
+  }
+}
+registerProcessor("tap", Tap);`;
+
+function downsampleTo16k(f32, fromRate) {
+  if (fromRate === 16000) return f32;
+  const ratio = fromRate / 16000, n = Math.floor(f32.length / ratio);
+  const out = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const pos = i * ratio, lo = Math.floor(pos), hi = Math.min(lo + 1, f32.length - 1);
+    out[i] = f32[lo] + (f32[hi] - f32[lo]) * (pos - lo);
+  }
+  return out;
+}
+
+let sendBuf = new Float32Array(0);
+async function startMic() {
+  micStream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+  });
+  micCtx = new AudioContext();
+  await micCtx.audioWorklet.addModule(URL.createObjectURL(new Blob([WORKLET], { type: "text/javascript" })));
+  const src = micCtx.createMediaStreamSource(micStream);
+  micNode = new AudioWorkletNode(micCtx, "tap");
+  micNode.port.onmessage = (e) => {
+    if (!ws || ws.readyState !== 1 || playing) return; // half-duplex
+    const pcm = downsampleTo16k(e.data, micCtx.sampleRate);
+    const merged = new Float32Array(sendBuf.length + pcm.length);
+    merged.set(sendBuf); merged.set(pcm, sendBuf.length);
+    sendBuf = merged;
+    if (sendBuf.length >= 2048) { ws.send(sendBuf.buffer.slice(0, sendBuf.length * 4)); sendBuf = new Float32Array(0); }
+  };
+  src.connect(micNode);
+  micOn = true;
+  $("mic").textContent = "🎙 Mic on"; $("mic").classList.add("live");
+  setStatus("listening…");
+}
+function stopMic() {
+  micStream?.getTracks().forEach((t) => t.stop());
+  micCtx?.close(); micCtx = null; micNode = null; micOn = false;
+  $("mic").textContent = "🎙 Mic off"; $("mic").classList.remove("live");
+  setStatus("idle");
+}
+
+/* ---------------- Procedural ambience engine with crossfade ---------------- */
+const amb = { ctx: outCtx, current: null, timers: [] };
+function noiseBuffer(ctx, seconds = 4) {
+  const buf = ctx.createBuffer(1, ctx.sampleRate * seconds, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < d.length; i++) { // brown-ish noise
+    const white = Math.random() * 2 - 1;
+    last = (last + 0.02 * white) / 1.02;
+    d[i] = last * 3.5;
+  }
+  return buf;
+}
+const CUES = {
+  quiet:  { filter: 400,  gain: 0.012, lfo: 0.05, depth: 0.2 },
+  tavern: { filter: 500,  gain: 0.02,  lfo: 0.07, depth: 0.2, crackle: 0.35 },
+  coast:  { filter: 700,  gain: 0.035, lfo: 0.12, depth: 0.75 },
+  sea:    { filter: 600,  gain: 0.04,  lfo: 0.09, depth: 0.8 },
+  ship:   { filter: 600,  gain: 0.035, lfo: 0.09, depth: 0.7, creak: 0.18 },
+  storm:  { filter: 900,  gain: 0.075, lfo: 0.25, depth: 0.9, thunder: 0.08 },
+  night:  { filter: 350,  gain: 0.015, lfo: 0.05, depth: 0.3, chirp: 0.5 },
+  forest: { filter: 800,  gain: 0.02,  lfo: 0.10, depth: 0.4, chirp: 0.9 },
+  swamp:  { filter: 300,  gain: 0.025, lfo: 0.06, depth: 0.4, chirp: 0.35, drip: 0.2 },
+  battle: { filter: 500,  gain: 0.05,  lfo: 0.30, depth: 0.6, thunder: 0.25 },
+  camp:   { filter: 450,  gain: 0.02,  lfo: 0.06, depth: 0.25, crackle: 0.8 },
+  cave:   { filter: 220,  gain: 0.03,  lfo: 0.04, depth: 0.3, drip: 0.5 },
+};
+function oneShot(ctx, master, kind) {
+  const t = ctx.currentTime;
+  const g = ctx.createGain(); g.connect(master);
+  if (kind === "crackle") {
+    const o = ctx.createBufferSource(); o.buffer = noiseBuffer(ctx, 0.06);
+    const f = ctx.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 1800;
+    o.connect(f); f.connect(g);
+    g.gain.setValueAtTime(0.5 + Math.random() * 0.5, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+    o.start(t); o.stop(t + 0.07);
+  } else if (kind === "creak") {
+    const o = ctx.createOscillator(); o.type = "sawtooth";
+    o.frequency.setValueAtTime(70 + Math.random() * 60, t);
+    o.frequency.linearRampToValueAtTime(50 + Math.random() * 40, t + 0.7);
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 240;
+    o.connect(f); f.connect(g);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+    o.start(t); o.stop(t + 0.85);
+  } else if (kind === "thunder") {
+    const o = ctx.createBufferSource(); o.buffer = noiseBuffer(ctx, 2.2);
+    const f = ctx.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 130;
+    o.connect(f); f.connect(g);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(1.4, t + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 2.1);
+    o.start(t); o.stop(t + 2.2);
+  } else if (kind === "chirp") {
+    const o = ctx.createOscillator(); o.type = "sine";
+    const base = 2600 + Math.random() * 1400;
+    for (let i = 0; i < 3; i++) {
+      o.frequency.setValueAtTime(base, t + i * 0.09);
+      o.frequency.exponentialRampToValueAtTime(base * 1.25, t + i * 0.09 + 0.05);
+    }
+    o.connect(g);
+    g.gain.setValueAtTime(0.06, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+    o.start(t); o.stop(t + 0.32);
+  } else if (kind === "drip") {
+    const o = ctx.createOscillator(); o.type = "sine";
+    o.frequency.setValueAtTime(900 + Math.random() * 500, t);
+    o.frequency.exponentialRampToValueAtTime(300, t + 0.18);
+    o.connect(g);
+    g.gain.setValueAtTime(0.15, t);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+    o.start(t); o.stop(t + 0.22);
+  }
+}
+function buildCue(name) {
+  const ctx = amb.ctx, cfg = CUES[name] || CUES.quiet;
+  const master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+  const src = ctx.createBufferSource(); src.buffer = noiseBuffer(ctx); src.loop = true;
+  const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = cfg.filter;
+  const bed = ctx.createGain(); bed.gain.value = cfg.gain;
+  const lfo = ctx.createOscillator(); lfo.frequency.value = cfg.lfo;
+  const lfoGain = ctx.createGain(); lfoGain.gain.value = cfg.gain * cfg.depth;
+  lfo.connect(lfoGain); lfoGain.connect(bed.gain);
+  src.connect(filter); filter.connect(bed); bed.connect(master);
+  src.start(); lfo.start();
+  const timers = [];
+  for (const kind of ["crackle", "creak", "thunder", "chirp", "drip"]) {
+    if (!cfg[kind]) continue;
+    const schedule = () => {
+      oneShot(ctx, master, kind);
+      timers.push(setTimeout(schedule, (0.4 + Math.random() * 3.5) / cfg[kind] * 1000));
+    };
+    timers.push(setTimeout(schedule, Math.random() * 2000));
+  }
+  return { master, stop: () => { timers.forEach(clearTimeout); src.stop(); lfo.stop(); } };
+}
+function setAmbience(name, description) {
+  $("ambience-label").textContent = "ambience: " + name + (description ? " — " + description : "");
+  const old = amb.current, t = amb.ctx.currentTime;
+  const next = buildCue(name);
+  next.master.gain.linearRampToValueAtTime(1.0, t + 2.5); // crossfade in
+  if (old) {
+    old.master.gain.cancelScheduledValues(t);
+    old.master.gain.setValueAtTime(old.master.gain.value, t);
+    old.master.gain.linearRampToValueAtTime(0.0001, t + 2.5);
+    setTimeout(() => { try { old.stop(); } catch {} }, 2700);
+  }
+  amb.current = next;
+}
+
+/* ---------------- WebSocket protocol ---------------- */
+function connect() {
+  const proto = location.protocol === "https:" ? "wss" : "ws";
+  ws = new WebSocket(`${proto}://${location.host}/ws`);
+  ws.binaryType = "arraybuffer";
+  setStatus("connecting…");
+  ws.onopen = () => {
+    const sid = localStorage.getItem("talecraft-session");
+    ws.send(JSON.stringify({ type: "start", book: "treasure-island", session_id: sid }));
+    setStatus("warming up models…");
+    addSys("Warming up the crew (ASR + TTS models load on first run)…");
+  };
+  ws.onmessage = (e) => {
+    if (e.data instanceof ArrayBuffer) { playChunk(new Float32Array(e.data)); return; }
+    const m = JSON.parse(e.data);
+    if (m.type === "ready") {
+      localStorage.setItem("talecraft-session", m.session_id);
+      $("session-label").textContent = "session " + m.session_id.slice(0, 8);
+      $("mic").disabled = false; $("typed").disabled = false; $("connect").disabled = true;
+      setStatus("ready"); addSys("The tale is ready. Speak, or type below.");
+    } else if (m.type === "transcript") {
+      addBubble("player", "you", m.text);
+      setStatus("thinking…");
+    } else if (m.type === "turn_text") {
+      addBubble(m.speaker === "narrator" ? "narrator" : "npc", m.speaker, m.text);
+    } else if (m.type === "audio_begin") {
+      outRate = m.sample_rate; playHead = outCtx.currentTime;
+    } else if (m.type === "ambience") {
+      setAmbience(m.cue, m.description);
+    } else if (m.type === "timing") {
+      const parts = [];
+      if (m.asr_ms) parts.push("asr " + Math.round(m.asr_ms) + "ms");
+      if (m.engine?.total_ms) parts.push("engine " + Math.round(m.engine.total_ms) + "ms");
+      if (m.tts_ms) parts.push("tts " + Math.round(m.tts_ms) + "ms");
+      if (m.eos_to_first_audio_ms) parts.push("⏱ speech→audio " + Math.round(m.eos_to_first_audio_ms) + "ms");
+      $("latency").textContent = parts.join(" · ");
+    } else if (m.type === "error") {
+      addSys("error: " + m.message); setStatus("error", true);
+    }
+  };
+  ws.onclose = () => { setStatus("disconnected", true); $("connect").disabled = false; };
+  ws.onerror = () => setStatus("connection error", true);
+}
+
+$("connect").onclick = () => { outCtx.resume(); connect(); };
+$("mic").onclick = () => (micOn ? stopMic() : startMic().catch((e) => setStatus("mic: " + e.message, true)));
+$("typed").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.value.trim() && ws?.readyState === 1) {
+    ws.send(JSON.stringify({ type: "text", text: e.target.value.trim() }));
+    e.target.value = "";
+  }
+});
+</script>
+</body>
+</html>

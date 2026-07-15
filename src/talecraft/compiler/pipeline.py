@@ -1,12 +1,14 @@
 """World bible compilation pipeline.
 
 Passes:
-1. Per-chapter extraction (Batches API, structured outputs, adaptive thinking).
+1. Per-chapter extraction (local model, schema-constrained structured outputs).
 2. LLM-assisted alias resolution for characters and locations.
 3. Deterministic merge into canonical entities + global timeline.
-4. Voice sheets for major characters (Batches API).
+4. Voice sheets for major characters.
 5. Referential integrity validation, then write human-reviewable JSON.
 
+Runs entirely on the local model (sequential; Ollama serializes per-model
+anyway and the system-prompt KV cache stays warm across chapters).
 Intermediate results are cached to data/world/<book>/ so re-runs skip finished passes.
 """
 
@@ -24,10 +26,9 @@ from talecraft.compiler.prompts import (
 )
 from talecraft.config import DATA_DIR
 from talecraft.llm.client import (
-    parse_batch_message,
+    StructuredRequest,
     parse_structured,
-    run_batch,
-    structured_batch_request,
+    run_many,
 )
 from talecraft.world.schema import (
     AliasResolution,
@@ -57,53 +58,38 @@ def world_dir(book: str) -> Path:
 # ---------------------------------------------------------------------------
 
 
-def extract_chapters(
-    book: str, chapters: list[Chapter], use_batches: bool = True
-) -> dict[int, ChapterExtraction]:
+def extract_chapters(book: str, chapters: list[Chapter]) -> dict[int, ChapterExtraction]:
     cache = world_dir(book) / "chapter_extractions.json"
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
         return {int(k): ChapterExtraction.model_validate(v) for k, v in raw.items()}
 
-    extractions: dict[int, ChapterExtraction] = {}
-    if use_batches:
-        requests = [
-            structured_batch_request(
-                f"ch-{c.number}",
-                ChapterExtraction,
-                system=CHAPTER_EXTRACTION_SYSTEM,
-                user=(
-                    f"Book: Treasure Island. Chapter {c.number}: {c.title} ({c.part}).\n\n"
-                    f"<chapter_text>\n{c.text}\n</chapter_text>"
-                ),
-            )
-            for c in chapters
-        ]
-        console.print(f"Submitting batch of {len(requests)} chapter extractions...")
-        results = run_batch(
-            requests,
-            on_status=lambda b: console.print(
-                f"  batch {b.processing_status}: {b.request_counts.processing} processing"
+    requests = [
+        StructuredRequest(
+            custom_id=f"ch-{c.number}",
+            output_format=ChapterExtraction,
+            system=CHAPTER_EXTRACTION_SYSTEM,
+            user=(
+                f"Book: Treasure Island. Chapter {c.number}: {c.title} ({c.part}).\n\n"
+                f"<chapter_text>\n{c.text}\n</chapter_text>"
             ),
         )
-        for c in chapters:
-            msg = results.get(f"ch-{c.number}")
-            if isinstance(msg, str):
-                raise RuntimeError(f"Chapter {c.number} extraction failed: {msg}")
-            extractions[c.number] = parse_batch_message(msg, ChapterExtraction)
-    else:
-        for c in chapters:
-            console.print(f"Extracting chapter {c.number}/{len(chapters)}...")
-            parsed, _ = parse_structured(
-                ChapterExtraction,
-                system=CHAPTER_EXTRACTION_SYSTEM,
-                user=(
-                    f"Book: Treasure Island. Chapter {c.number}: {c.title} ({c.part}).\n\n"
-                    f"<chapter_text>\n{c.text}\n</chapter_text>"
-                ),
-                thinking=True,
-            )
-            extractions[c.number] = parsed
+        for c in chapters
+    ]
+    console.print(f"Extracting {len(requests)} chapters on the local model...")
+    results = run_many(
+        requests,
+        on_progress=lambda done, total, cid, usage: console.print(
+            f"  [{done}/{total}] {cid}: {usage.output_tokens} tokens "
+            f"in {usage.duration_ms / 1000:.1f}s"
+        ),
+    )
+    extractions: dict[int, ChapterExtraction] = {}
+    for c in chapters:
+        parsed = results.get(f"ch-{c.number}")
+        if not isinstance(parsed, ChapterExtraction):
+            raise RuntimeError(f"Chapter {c.number} extraction failed: {parsed}")
+        extractions[c.number] = parsed
 
     cache.write_text(
         json.dumps({k: v.model_dump() for k, v in extractions.items()}, indent=2),
@@ -128,7 +114,6 @@ def resolve_aliases(book: str, kind: str, names: list[str]) -> dict[str, str]:
         system=ALIAS_RESOLUTION_SYSTEM,
         user=f"Entity kind: {kind}.\nNames observed across chapters:\n"
         + "\n".join(f"- {n}" for n in sorted(set(names))),
-        thinking=True,
     )
     mapping: dict[str, str] = {}
     for group in resolution.groups:
@@ -241,7 +226,7 @@ def merge(
 # ---------------------------------------------------------------------------
 
 
-def build_voice_sheets(book: str, bible: WorldBible, use_batches: bool = True) -> list[VoiceSheet]:
+def build_voice_sheets(book: str, bible: WorldBible) -> list[VoiceSheet]:
     cache = world_dir(book) / "voice_sheets.json"
     if cache.exists():
         return [VoiceSheet.model_validate(v) for v in json.loads(cache.read_text("utf-8"))]
@@ -258,27 +243,23 @@ def build_voice_sheets(book: str, bible: WorldBible, use_batches: bool = True) -
             f"Key events:\n" + "\n".join(f"- {s}" for s in events)
         )
 
+    requests = [
+        StructuredRequest(
+            custom_id=f"vs-{i}",
+            output_format=VoiceSheet,
+            system=VOICE_SHEET_SYSTEM,
+            user=evidence(c),
+        )
+        for i, c in enumerate(majors)
+    ]
+    results = run_many(requests)
     sheets: list[VoiceSheet] = []
-    if use_batches and majors:
-        requests = [
-            structured_batch_request(
-                f"vs-{i}", VoiceSheet, system=VOICE_SHEET_SYSTEM, user=evidence(c)
-            )
-            for i, c in enumerate(majors)
-        ]
-        results = run_batch(requests)
-        for i, c in enumerate(majors):
-            msg = results.get(f"vs-{i}")
-            if isinstance(msg, str):
-                console.print(f"[yellow]Voice sheet failed for {c.canonical_name}: {msg}[/yellow]")
-                continue
-            sheets.append(parse_batch_message(msg, VoiceSheet))
-    else:
-        for c in majors:
-            parsed, _ = parse_structured(
-                VoiceSheet, system=VOICE_SHEET_SYSTEM, user=evidence(c), thinking=True
-            )
-            sheets.append(parsed)
+    for i, c in enumerate(majors):
+        parsed = results.get(f"vs-{i}")
+        if not isinstance(parsed, VoiceSheet):
+            console.print(f"[yellow]Voice sheet failed for {c.canonical_name}: {parsed}[/yellow]")
+            continue
+        sheets.append(parsed)
 
     cache.write_text(
         json.dumps([s.model_dump() for s in sheets], indent=2), encoding="utf-8"
@@ -319,11 +300,11 @@ def validate(bible: WorldBible) -> list[str]:
     return issues
 
 
-def compile_world(book: str, use_batches: bool = True) -> Path:
+def compile_world(book: str) -> Path:
     chapters = load_chapters(book)
-    extractions = extract_chapters(book, chapters, use_batches=use_batches)
+    extractions = extract_chapters(book, chapters)
     bible = merge(book, chapters, extractions)
-    bible.voice_sheets = build_voice_sheets(book, bible, use_batches=use_batches)
+    bible.voice_sheets = build_voice_sheets(book, bible)
 
     issues = validate(bible)
     out_dir = world_dir(book)

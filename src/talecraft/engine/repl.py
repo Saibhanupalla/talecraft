@@ -55,11 +55,12 @@ def _render(result: dict, debug: bool) -> None:
     text = result.get("output_text", "")
     title = "Narrator" if speaker == "narrator" else speaker
     console.print(Panel(text, title=title, border_style="cyan"))
-    if debug and result.get("usage"):
-        for stage, u in result["usage"].items():
+    if debug and result.get("trace"):
+        trace = result["trace"]
+        for span in trace["spans"]:
             console.print(
-                f"[dim]{stage}: in={u.get('input_tokens')} "
-                f"cache_read={u.get('cache_read_input_tokens')} "
-                f"cache_write={u.get('cache_creation_input_tokens')} "
-                f"out={u.get('output_tokens')}[/dim]"
+                f"[dim]{span['stage']} ({span['model'] or 'no llm'}): "
+                f"in={span['input_tokens']} out={span['output_tokens']} "
+                f"{span['duration_ms']:.0f}ms[/dim]"
             )
+        console.print(f"[dim]turn total: {trace['total_ms']:.0f}ms[/dim]")

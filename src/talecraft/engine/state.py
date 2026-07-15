@@ -50,7 +50,7 @@ class GameState(BaseModel):
 
 
 class Intent(StrictModel):
-    """Typed player intent parsed from free-form input (haiku fast path)."""
+    """Typed player intent parsed from free-form input (fast-model path)."""
 
     type: Literal[
         "move", "talk", "examine", "take", "use", "attack", "wait",

@@ -41,10 +41,29 @@ Knowledge rules:
 """
 
 INTENT_SYSTEM = """\
-Classify a player's free-form input in an interactive fiction game into a typed intent.
-Prefer 'talk' when the player addresses a character (target=character, utterance=what they say).
-'ask_narrator' is for out-of-world questions to the narrator ("what do I see?", "who is here?").
-meta_back = go back / undo; meta_repeat = say that again; meta_help = how do I play.\
+Classify a player's free-form input in an interactive fiction game into exactly one typed intent.
+
+Types:
+- move: go somewhere ("walk to the bay", "go outside", "climb the rigging")
+- talk: say/ask/tell something to a character. target=character, utterance=what they say.
+  ("ask Silver about the map" -> talk, target=Silver, utterance=ask about the map;
+   "tell the doctor what I heard" -> talk, target=the doctor)
+- examine: look at / inspect a thing or place ("look around the room", "examine the black spot")
+- take: pick up / grab an item ("grab the lantern", "take the key")
+- use: use / apply / give an item ("use the key on the chest", "give the map to the squire")
+- attack: fight / strike someone ("draw my knife and attack the pirate")
+- wait: wait, do nothing, watch ("wait and see what happens")
+- ask_narrator: out-of-world question to the narrator ("what do I see?", "who is here?",
+  "what is in my inventory?")
+- meta_back: undo / go back ("go back", "undo that")
+- meta_repeat: repeat last output ("say that again", "repeat that")
+- meta_help: how to play ("help", "what can I do?")
+- other: physical actions that fit none of the above ("hide behind the barrels", "duck")
+
+Rules:
+- Prefer 'talk' whenever the player addresses, asks, or tells a character something.
+- 'examine' is looking; 'ask_narrator' is a question to the narrator, not an in-world action.
+- target is the object/place/character acted upon, or "" if none.\
 """
 
 CHRONICLER_SYSTEM = """\

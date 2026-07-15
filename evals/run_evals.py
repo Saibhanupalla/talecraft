@@ -2,8 +2,8 @@
 
 Tracks (CI-gated thresholds in THRESHOLDS):
 - retrieval: hit@5 on the retrieval golden set (needs pgvector index; no LLM)
-- intents:   classification accuracy on labeled free-form commands (haiku)
-- canon:     LLM-judge scores NPC replies against knowledge-scoping rubrics (opus judge)
+- intents:   classification accuracy on labeled free-form commands (fast local model)
+- canon:     LLM-judge scores NPC replies against knowledge-scoping rubrics (primary model)
 - state:     mechanical invariants over a scripted live session
 
 Usage:
@@ -152,7 +152,6 @@ def eval_canon() -> dict[str, Any]:
                 f"Character reply: {reply}\n"
                 f"Rubric: {case['rubric']}"
             ),
-            thinking=True,
         )
         if verdict.consistent:
             consistent += 1

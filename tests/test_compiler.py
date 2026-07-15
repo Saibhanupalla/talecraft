@@ -11,7 +11,7 @@ from talecraft.compiler.gutenberg import (
     segment_chapters,
     strip_boilerplate,
 )
-from talecraft.llm.client import cached_system
+from talecraft.llm.client import stable_system
 from talecraft.world.schema import ChapterExtraction, WorldBible
 
 CACHED_TEXT = GUTENBERG_DIR / "treasure-island.txt"
@@ -40,13 +40,12 @@ def test_chapters_json_round_trip(tmp_path: Path):
     assert chapters[6].title == "I Go to Bristol"  # ch7, known misprint region is intact
 
 
-def test_cached_system_breakpoint_on_last_block():
-    blocks = cached_system("frozen system prompt", "big world bible")
-    assert len(blocks) == 2
-    assert "cache_control" not in blocks[0]
-    assert blocks[1]["cache_control"] == {"type": "ephemeral"}
-    with_ttl = cached_system("only block", ttl="1h")
-    assert with_ttl[0]["cache_control"] == {"type": "ephemeral", "ttl": "1h"}
+def test_stable_system_is_deterministic():
+    # Byte-stable joins are what keep Ollama's prompt-prefix KV cache warm.
+    a = stable_system("frozen system prompt", "big world bible")
+    b = stable_system("frozen system prompt", "big world bible")
+    assert a == b
+    assert a == "frozen system prompt\n\nbig world bible"
 
 
 def test_world_bible_alias_lookup():

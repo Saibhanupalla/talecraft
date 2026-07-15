@@ -5,7 +5,6 @@ description = "Voice-only interactive fiction engine that turns public-domain bo
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "anthropic>=0.69",
     "langgraph>=0.4",
     "pydantic>=2.9",
     "pydantic-settings>=2.6",
@@ -24,8 +23,13 @@ dependencies = [
 voice = [
     "faster-whisper>=1.1",
     "kokoro-onnx>=0.4",
+    "silero-vad>=5.1",
     "soundfile>=0.12",
     "numpy>=1.26",
+    "onnxruntime>=1.20",
+]
+obs = [
+    "langfuse>=2.50",
 ]
 
 [dependency-groups]

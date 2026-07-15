@@ -15,14 +15,15 @@ jobs:
           python-version: "3.12"
       - run: uv sync --dev
       - run: uv run ruff check .
-      - run: uv run pytest -q
+      - run: uv run python -m pytest -q
 
   evals:
-    # Gated quality evals. Requires the ANTHROPIC_API_KEY secret and a compiled
-    # world bible committed under data/world/. Skipped on forks without the secret.
+    # Gated quality evals, fully local: Ollama with a small model stands in for
+    # the larger models used in dev. Requires a compiled world bible committed
+    # under data/world/. The heavier canon/state tracks run locally
+    # (`uv run python -m evals.run_evals`), CI gates retrieval + intents.
     needs: lint-test
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' || !github.event.pull_request.head.repo.fork }}
     services:
       postgres:
         image: pgvector/pgvector:pg17
@@ -34,40 +35,48 @@ jobs:
           --health-cmd "pg_isready -U postgres"
           --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       DATABASE_URL: postgresql://postgres@localhost:5432/talecraft
-      # CI uses a small embedding model to keep runs fast; local dev uses bge-m3.
+      # CI uses small models to keep runs fast; local dev uses bge-m3 + qwen2.5:14b.
       EMBEDDING_MODEL: BAAI/bge-small-en-v1.5
       EMBEDDING_DIM: "384"
+      MODEL_PRIMARY: qwen2.5:3b
+      MODEL_FAST: qwen2.5:3b
     steps:
       - uses: actions/checkout@v4
-      - name: Skip if no API key
-        id: keycheck
+      - name: Skip if no compiled world bible
+        id: biblecheck
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then
+          if [ ! -f data/world/treasure_island/world_bible.json ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: astral-sh/setup-uv@v4
-        if: steps.keycheck.outputs.skip != 'true'
+        if: steps.biblecheck.outputs.skip != 'true'
         with:
           python-version: "3.12"
       - uses: actions/cache@v4
-        if: steps.keycheck.outputs.skip != 'true'
+        if: steps.biblecheck.outputs.skip != 'true'
         with:
           path: ~/.cache/huggingface
           key: hf-${{ runner.os }}-bge-small-en-v1.5
+      - name: Install Ollama and pull the CI model
+        if: steps.biblecheck.outputs.skip != 'true'
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve &
+          sleep 5
+          ollama pull qwen2.5:3b
       - run: uv sync --dev
-        if: steps.keycheck.outputs.skip != 'true'
+        if: steps.biblecheck.outputs.skip != 'true'
       - name: Fetch and index book
-        if: steps.keycheck.outputs.skip != 'true'
+        if: steps.biblecheck.outputs.skip != 'true'
         run: |
           uv run talecraft fetch
           uv run talecraft index
       - name: Run evals (gated)
-        if: steps.keycheck.outputs.skip != 'true'
-        run: uv run python -m evals.run_evals
+        if: steps.biblecheck.outputs.skip != 'true'
+        run: uv run python -m evals.run_evals --only retrieval,intents
       - name: Upload eval report
-        if: always() && steps.keycheck.outputs.skip != 'true'
+        if: always() && steps.biblecheck.outputs.skip != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: eval-report
