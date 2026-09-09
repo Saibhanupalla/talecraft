@@ -5,15 +5,18 @@ One WebSocket per play session, half-duplex:
 client -> server
     JSON {"type": "start", "book": ..., "session_id": ...?}   begin/resume
     JSON {"type": "text", "text": ...}                        typed input path
+    JSON {"type": "continue"}                                 play the next story beat
     binary                                                    16 kHz float32 mono mic PCM
 
 server -> client
     JSON {"type": "ready", "session_id": ...}
+    JSON {"type": "voice", "id", "name", "initials", "hue"}    new speaker joined the roster
+    JSON {"type": "situation", "location", "chapter", ...}    where you are in the story
     JSON {"type": "transcript", "text": ...}                  what ASR heard
-    JSON {"type": "turn_text", "speaker": ..., "text": ...}   engine reply text
-    JSON {"type": "audio_begin", "speaker": ..., "sample_rate": 24000}
+    JSON {"type": "turn_lines", "lines": [{id, name, ...}]}   full radio-play script
+    JSON {"type": "line_begin", "speaker", "sample_rate"}
     binary                                                    float32 TTS PCM chunks
-    JSON {"type": "audio_end"}
+    JSON {"type": "line_end", "speaker": ...}
     JSON {"type": "ambience", "cue": ..., "description": ...} scene soundscape change
     JSON {"type": "timing", ...}                              per-stage latency (Phase 6)
     JSON {"type": "error", "message": ...}
@@ -38,7 +41,7 @@ from fastapi.staticfiles import StaticFiles
 
 from talecraft.config import PROJECT_ROOT
 from talecraft.engine.graph import run_turn
-from talecraft.engine.repl import OPENING_INPUT
+from talecraft.engine.prompts import CONTINUE_INPUT, OPENING_INPUT
 from talecraft.engine.session import load_session, save_session
 from talecraft.engine.state import GameState
 from talecraft.voice.ambience import cue_for_chapter
@@ -85,7 +88,12 @@ class VoiceSession:
         await asyncio.to_thread(asr.warm_up)
         await asyncio.to_thread(tts.warm_up)
         self.detector = await asyncio.to_thread(UtteranceDetector)
+        from talecraft.engine.speech import situation_payload
+        from talecraft.voice.identity import speaker_card
+
         await self.ws.send_json({"type": "ready", "session_id": self.game.session_id})
+        await self.ws.send_json({"type": "voice", **speaker_card("narrator")})
+        await self.ws.send_json({"type": "situation", **situation_payload(self.game)})
         await self._sync_ambience()
         if not resumed:
             await self._play_turn(OPENING_INPUT, timings={})
@@ -118,6 +126,12 @@ class VoiceSession:
         await self.ws.send_json({"type": "transcript", "text": text})
         await self._play_turn(text, timings={}, eos_time=time.perf_counter())
 
+    async def on_continue(self) -> None:
+        if self.game is None:
+            return
+        await self.ws.send_json({"type": "transcript", "text": "▶ continue"})
+        await self._play_turn(CONTINUE_INPUT, timings={}, eos_time=time.perf_counter())
+
     async def _play_turn(
         self, player_input: str, *, timings: dict, eos_time: float | None = None
     ) -> None:
@@ -126,30 +140,52 @@ class VoiceSession:
         self.busy = True
         try:
             result = await asyncio.to_thread(run_turn, self.game, player_input)
-            speaker = result.get("speaker", "narrator")
-            text = result.get("output_text", "")
-            await self.ws.send_json({"type": "turn_text", "speaker": speaker, "text": text})
+            from talecraft.engine.speech import situation_payload
+            from talecraft.voice.identity import speaker_card
 
             bible = load_world(self.game.book)
-            preset = tts.preset_for(bible, speaker)
-            await self.ws.send_json(
-                {"type": "audio_begin", "speaker": speaker, "sample_rate": tts.TTS_SAMPLE_RATE}
-            )
+            lines = result.get("lines") or [
+                {
+                    "speaker": result.get("speaker", "narrator"),
+                    "text": result.get("output_text", ""),
+                }
+            ]
+            payload_lines = []
+            seen: set[str] = set()
+            for line in lines:
+                card = speaker_card(line["speaker"])
+                if line["speaker"] not in seen:
+                    await self.ws.send_json({"type": "voice", **card})
+                    seen.add(line["speaker"])
+                payload_lines.append({**card, "text": line["text"]})
+            await self.ws.send_json({"type": "situation", **situation_payload(self.game)})
+            await self.ws.send_json({"type": "turn_lines", "lines": payload_lines})
+
             first_audio_ms = None
             tts_ms = 0.0
-
-            # Stream sentence-by-sentence: render each chunk in a thread and
-            # ship it immediately so playback starts before synthesis finishes.
-            iterator = tts.synthesize_stream(text, preset)
-            while True:
-                chunk = await asyncio.to_thread(next, iterator, None)
-                if chunk is None:
-                    break
-                tts_ms += chunk.duration_ms
-                await self.ws.send_bytes(chunk.pcm.tobytes())
-                if first_audio_ms is None and eos_time is not None:
-                    first_audio_ms = (time.perf_counter() - eos_time) * 1000
-            await self.ws.send_json({"type": "audio_end"})
+            for line in lines:
+                text = (line.get("text") or "").strip()
+                if not text:
+                    continue
+                speaker = line["speaker"]
+                preset = tts.preset_for(bible, speaker)
+                await self.ws.send_json(
+                    {
+                        "type": "line_begin",
+                        "speaker": speaker,
+                        "sample_rate": tts.TTS_SAMPLE_RATE,
+                    }
+                )
+                iterator = tts.synthesize_stream(text, preset)
+                while True:
+                    chunk = await asyncio.to_thread(next, iterator, None)
+                    if chunk is None:
+                        break
+                    tts_ms += chunk.duration_ms
+                    await self.ws.send_bytes(chunk.pcm.tobytes())
+                    if first_audio_ms is None and eos_time is not None:
+                        first_audio_ms = (time.perf_counter() - eos_time) * 1000
+                await self.ws.send_json({"type": "line_end", "speaker": speaker})
 
             await self._sync_ambience()
             await asyncio.to_thread(save_session, self.game)
@@ -195,6 +231,8 @@ async def voice_ws(ws: WebSocket) -> None:
                     )
                 elif event.get("type") == "text" and event.get("text"):
                     await session.on_text(event["text"])
+                elif event.get("type") == "continue":
+                    await session.on_continue()
     except WebSocketDisconnect:
         pass
     finally:

@@ -1,6 +1,6 @@
 # Talecraft
 
-**A voice-first interactive fiction engine that turns classic books into playable audio adventures — running entirely on local models.**
+**A voice-first interactive fiction engine that turns classic books into playable audio adventures — local by default, with optional OpenAI for clearer story voice.**
 
 Talecraft compiles a public-domain novel into a structured *world bible*, then runs a stateful,
 canon-grounded, playable adventure on top of it: a narrator sets scenes, characters speak in
@@ -8,9 +8,10 @@ their own voices, and the player acts with free-form natural language — *"snea
 *"ask Silver about the map"*. The engine keeps the story faithful to the book's world while
 letting the player bend the plot, and tracks every consequence.
 
-Everything runs on your machine: LLM inference (Ollama), embeddings
-(sentence-transformers), speech-to-text (faster-whisper), voice detection (Silero VAD),
-and text-to-speech (Kokoro). No API keys, no per-token bills, no audio leaving your laptop.
+Most of the stack stays on your machine: embeddings, speech-to-text, voice detection,
+and text-to-speech never leave the laptop. Story generation can stay on Ollama, or —
+recommended — send only the Game Master and NPC dialogue turns to OpenAI (`gpt-4o-mini`)
+so the tale is actually readable while intent parsing and compilation stay local and cheap.
 
 Launch title: **Treasure Island** by Robert Louis Stevenson (Project Gutenberg #120).
 
@@ -34,7 +35,11 @@ Launch title: **Treasure Island** by Robert Louis Stevenson (Project Gutenberg #
 - **A complete local voice loop.** Browser mic over WebSocket, Silero VAD utterance
   detection, distil-whisper transcription, sentence-streamed Kokoro TTS with deterministic
   per-character voice casting from the compiled `tts_profile` sheets — plus procedural,
-  crossfaded ambience driven by each chapter's compiled soundscape.
+  crossfaded ambience driven by each chapter's compiled soundscape. Each new speaker gets
+  a roster icon; the active face lights up as voices switch mid-turn.
+- **Hybrid inference that keeps the bill small.** A 3B local model classifies intent
+  every turn. Compilation stays on Ollama and is cached. Narration and dialogue can use
+  OpenAI so the story is actually clear, without paying 14B-quality rates for "look around".
 - **Real-world data is messy.** The Gutenberg edition marks chapters with bare roman
   numerals — and misprints chapter XVII as "XXVII". The ingestion layer survives both.
 
@@ -90,6 +95,17 @@ flowchart LR
    retrieval, returning a structured reply + attitude update.
 4. **Chronicler** compresses old turns into a rolling summary every few turns so long
    sessions keep a flat token footprint.
+
+### Story direction (for players who haven't read the book)
+
+The compiled timeline drives the plot, not the player's knowledge of it. Every Game
+Master turn receives a `<story_direction>` block naming the next canonical beat, and
+the GM is told to *lead*: people arrive, time passes, the world acts. If a player stalls
+for two turns without progress, the director switches to **nudge** mode and brings the
+beat to them. Pressing **▶ Continue** (or saying "go on" / "next", or `/next` in the REPL)
+performs the next beat immediately and always advances. The situation bar shows
+`beat 2/5` for the current chapter, and **💡 Hint** (`/hint`) reveals what is supposed to
+happen next.
 
 ### The voice loop (Phase 5)
 
@@ -171,6 +187,8 @@ ollama pull qwen2.5:3b    # intent parsing / memory compression
 
 git clone https://github.com/Saibhanupalla/talecraft && cd talecraft
 cp .env.example .env
+# Optional: paste OPENAI_API_KEY so narration/dialogue use gpt-4o-mini.
+# Leave it blank to stay fully local.
 uv sync --all-extras
 ```
 
@@ -222,8 +240,9 @@ Local models cost time, not dollars — so the observability targets latency:
   aggregated from the `turn_metrics` table across sessions.
 - **KV-cache-friendly prompts** — byte-stable system prefixes keep Ollama's prompt cache
   warm; volatile state rides in the user message.
-- **Model tiering** — the 3B model handles the per-turn intent fast path and memory
-  compression; the 14B model is reserved for narration, dialogue, and the eval judge.
+- **Model tiering** — the 3B Ollama model handles the per-turn intent fast path and
+  memory compression. Narration and dialogue use OpenAI when `OPENAI_API_KEY` is set
+  (`gpt-4o-mini` by default), otherwise the local 14B model. Compilation stays local.
 - **Sentence-streamed TTS** — audio playback starts after the first sentence is rendered.
 - **Langfuse export (optional)** — set `LANGFUSE_*` keys to trace full turns with
   per-stage generations (`uv sync --extra obs`).

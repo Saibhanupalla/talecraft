@@ -6,12 +6,13 @@ from rich.console import Console
 from rich.panel import Panel
 
 from talecraft.engine.graph import run_turn
+from talecraft.engine.prompts import CONTINUE_INPUT, OPENING_INPUT
 from talecraft.engine.session import load_session, save_session
 from talecraft.engine.state import GameState
 
 console = Console()
 
-OPENING_INPUT = "(The story begins. Set the opening scene and my situation.)"
+__all__ = ["OPENING_INPUT", "run_repl"]
 
 
 def run_repl(book: str, session_id: str | None = None) -> None:
@@ -29,7 +30,10 @@ def run_repl(book: str, session_id: str | None = None) -> None:
         _render(result, debug)
         save_session(game)
 
-    console.print("[dim]Type your action, or /quit to leave.[/dim]")
+    console.print(
+        "[dim]Type your action. /next plays the next story beat, /hint shows it, "
+        "/quit leaves.[/dim]"
+    )
     while True:
         try:
             player = console.input("[bold cyan]> [/bold cyan]").strip()
@@ -42,6 +46,14 @@ def run_repl(book: str, session_id: str | None = None) -> None:
         if player == "/state":
             console.print(game.state_brief())
             continue
+        if player == "/hint":
+            from talecraft.engine.speech import situation_payload
+
+            hint = situation_payload(game).get("next_beat") or "The story is complete."
+            console.print(f"[yellow]Hint: {hint}[/yellow]")
+            continue
+        if player in ("/next", "/continue"):
+            player = CONTINUE_INPUT
         result = run_turn(game, player)
         _render(result, debug)
         save_session(game)
@@ -51,10 +63,27 @@ def run_repl(book: str, session_id: str | None = None) -> None:
 
 
 def _render(result: dict, debug: bool) -> None:
-    speaker = result.get("speaker", "narrator")
-    text = result.get("output_text", "")
-    title = "Narrator" if speaker == "narrator" else speaker
-    console.print(Panel(text, title=title, border_style="cyan"))
+    sit = result.get("situation") or {}
+    if sit:
+        present = ", ".join(sit.get("present") or []) or "—"
+        progress = (
+            f" · beat {sit['beat']}/{sit['beats_total']}" if sit.get("beats_total") else ""
+        )
+        console.print(
+            f"[dim]{sit.get('location', '')} · ch{sit.get('chapter', '')} "
+            f"{sit.get('chapter_title', '')}{progress} · on stage: {present}[/dim]"
+        )
+    lines = result.get("lines") or [
+        {
+            "speaker": result.get("speaker", "narrator"),
+            "text": result.get("output_text", ""),
+        }
+    ]
+    for line in lines:
+        speaker = line.get("speaker", "narrator")
+        title = "Narrator" if speaker == "narrator" else speaker
+        style = "cyan" if speaker == "narrator" else "magenta"
+        console.print(Panel(line.get("text", ""), title=title, border_style=style))
     if debug and result.get("trace"):
         trace = result["trace"]
         for span in trace["spans"]:

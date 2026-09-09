@@ -36,6 +36,32 @@
   #ambience-label {
     font-size: 0.8rem; color: var(--dim); font-style: italic; text-align: right;
   }
+  #situation {
+    font-size: 0.85rem; color: var(--dim); font-style: italic; margin: -4px 20px 0;
+    width: 100%; max-width: 860px;
+  }
+  #roster {
+    width: 100%; max-width: 860px; padding: 0 20px;
+    display: flex; gap: 10px; flex-wrap: wrap; min-height: 64px; align-items: flex-end;
+  }
+  .voice { text-align: center; width: 56px; opacity: 0; transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease; }
+  .voice.in { opacity: 1; transform: none; }
+  .voice .avatar, .mini {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.85rem; font-weight: 700;
+    background: hsl(var(--hue, 38) 42% 32%); color: #fff; margin: 0 auto;
+    box-shadow: 0 0 0 2px #1e2a4a;
+  }
+  .voice.speaking .avatar { box-shadow: 0 0 0 3px hsl(var(--hue, 38) 70% 60%);
+    animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.08); } }
+  .voice .vname { font-size: 0.65rem; color: var(--dim); margin-top: 4px;
+    font-family: ui-sans-serif, system-ui, sans-serif; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; max-width: 56px; }
+  .bubble .who { display: flex; align-items: center; gap: 8px; }
+  .mini { width: 22px; height: 22px; font-size: 0.6rem; margin: 0; }
+  .bubble.live { outline: 1px solid var(--accent); }
   main {
     width: 100%; max-width: 860px; flex: 1; display: flex; flex-direction: column;
     padding: 0 20px 20px; gap: 14px;
@@ -92,11 +118,15 @@
   <h1><span class="tc">Tale</span>craft <span style="color:var(--dim);font-size:0.8rem">· Treasure Island</span></h1>
   <div id="ambience-label">ambience: —</div>
 </header>
+<div id="situation">the Admiral Benbow inn · waiting to set sail</div>
+<div id="roster" aria-label="Voices on stage"></div>
 <main>
   <div id="log"><div class="sys">Press “Set sail” to begin. Grant microphone access and speak your actions.</div></div>
   <div id="controls">
     <button id="connect">Set sail</button>
     <button id="mic" disabled>🎙 Mic off</button>
+    <button id="next" disabled title="Play the next story beat">▶ Continue</button>
+    <button id="hint" disabled title="What is supposed to happen next?">💡 Hint</button>
     <input id="typed" placeholder="…or type an action and press Enter" disabled />
     <span id="status"><span class="meter" id="dot"></span>idle</span>
   </div>
@@ -111,16 +141,56 @@
 const $ = (id) => document.getElementById(id);
 const log = $("log");
 let ws = null, micOn = false, playing = false;
+const roster = new Map();
+let lineQueue = [];
+let nextBeat = "";
+function setTurnBusy(busy) {
+  $("next").disabled = busy; $("hint").disabled = busy; $("typed").disabled = busy;
+}
 
-/* ---------------- UI ---------------- */
-function addBubble(cls, who, text) {
+function ensureVoice(card) {
+  if (!card || !card.id || roster.has(card.id)) return roster.get(card.id);
+  const el = document.createElement("div");
+  el.className = "voice";
+  el.dataset.id = card.id;
+  el.style.setProperty("--hue", card.hue);
+  el.innerHTML = `<div class="avatar">${card.initials}</div><div class="vname"></div>`;
+  el.querySelector(".vname").textContent = card.name;
+  $("roster").appendChild(el);
+  roster.set(card.id, el);
+  requestAnimationFrame(() => el.classList.add("in"));
+  return el;
+}
+function setActiveSpeaker(id) {
+  for (const el of roster.values()) el.classList.toggle("speaking", el.dataset.id === id);
+  log.querySelectorAll(".bubble").forEach((b) => b.classList.toggle("live", b.dataset.speaker === id));
+}
+function addLineBubble(card, text) {
+  const cls = card.id === "narrator" ? "narrator" : "npc";
   const div = document.createElement("div");
   div.className = "bubble " + cls;
-  div.innerHTML = `<div class="who"></div><div class="txt"></div>`;
-  div.querySelector(".who").textContent = who;
+  div.dataset.speaker = card.id;
+  div.innerHTML = `<div class="who"><span class="mini"></span><span></span></div><div class="txt"></div>`;
+  const mini = div.querySelector(".mini");
+  mini.style.setProperty("--hue", card.hue);
+  mini.textContent = card.initials;
+  div.querySelector(".who span:last-child").textContent = card.name;
   div.querySelector(".txt").textContent = text;
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
+}
+function addBubble(cls, who, text) {
+  if (cls === "player") {
+    const div = document.createElement("div");
+    div.className = "bubble player";
+    div.innerHTML = `<div class="who"></div><div class="txt"></div>`;
+    div.querySelector(".who").textContent = who;
+    div.querySelector(".txt").textContent = text;
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+    return;
+  }
+  addLineBubble({ id: who, name: who, initials: "?", hue: 200 }, text);
 }
 function addSys(text) {
   const div = document.createElement("div");
@@ -331,15 +401,40 @@ function connect() {
     if (m.type === "ready") {
       localStorage.setItem("talecraft-session", m.session_id);
       $("session-label").textContent = "session " + m.session_id.slice(0, 8);
-      $("mic").disabled = false; $("typed").disabled = false; $("connect").disabled = true;
-      setStatus("ready"); addSys("The tale is ready. Speak, or type below.");
+      $("mic").disabled = false; $("connect").disabled = true; setTurnBusy(false);
+      setStatus("ready");
+      addSys("The tale is ready. Speak, type, or press ▶ Continue whenever you are stuck.");
+    } else if (m.type === "situation") {
+      const present = (m.present || []).join(", ");
+      nextBeat = m.next_beat || "";
+      const progress = m.beats_total ? " · beat " + m.beat + "/" + m.beats_total : "";
+      $("situation").textContent =
+        (m.location || "somewhere on the island")
+        + (m.chapter_title ? " · ch" + m.chapter + " " + m.chapter_title : "")
+        + progress
+        + (present ? " · on stage: " + present : "");
+      if (m.story_complete) $("next").disabled = true;
+    } else if (m.type === "voice") {
+      ensureVoice(m);
     } else if (m.type === "transcript") {
       addBubble("player", "you", m.text);
+      setTurnBusy(true);
       setStatus("thinking…");
+    } else if (m.type === "turn_lines") {
+      lineQueue = m.lines || [];
+      for (const line of lineQueue) {
+        ensureVoice(line);
+        addLineBubble(line, line.text);
+      }
     } else if (m.type === "turn_text") {
       addBubble(m.speaker === "narrator" ? "narrator" : "npc", m.speaker, m.text);
-    } else if (m.type === "audio_begin") {
-      outRate = m.sample_rate; playHead = outCtx.currentTime;
+    } else if (m.type === "line_begin" || m.type === "audio_begin") {
+      outRate = m.sample_rate || outRate;
+      if (m.type === "line_begin" || !playing) playHead = Math.max(playHead, outCtx.currentTime);
+      setActiveSpeaker(m.speaker);
+      setStatus("speaking…");
+    } else if (m.type === "line_end") {
+      /* keep the current speaker highlighted until the next line */
     } else if (m.type === "ambience") {
       setAmbience(m.cue, m.description);
     } else if (m.type === "timing") {
@@ -349,8 +444,9 @@ function connect() {
       if (m.tts_ms) parts.push("tts " + Math.round(m.tts_ms) + "ms");
       if (m.eos_to_first_audio_ms) parts.push("⏱ speech→audio " + Math.round(m.eos_to_first_audio_ms) + "ms");
       $("latency").textContent = parts.join(" · ");
+      setTurnBusy(false);
     } else if (m.type === "error") {
-      addSys("error: " + m.message); setStatus("error", true);
+      addSys("error: " + m.message); setStatus("error", true); setTurnBusy(false);
     }
   };
   ws.onclose = () => { setStatus("disconnected", true); $("connect").disabled = false; };
@@ -359,6 +455,10 @@ function connect() {
 
 $("connect").onclick = () => { outCtx.resume(); connect(); };
 $("mic").onclick = () => (micOn ? stopMic() : startMic().catch((e) => setStatus("mic: " + e.message, true)));
+$("next").onclick = () => {
+  if (ws?.readyState === 1) { setTurnBusy(true); ws.send(JSON.stringify({ type: "continue" })); }
+};
+$("hint").onclick = () => addSys(nextBeat ? "Hint — what comes next: " + nextBeat : "The tale has reached its end.");
 $("typed").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.value.trim() && ws?.readyState === 1) {
     ws.send(JSON.stringify({ type: "text", text: e.target.value.trim() }));

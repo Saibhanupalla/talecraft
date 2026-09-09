@@ -22,6 +22,17 @@ class Settings(BaseSettings):
     llm_num_ctx: int = 16384
     llm_temperature: float = 0.7
 
+    # Hybrid routing. Intent + chronicler stay local (cheap/fast). Narration and
+    # dialogue use OpenAI when a key is present — clearer story, still cheap with
+    # gpt-4o-mini. Compilation stays local by default.
+    # Providers: auto | openai | ollama. auto = OpenAI when OPENAI_API_KEY is set.
+    openai_api_key: str = ""
+    openai_model: str = "gpt-4o-mini"
+    openai_base_url: str = "https://api.openai.com/v1"
+    llm_primary_provider: str = "auto"
+    llm_fast_provider: str = "ollama"
+    llm_compile_provider: str = "ollama"
+
     # Embeddings (local, sentence-transformers)
     embedding_model: str = "BAAI/bge-m3"
     embedding_dim: int = 1024

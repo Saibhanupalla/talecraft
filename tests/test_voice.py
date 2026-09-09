@@ -78,3 +78,17 @@ def test_split_sentences_bounds_chunk_size():
 
 def test_voice_preset_defaults():
     assert VoicePreset(voice="bm_george").speed == 1.0
+
+
+def test_speaker_cards_are_stable_and_distinct():
+    from talecraft.voice.identity import hue_for, initials_for, speaker_card
+
+    assert initials_for("narrator") == "N"
+    assert initials_for("Long John Silver") == "JS"
+    assert initials_for("Billy Bones") == "BB"
+    assert hue_for("narrator") == 38
+    silver = speaker_card("Long John Silver")
+    bones = speaker_card("Billy Bones")
+    assert silver == speaker_card("Long John Silver")
+    assert silver["hue"] != bones["hue"]
+    assert silver["initials"] == "JS"

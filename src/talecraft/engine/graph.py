@@ -17,15 +17,26 @@ from typing import Any, TypedDict
 from langgraph.graph import END, StateGraph
 
 from talecraft.config import settings
+from talecraft.engine.director import director_brief, pick_mode
 from talecraft.engine.prompts import (
     CAST_SYSTEM,
     CHRONICLER_SYSTEM,
+    CONTINUE_INPUT,
     GM_SYSTEM,
     INTENT_SYSTEM,
+    OPENING_HINT,
+    OPENING_INPUT,
     persona_sheet,
     world_digest,
 )
-from talecraft.engine.state import CastResponse, GameState, GMResponse, Intent, Turn
+from talecraft.engine.speech import (
+    as_dicts,
+    join_lines,
+    lines_from_cast,
+    lines_from_gm,
+    situation_payload,
+)
+from talecraft.engine.state import CastResponse, GameState, GMResponse, Intent, SpokenLine, Turn
 from talecraft.llm.client import parse_structured, stable_system
 from talecraft.obs import observe_stage
 from talecraft.retrieval.retriever import retrieve_for_character, retrieve_for_narrator
@@ -47,6 +58,7 @@ class EngineTurn(TypedDict, total=False):
     intent: Intent
     output_text: str
     speaker: str
+    lines: list[dict[str, str]]
     usage: dict[str, Any]
     trace: dict[str, Any]
 
@@ -59,6 +71,7 @@ def _usage_dict(usage: Any) -> dict[str, Any]:
         "output_tokens": getattr(usage, "output_tokens", 0),
         "duration_ms": round(getattr(usage, "duration_ms", 0.0), 1),
         "model": getattr(usage, "model", ""),
+        "provider": getattr(usage, "provider", ""),
     }
 
 
@@ -72,6 +85,12 @@ def _sync_chapter(state: GameState) -> None:
 
 
 def parse_intent_node(turn: EngineTurn) -> EngineTurn:
+    if turn["player_input"] == OPENING_INPUT:
+        # The synthetic opening prompt must reach the GM; small classifiers
+        # tend to read it as a help request. Skip the LLM call entirely.
+        return {"intent": Intent(type="other"), "usage": {}}
+    if turn["player_input"] == CONTINUE_INPUT:
+        return {"intent": Intent(type="continue"), "usage": {}}
     game = turn["game"]
     bible = load_world(game.book)
     present = [c.canonical_name for c in bible.characters if game.chapter in c.chapters]
@@ -111,14 +130,19 @@ def game_master_node(turn: EngineTurn) -> EngineTurn:
             max_timeline_index=game.timeline_index,
         )
         system = stable_system(GM_SYSTEM, world_digest(bible))
+        extra = f"\n\n{OPENING_HINT}" if turn["player_input"] == OPENING_INPUT else ""
+        mode = pick_mode(game, requested_continue=turn["intent"].type == "continue")
+        direction = director_brief(bible, game, mode)
         gm, usage = parse_structured(
             GMResponse,
             system=system,
             user=(
                 f"{game.state_brief()}\n\n"
                 f"<retrieved_canon>\n{canon.render()}\n</retrieved_canon>\n\n"
+                f"{direction}\n\n"
                 f"Player intent: {turn['intent'].type} (target: {turn['intent'].target or 'n/a'})\n"
                 f"Player says/does: {turn['player_input']}"
+                f"{extra}"
             ),
         )
         span.set_usage(usage)
@@ -130,12 +154,19 @@ def game_master_node(turn: EngineTurn) -> EngineTurn:
     game.npc_attitudes.update(gm.npc_attitude_updates)
     if gm.divergence_note:
         game.divergences.append(gm.divergence_note)
-    if gm.advance_story:
+    # "Continue" must always make progress, even if the model forgot the flag.
+    if gm.advance_story or mode == "continue":
         game.timeline_index += 1
+        game.stalled_turns = 0
         _sync_chapter(game)
+    else:
+        game.stalled_turns += 1
+    script = lines_from_gm(gm, bible)
+    spoken = as_dicts(script) or [{"speaker": "narrator", "text": gm.narration}]
     return {
-        "output_text": gm.narration,
-        "speaker": "narrator",
+        "output_text": join_lines(script) or gm.narration,
+        "speaker": spoken[0]["speaker"] if spoken else "narrator",
+        "lines": spoken,
         "usage": {**turn.get("usage", {}), "gm": _usage_dict(usage)},
     }
 
@@ -171,9 +202,13 @@ def cast_node(turn: EngineTurn) -> EngineTurn:
         span.set_usage(usage)
     if cast.attitude_update:
         game.npc_attitudes[name] = cast.attitude_update
+    game.stalled_turns += 1  # dialogue never advances the plot by itself
+    script = lines_from_cast(name, cast.reply, bible)
+    spoken = as_dicts(script) or [{"speaker": name, "text": cast.reply}]
     return {
-        "output_text": cast.reply,
+        "output_text": join_lines(script) or cast.reply,
         "speaker": name,
+        "lines": spoken,
         "usage": {**turn.get("usage", {}), "cast": _usage_dict(usage)},
     }
 
@@ -182,24 +217,55 @@ def meta_node(turn: EngineTurn) -> EngineTurn:
     game = turn["game"]
     kind = turn["intent"].type
     if kind == "meta_repeat":
-        last = game.recent_turns[-1].response if game.recent_turns else "Nothing yet."
-        return {"output_text": last, "speaker": "narrator"}
+        if not game.recent_turns:
+            text = "Nothing yet."
+            return {
+                "output_text": text,
+                "speaker": "narrator",
+                "lines": [{"speaker": "narrator", "text": text}],
+            }
+        last = game.recent_turns[-1]
+        spoken = (
+            [{"speaker": line.speaker, "text": line.text} for line in last.lines]
+            if last.lines
+            else [{"speaker": last.speaker, "text": last.response}]
+        )
+        return {"output_text": last.response, "speaker": last.speaker, "lines": spoken}
     if kind == "meta_back":
         if game.recent_turns:
             dropped = game.recent_turns.pop()
             game.turn_count = max(0, game.turn_count - 1)
+            text = f"(rewound: {dropped.player!r})"
             return {
-                "output_text": f"(rewound: {dropped.player!r})",
+                "output_text": text,
                 "speaker": "narrator",
+                "lines": [{"speaker": "narrator", "text": text}],
             }
-        return {"output_text": "There is nothing to go back to.", "speaker": "narrator"}
-    return {"output_text": HELP_TEXT, "speaker": "narrator"}
+        text = "There is nothing to go back to."
+        return {
+            "output_text": text,
+            "speaker": "narrator",
+            "lines": [{"speaker": "narrator", "text": text}],
+        }
+    return {
+        "output_text": HELP_TEXT,
+        "speaker": "narrator",
+        "lines": [{"speaker": "narrator", "text": HELP_TEXT}],
+    }
 
 
 def chronicler_node(turn: EngineTurn) -> EngineTurn:
     game = turn["game"]
+    raw_lines = turn.get("lines") or [
+        {"speaker": turn["speaker"], "text": turn["output_text"]}
+    ]
     game.recent_turns.append(
-        Turn(player=turn["player_input"], response=turn["output_text"], speaker=turn["speaker"])
+        Turn(
+            player=turn["player_input"],
+            response=turn["output_text"],
+            speaker=turn["speaker"],
+            lines=[SpokenLine(speaker=line["speaker"], text=line["text"]) for line in raw_lines],
+        )
     )
     game.turn_count += 1
 
@@ -270,4 +336,12 @@ def run_turn(game: GameState, player_input: str) -> EngineTurn:
         output_text=result.get("output_text", ""),
     )
     result["trace"] = trace.as_dict()
+    result["situation"] = situation_payload(game)
+    if not result.get("lines"):
+        result["lines"] = [
+            {
+                "speaker": result.get("speaker", "narrator"),
+                "text": result.get("output_text", ""),
+            }
+        ]
     return result

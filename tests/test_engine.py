@@ -1,6 +1,7 @@
 """Engine unit tests that require no API access."""
 
-from talecraft.engine.graph import meta_node, route_intent
+from talecraft.engine.graph import meta_node, parse_intent_node, route_intent
+from talecraft.engine.prompts import OPENING_INPUT
 from talecraft.engine.state import GameState, Intent, Turn
 
 
@@ -24,6 +25,13 @@ def test_route_meta_goes_to_meta():
 def test_route_default_goes_to_game_master():
     for t in ("move", "examine", "take", "use", "attack", "wait", "ask_narrator", "other"):
         assert route_intent(_turn(t)) == "game_master"
+
+
+def test_opening_input_bypasses_classifier_and_reaches_gm():
+    # No LLM call should happen: the sentinel opening prompt is routed
+    # straight to the game master, never to meta/help.
+    out = parse_intent_node({"game": GameState(), "player_input": OPENING_INPUT})
+    assert route_intent({"intent": out["intent"]}) == "game_master"
 
 
 def test_meta_repeat_returns_last_response():
@@ -54,3 +62,22 @@ def test_gamestate_round_trips_json():
     game = GameState(inventory=["map"], npc_attitudes={"Long John Silver": "wary"})
     restored = GameState.model_validate_json(game.model_dump_json())
     assert restored == game
+
+
+def test_meta_repeat_replays_stored_lines():
+    from talecraft.engine.state import SpokenLine
+
+    game = GameState()
+    game.recent_turns.append(
+        Turn(
+            player="look",
+            response="You see the inn. Stay here, boy.",
+            speaker="narrator",
+            lines=[
+                SpokenLine(speaker="narrator", text="You see the inn."),
+                SpokenLine(speaker="Billy Bones", text="Stay here, boy."),
+            ],
+        )
+    )
+    out = meta_node(_turn("meta_repeat", game=game))
+    assert [line["speaker"] for line in out["lines"]] == ["narrator", "Billy Bones"]

@@ -1,16 +1,15 @@
-"""Local LLM client (Ollama).
+"""Hybrid LLM client: local Ollama for cheap/fast work, OpenAI for story quality.
 
-Centralizes the local-inference patterns used across Talecraft:
-- structured outputs via Ollama's JSON-schema-constrained decoding (``format``)
-- streaming narration
-- automatic prompt-prefix KV caching: Ollama reuses the KV cache for a stable
-  prompt prefix, so the frozen system prompt + world digest is only evaluated
-  once per model load. Keep those blocks byte-stable (see ``stable_system``).
-- sequential "batch" compilation (the hosted Batches API has no local
-  equivalent; offline compilation just iterates, which is free anyway)
+Routing (see ``resolve_role``):
+- fast      intent parsing + memory compression → Ollama 3B
+- compile   world-bible extraction              → Ollama 14B (cached, rare)
+- primary   GM narration + NPC dialogue           → OpenAI when a key is set
 """
 
+from __future__ import annotations
+
 import json
+import time
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from typing import Any
@@ -23,12 +22,13 @@ from talecraft.config import settings
 
 @dataclass
 class Usage:
-    """Per-call accounting. Local models cost time, not dollars."""
+    """Per-call accounting. Local models cost time; OpenAI calls also cost tokens."""
 
     input_tokens: int = 0
     output_tokens: int = 0
     duration_ms: float = 0.0
     model: str = ""
+    provider: str = "ollama"
 
     @property
     def tokens_per_second(self) -> float:
@@ -38,6 +38,7 @@ class Usage:
 
 
 _http_client: httpx.Client | None = None
+_openai_client: httpx.Client | None = None
 
 
 def _http() -> httpx.Client:
@@ -50,6 +51,18 @@ def _http() -> httpx.Client:
     return _http_client
 
 
+def _openai() -> httpx.Client:
+    global _openai_client
+    cfg = settings()
+    if _openai_client is None:
+        _openai_client = httpx.Client(
+            base_url=cfg.openai_base_url.rstrip("/"),
+            headers={"Authorization": f"Bearer {cfg.openai_api_key}"},
+            timeout=httpx.Timeout(120.0, connect=10.0),
+        )
+    return _openai_client
+
+
 def stable_system(*stable_blocks: str) -> str:
     """Join system prompt blocks into one byte-stable string.
 
@@ -59,6 +72,37 @@ def stable_system(*stable_blocks: str) -> str:
     and every turn pays full prompt evaluation.
     """
     return "\n\n".join(stable_blocks)
+
+
+def resolve_role(role: str) -> tuple[str, str]:
+    """Return ``(provider, model)`` for a routing role.
+
+    Roles: ``primary`` (GM/cast), ``fast`` (intent/chronicler), ``compile``.
+    ``auto`` uses OpenAI for primary when ``OPENAI_API_KEY`` is set, else Ollama.
+    """
+    cfg = settings()
+    if role == "fast":
+        return _resolve_provider(cfg.llm_fast_provider, cfg.model_fast, prefer_local=True)
+    if role == "compile":
+        return _resolve_provider(cfg.llm_compile_provider, cfg.model_primary, prefer_local=True)
+    openai_model = cfg.openai_model if cfg.openai_api_key else cfg.model_primary
+    return _resolve_provider(cfg.llm_primary_provider, openai_model, prefer_local=False)
+
+
+def _resolve_provider(spec: str, model: str, *, prefer_local: bool) -> tuple[str, str]:
+    cfg = settings()
+    spec = (spec or "auto").lower()
+    if spec == "ollama":
+        return "ollama", model if not model.startswith("gpt-") else cfg.model_primary
+    if spec == "openai":
+        if cfg.openai_api_key:
+            return "openai", cfg.openai_model
+        return "ollama", cfg.model_fast if prefer_local else cfg.model_primary
+    if prefer_local:
+        return "ollama", model
+    if cfg.openai_api_key:
+        return "openai", cfg.openai_model
+    return "ollama", cfg.model_primary
 
 
 def _messages(user: str, system: str | None) -> list[dict[str, str]]:
@@ -84,6 +128,7 @@ def _usage_from(data: dict[str, Any], model: str) -> Usage:
         output_tokens=data.get("eval_count", 0) or 0,
         duration_ms=(data.get("total_duration", 0) or 0) / 1e6,
         model=model,
+        provider="ollama",
     )
 
 
@@ -93,19 +138,53 @@ def parse_structured[T: BaseModel](
     user: str,
     system: str | None = None,
     model: str | None = None,
+    role: str | None = None,
     max_tokens: int = 8192,
     retries: int = 2,
 ) -> tuple[T, Usage]:
     """One-shot structured extraction. Returns (parsed model, usage).
 
-    Uses Ollama's schema-constrained decoding, so the raw output is valid JSON
-    matching the schema grammar; Pydantic validation catches semantic misses
-    (e.g. bad Literal values) and triggers a bounded retry.
+    Local calls use Ollama's schema-constrained decoding. OpenAI calls use
+    ``json_object`` plus the Pydantic schema in the user message (reliable with
+    dict fields that strict json_schema mode rejects).
     """
+    cfg = settings()
+    if role is None:
+        role = "fast" if model == cfg.model_fast else "primary"
+    provider, resolved = resolve_role(role)
+    if provider == "ollama" and model:
+        resolved = model
+    if provider == "openai":
+        return _parse_openai(
+            output_format,
+            user=user,
+            system=system,
+            model=resolved,
+            max_tokens=max_tokens,
+            retries=retries,
+        )
+    return _parse_ollama(
+        output_format,
+        user=user,
+        system=system,
+        model=resolved,
+        max_tokens=max_tokens,
+        retries=retries,
+    )
+
+
+def _parse_ollama[T: BaseModel](
+    output_format: type[T],
+    *,
+    user: str,
+    system: str | None,
+    model: str,
+    max_tokens: int,
+    retries: int,
+) -> tuple[T, Usage]:
     schema = output_format.model_json_schema()
-    resolved_model = model or settings().model_primary
     payload = {
-        "model": resolved_model,
+        "model": model,
         "messages": _messages(user, system),
         "stream": False,
         "format": schema,
@@ -116,14 +195,75 @@ def parse_structured[T: BaseModel](
         response = _http().post("/api/chat", json=payload)
         response.raise_for_status()
         data = response.json()
-        usage = _usage_from(data, resolved_model)
+        usage = _usage_from(data, model)
         try:
             return output_format.model_validate_json(data["message"]["content"]), usage
         except (ValidationError, json.JSONDecodeError) as exc:
             last_error = exc
     raise RuntimeError(
         f"Structured output failed validation after {retries + 1} attempts "
-        f"({output_format.__name__}, model {resolved_model}): {last_error}"
+        f"({output_format.__name__}, model {model}): {last_error}"
+    )
+
+
+def _parse_openai[T: BaseModel](
+    output_format: type[T],
+    *,
+    user: str,
+    system: str | None,
+    model: str,
+    max_tokens: int,
+    retries: int,
+) -> tuple[T, Usage]:
+    schema = output_format.model_json_schema()
+    user_full = (
+        user
+        + "\n\nRespond with a JSON object matching this schema:\n"
+        + json.dumps(schema)
+    )
+    messages = _messages(user_full, system)
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        "temperature": settings().llm_temperature,
+        "max_tokens": max_tokens,
+        "response_format": {"type": "json_object"},
+    }
+    last_error: Exception | None = None
+    usage = Usage(model=model, provider="openai")
+    for _ in range(retries + 1):
+        t0 = time.perf_counter()
+        response = _openai().post("/chat/completions", json=payload)
+        response.raise_for_status()
+        data = response.json()
+        content = data["choices"][0]["message"]["content"] or ""
+        raw_usage = data.get("usage") or {}
+        usage = Usage(
+            input_tokens=raw_usage.get("prompt_tokens", 0) or 0,
+            output_tokens=raw_usage.get("completion_tokens", 0) or 0,
+            duration_ms=(time.perf_counter() - t0) * 1000,
+            model=model,
+            provider="openai",
+        )
+        try:
+            return output_format.model_validate_json(content), usage
+        except (ValidationError, json.JSONDecodeError) as exc:
+            last_error = exc
+            messages = [
+                *messages,
+                {"role": "assistant", "content": content},
+                {
+                    "role": "user",
+                    "content": (
+                        f"That JSON failed validation ({exc}). "
+                        "Reply with corrected JSON only."
+                    ),
+                },
+            ]
+            payload["messages"] = messages
+    raise RuntimeError(
+        f"Structured output failed validation after {retries + 1} attempts "
+        f"({output_format.__name__}, model {model}): {last_error}"
     )
 
 
@@ -167,6 +307,7 @@ class StructuredRequest:
     system: str | None = None
     model: str | None = None
     max_tokens: int = 8192
+    role: str | None = "compile"
     extra: dict[str, Any] = field(default_factory=dict)
 
 
@@ -175,12 +316,7 @@ def run_many(
     *,
     on_progress: Any = None,
 ) -> dict[str, BaseModel | str]:
-    """Run structured requests sequentially against the local model.
-
-    Returns {custom_id: parsed model | "error:<message>"}. Sequential is the
-    right call locally: Ollama serializes requests per model anyway, and the
-    KV cache stays warm across same-system-prompt calls.
-    """
+    """Run structured requests sequentially (compilation stays on the compile role)."""
     results: dict[str, BaseModel | str] = {}
     for i, req in enumerate(requests):
         try:
@@ -189,6 +325,7 @@ def run_many(
                 user=req.user,
                 system=req.system,
                 model=req.model,
+                role=req.role or "compile",
                 max_tokens=req.max_tokens,
             )
             results[req.custom_id] = parsed

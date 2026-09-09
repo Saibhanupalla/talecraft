@@ -10,10 +10,20 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class SpokenLine(StrictModel):
+    """One performed beat in a radio-play turn."""
+
+    speaker: str = Field(
+        description="'narrator' or a canonical character name from the world bible"
+    )
+    text: str = Field(description="One to three sentences spoken or narrated by this speaker")
+
+
 class Turn(StrictModel):
     player: str
     response: str
     speaker: str = "narrator"
+    lines: list[SpokenLine] = Field(default_factory=list)
 
 
 class GameState(BaseModel):
@@ -30,6 +40,7 @@ class GameState(BaseModel):
     rolling_summary: str = ""
     recent_turns: list[Turn] = Field(default_factory=list)
     turn_count: int = 0
+    stalled_turns: int = 0  # consecutive turns with no story-beat progress
 
     def state_brief(self) -> str:
         """Volatile state block placed AFTER the cache breakpoint."""
@@ -54,7 +65,7 @@ class Intent(StrictModel):
 
     type: Literal[
         "move", "talk", "examine", "take", "use", "attack", "wait",
-        "ask_narrator", "meta_back", "meta_repeat", "meta_help", "other",
+        "ask_narrator", "continue", "meta_back", "meta_repeat", "meta_help", "other",
     ]
     target: str = Field(default="", description="Object/place/character acted upon")
     utterance: str = Field(default="", description="For 'talk': what the player says")
@@ -63,7 +74,17 @@ class Intent(StrictModel):
 class GMResponse(StrictModel):
     """Game Master structured turn output."""
 
-    narration: str = Field(description="Second-person narration of what happens, 2-6 sentences")
+    lines: list[SpokenLine] = Field(
+        default_factory=list,
+        description=(
+            "Radio-play script in performance order. Alternate narrator scene-setting "
+            "with character speech. speaker is 'narrator' or a canonical character name."
+        ),
+    )
+    narration: str = Field(
+        default="",
+        description="Optional plain recap of the turn. Prefer lines; used only if lines is empty.",
+    )
     location: str = Field(description="Player location after this turn")
     inventory_add: list[str] = Field(default_factory=list)
     inventory_remove: list[str] = Field(default_factory=list)

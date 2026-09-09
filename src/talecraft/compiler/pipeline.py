@@ -114,6 +114,7 @@ def resolve_aliases(book: str, kind: str, names: list[str]) -> dict[str, str]:
         system=ALIAS_RESOLUTION_SYSTEM,
         user=f"Entity kind: {kind}.\nNames observed across chapters:\n"
         + "\n".join(f"- {n}" for n in sorted(set(names))),
+        role="compile",
     )
     mapping: dict[str, str] = {}
     for group in resolution.groups:
