@@ -58,6 +58,11 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: hf-${{ runner.os }}-bge-small-en-v1.5
+      - uses: actions/cache@v4
+        if: steps.biblecheck.outputs.skip != 'true'
+        with:
+          path: data/gutenberg
+          key: gutenberg-pg120
       - name: Install Ollama and pull the CI model
         if: steps.biblecheck.outputs.skip != 'true'
         run: |

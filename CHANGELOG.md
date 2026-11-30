@@ -20,6 +20,10 @@ newest first, with short commit hashes.
   the extra `ollama serve &` failed with `bind: address already in use`. The step now waits
   for `localhost:11434/api/tags` to respond and starts `ollama serve` only if nothing comes
   up. A fixed `sleep 5` used to do the waiting.
+- **`talecraft fetch` when gutenberg.org is down.** With the first two fixes in place, CI
+  failed at `fetch` with a 503 from `www.gutenberg.org`, which was down for every URL.
+  `fetch_text()` now falls back to the PGLAF mirror (`gutenberg.pglaf.org`, same
+  `pg120.txt`; it segments into the same 34 chapters). CI also caches `data/gutenberg/`.
 - README: the evals section said "four CI-gated tracks", but CI gates only retrieval and
   intents. The README now says so.
 

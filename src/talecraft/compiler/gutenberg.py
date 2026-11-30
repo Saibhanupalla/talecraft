@@ -16,6 +16,9 @@ BOOKS: dict[str, tuple[int, int]] = {
     "treasure-island": (120, 34),
 }
 
+#: Tried in order; the PGLAF mirror serves the same pg<id>.txt files when gutenberg.org is down.
+GUTENBERG_MIRRORS = ("https://www.gutenberg.org", "https://gutenberg.pglaf.org")
+
 _START_RE = re.compile(r"\*\*\* ?START OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*\*\*\*")
 _END_RE = re.compile(r"\*\*\* ?END OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\n]*\*\*\*")
 
@@ -56,12 +59,20 @@ def fetch_text(book: str) -> str:
     cache = GUTENBERG_DIR / f"{book}.txt"
     if cache.exists():
         return cache.read_text(encoding="utf-8")
-    url = f"https://www.gutenberg.org/cache/epub/{ebook_id}/pg{ebook_id}.txt"
-    resp = httpx.get(url, follow_redirects=True, timeout=60)
-    resp.raise_for_status()
-    text = resp.text
-    cache.write_text(text, encoding="utf-8")
-    return text
+    path = f"cache/epub/{ebook_id}/pg{ebook_id}.txt"
+    last_error: httpx.HTTPError | None = None
+    for base in GUTENBERG_MIRRORS:
+        try:
+            resp = httpx.get(f"{base}/{path}", follow_redirects=True, timeout=60)
+            resp.raise_for_status()
+        except httpx.HTTPError as e:
+            last_error = e
+            continue
+        text = resp.text
+        cache.write_text(text, encoding="utf-8")
+        return text
+    assert last_error is not None
+    raise last_error
 
 
 def strip_boilerplate(raw: str) -> str:

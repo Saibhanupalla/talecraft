@@ -40,6 +40,26 @@ def test_chapters_json_round_trip(tmp_path: Path):
     assert chapters[6].title == "I Go to Bristol"  # ch7, known misprint region is intact
 
 
+def test_fetch_text_falls_back_to_mirror(tmp_path: Path, monkeypatch):
+    import httpx
+
+    from talecraft.compiler import gutenberg
+
+    requested: list[str] = []
+
+    def fake_get(url, **_):
+        requested.append(url)
+        status = 503 if url.startswith(gutenberg.GUTENBERG_MIRRORS[0]) else 200
+        return httpx.Response(status, text="book text", request=httpx.Request("GET", url))
+
+    monkeypatch.setattr(gutenberg, "GUTENBERG_DIR", tmp_path)
+    monkeypatch.setattr(gutenberg.httpx, "get", fake_get)
+
+    assert gutenberg.fetch_text("treasure-island") == "book text"
+    assert requested == [f"{m}/cache/epub/120/pg120.txt" for m in gutenberg.GUTENBERG_MIRRORS]
+    assert (tmp_path / "treasure-island.txt").read_text(encoding="utf-8") == "book text"
+
+
 def test_stable_system_is_deterministic():
     # Byte-stable joins are what keep Ollama's prompt-prefix KV cache warm.
     a = stable_system("frozen system prompt", "big world bible")
