@@ -64,6 +64,10 @@ def _conninfo() -> str:
 
 def get_conn() -> psycopg.Connection:
     conn = psycopg.connect(_conninfo())
+    # register_vector looks up the vector type's OID, so on a fresh database the
+    # extension must exist (and be committed) before registration.
+    conn.execute("CREATE EXTENSION IF NOT EXISTS vector")
+    conn.commit()
     register_vector(conn)
     return conn
 

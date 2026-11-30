@@ -62,8 +62,15 @@ jobs:
         if: steps.biblecheck.outputs.skip != 'true'
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
-          ollama serve &
-          sleep 5
+          # The installer normally starts Ollama as a systemd service; only start
+          # our own server if that one never comes up.
+          up() { curl -sf http://localhost:11434/api/tags > /dev/null; }
+          for i in $(seq 1 10); do up && break; sleep 1; done
+          if ! up; then
+            nohup ollama serve > /tmp/ollama.log 2>&1 &
+            for i in $(seq 1 30); do up && break; sleep 1; done
+          fi
+          up || { cat /tmp/ollama.log 2>/dev/null; echo "Ollama did not start"; exit 1; }
           ollama pull qwen2.5:3b
       - run: uv sync --dev
         if: steps.biblecheck.outputs.skip != 'true'
