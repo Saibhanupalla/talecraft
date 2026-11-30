@@ -40,6 +40,10 @@ newest first, with short commit hashes.
 
 ### Known issues
 
+- **The CI intents gate fails.** With the fixes above, the `evals` job runs end to end
+  (run 46362124513). Retrieval passes at 13/15 = 0.87 (gate 0.80). Intents score
+  15/18 = 0.83, below the 0.85 gate. CI's `qwen2.5:3b` has one more miss than the local
+  runs: "how do I play this game?" is classified as `ask_narrator` instead of `meta_help`.
 - End-of-speech-to-first-audio latency (`eos_to_first_audio_ms`) is computed and sent to
   the browser, but it is not saved to `turn_metrics`. The README's p95 < 2.5 s figure is a
   target, not a measurement.
