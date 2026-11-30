@@ -31,7 +31,7 @@ Launch title: **Treasure Island** by Robert Louis Stevenson (Project Gutenberg #
 - **Local-first LLM patterns end to end.** Schema-constrained decoding for structured
   outputs everywhere, a byte-stable prompt prefix that keeps Ollama's KV cache warm across
   turns, model tiering (a 14B model for narration, a 3B model for intent parsing), and a CI
-  gate that fails the build when canon consistency regresses.
+  gate that fails the build when retrieval or intent accuracy regresses.
 - **A complete local voice loop.** Browser mic over WebSocket, Silero VAD utterance
   detection, distil-whisper transcription, sentence-streamed Kokoro TTS with deterministic
   per-character voice casting from the compiled `tts_profile` sheets — plus procedural,
@@ -216,7 +216,8 @@ In-game: speak naturally. `"walk down to the bay"`, `"ask Silver about the map"`
 
 ## Evals
 
-Four CI-gated tracks (`uv run python -m evals.run_evals`):
+Four gated tracks (`uv run python -m evals.run_evals`); CI runs `retrieval` and `intents`,
+while `canon` and `state` run locally:
 
 | Track | What it measures | Gate |
 |---|---|---|
