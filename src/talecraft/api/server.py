@@ -3,7 +3,7 @@
 One WebSocket per play session, half-duplex:
 
 client -> server
-    JSON {"type": "start", "book": ..., "session_id": ...?}   begin/resume
+    JSON {"type": "start", "book": ..., "session_id": ...?, "new": bool?}  begin/resume
     JSON {"type": "text", "text": ...}                        typed input path
     JSON {"type": "continue"}                                 play the next story beat
     binary                                                    16 kHz float32 mono mic PCM
@@ -13,7 +13,8 @@ server -> client
     JSON {"type": "voice", "id", "name", "initials", "hue"}    new speaker joined the roster
     JSON {"type": "situation", "location", "chapter", ...}    where you are in the story
     JSON {"type": "transcript", "text": ...}                  what ASR heard
-    JSON {"type": "turn_lines", "lines": [{id, name, ...}]}   full radio-play script
+    JSON {"type": "turn_lines", "lines": [...], "choices": [str]}  script + action chips
+    JSON {"type": "chapter", "number", "title", "part"}        player crossed into a chapter
     JSON {"type": "line_begin", "speaker", "sample_rate"}
     binary                                                    float32 TTS PCM chunks
     JSON {"type": "line_end", "speaker": ...}
@@ -45,9 +46,10 @@ from talecraft.engine.prompts import CONTINUE_INPUT, OPENING_INPUT
 from talecraft.engine.session import load_session, save_session
 from talecraft.engine.state import GameState
 from talecraft.voice.ambience import cue_for_chapter
-from talecraft.world.loader import load_world
+from talecraft.world.loader import list_worlds, load_world
 
 WEB_DIR = PROJECT_ROOT / "web"
+STATIC_DIR = WEB_DIR / "static"
 
 app = FastAPI(title="Talecraft voice server")
 
@@ -57,13 +59,28 @@ async def index() -> FileResponse:
     return FileResponse(WEB_DIR / "index.html")
 
 
-if (WEB_DIR / "static").exists():  # pragma: no cover - optional assets
-    app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
+@app.get("/manifest.webmanifest")
+async def manifest() -> FileResponse:
+    return FileResponse(WEB_DIR / "manifest.webmanifest", media_type="application/manifest+json")
+
+
+@app.get("/sw.js")
+async def service_worker() -> FileResponse:
+    return FileResponse(WEB_DIR / "sw.js", media_type="application/javascript")
+
+
+STATIC_DIR.mkdir(exist_ok=True)
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 @app.get("/health")
 async def health() -> dict:
     return {"ok": True}
+
+
+@app.get("/api/books")
+async def books() -> dict:
+    return {"books": await asyncio.to_thread(list_worlds)}
 
 
 class VoiceSession:
@@ -74,14 +91,16 @@ class VoiceSession:
         self.busy = False
         self.current_cue: str | None = None
 
-    async def start(self, book: str, session_id: str | None) -> None:
+    async def start(self, book: str, session_id: str | None, *, fresh: bool = False) -> None:
         from talecraft.voice import asr, tts
         from talecraft.voice.vad import UtteranceDetector
 
         resumed = False
-        if session_id:
+        if session_id and not fresh:
             self.game = await asyncio.to_thread(load_session, session_id)
-            resumed = self.game is not None
+            resumed = self.game is not None and self.game.book == book
+            if not resumed:
+                self.game = None
         if self.game is None:
             self.game = GameState(book=book)
 
@@ -91,12 +110,33 @@ class VoiceSession:
         from talecraft.engine.speech import situation_payload
         from talecraft.voice.identity import speaker_card
 
-        await self.ws.send_json({"type": "ready", "session_id": self.game.session_id})
+        await self.ws.send_json(
+            {"type": "ready", "session_id": self.game.session_id, "resumed": resumed}
+        )
         await self.ws.send_json({"type": "voice", **speaker_card("narrator")})
         await self.ws.send_json({"type": "situation", **situation_payload(self.game)})
         await self._sync_ambience()
         if not resumed:
+            await self._send_chapter_card()
             await self._play_turn(OPENING_INPUT, timings={})
+        elif self.game.recent_turns:
+            # Replay the last beat's text so a returning player sees where they were.
+            last = self.game.recent_turns[-1]
+            lines = [{**speaker_card(s.speaker), "text": s.text} for s in last.lines] or [
+                {**speaker_card(last.speaker), "text": last.response}
+            ]
+            for line in lines:
+                await self.ws.send_json({"type": "voice", **speaker_card(line["id"])})
+            await self.ws.send_json({"type": "turn_lines", "lines": lines, "choices": []})
+
+    async def _send_chapter_card(self) -> None:
+        bible = load_world(self.game.book)
+        meta = next((c for c in bible.chapters if c.number == self.game.chapter), None)
+        if meta is None:
+            return
+        await self.ws.send_json(
+            {"type": "chapter", "number": meta.number, "title": meta.title, "part": meta.part}
+        )
 
     async def on_audio(self, frame: bytes) -> None:
         if self.busy or self.detector is None:
@@ -139,11 +179,14 @@ class VoiceSession:
 
         self.busy = True
         try:
+            chapter_before = self.game.chapter
             result = await asyncio.to_thread(run_turn, self.game, player_input)
             from talecraft.engine.speech import situation_payload
             from talecraft.voice.identity import speaker_card
 
             bible = load_world(self.game.book)
+            if self.game.chapter != chapter_before:
+                await self._send_chapter_card()
             lines = result.get("lines") or [
                 {
                     "speaker": result.get("speaker", "narrator"),
@@ -159,7 +202,13 @@ class VoiceSession:
                     seen.add(line["speaker"])
                 payload_lines.append({**card, "text": line["text"]})
             await self.ws.send_json({"type": "situation", **situation_payload(self.game)})
-            await self.ws.send_json({"type": "turn_lines", "lines": payload_lines})
+            await self.ws.send_json(
+                {
+                    "type": "turn_lines",
+                    "lines": payload_lines,
+                    "choices": result.get("choices") or [],
+                }
+            )
 
             first_audio_ms = None
             tts_ms = 0.0
@@ -227,7 +276,9 @@ async def voice_ws(ws: WebSocket) -> None:
                 event = json.loads(raw)
                 if event.get("type") == "start":
                     await session.start(
-                        event.get("book", "treasure-island"), event.get("session_id")
+                        event.get("book", "treasure-island"),
+                        event.get("session_id"),
+                        fresh=bool(event.get("new")),
                     )
                 elif event.get("type") == "text" and event.get("text"):
                     await session.on_text(event["text"])

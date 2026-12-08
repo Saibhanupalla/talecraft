@@ -59,6 +59,7 @@ class EngineTurn(TypedDict, total=False):
     output_text: str
     speaker: str
     lines: list[dict[str, str]]
+    choices: list[str]
     usage: dict[str, Any]
     trace: dict[str, Any]
 
@@ -73,6 +74,19 @@ def _usage_dict(usage: Any) -> dict[str, Any]:
         "model": getattr(usage, "model", ""),
         "provider": getattr(usage, "provider", ""),
     }
+
+
+def _clean_choices(raw: list[str], limit: int = 3) -> list[str]:
+    """Short, de-duplicated, player-voiced action chips."""
+    out: list[str] = []
+    for item in raw:
+        text = " ".join(str(item).strip().strip('"').split())
+        if not text or text.lower() in {c.lower() for c in out}:
+            continue
+        out.append(text[:60])
+        if len(out) == limit:
+            break
+    return out
 
 
 def _sync_chapter(state: GameState) -> None:
@@ -167,6 +181,7 @@ def game_master_node(turn: EngineTurn) -> EngineTurn:
         "output_text": join_lines(script) or gm.narration,
         "speaker": spoken[0]["speaker"] if spoken else "narrator",
         "lines": spoken,
+        "choices": _clean_choices(gm.suggested_actions),
         "usage": {**turn.get("usage", {}), "gm": _usage_dict(usage)},
     }
 
@@ -209,6 +224,7 @@ def cast_node(turn: EngineTurn) -> EngineTurn:
         "output_text": join_lines(script) or cast.reply,
         "speaker": name,
         "lines": spoken,
+        "choices": _clean_choices(cast.suggested_actions),
         "usage": {**turn.get("usage", {}), "cast": _usage_dict(usage)},
     }
 
@@ -337,6 +353,7 @@ def run_turn(game: GameState, player_input: str) -> EngineTurn:
     )
     result["trace"] = trace.as_dict()
     result["situation"] = situation_payload(game)
+    result.setdefault("choices", [])
     if not result.get("lines"):
         result["lines"] = [
             {

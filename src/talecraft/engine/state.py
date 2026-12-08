@@ -97,6 +97,13 @@ class GMResponse(StrictModel):
     divergence_note: str = Field(
         default="", description="If the player bent canon, one sentence recording how"
     )
+    suggested_actions: list[str] = Field(
+        default_factory=list,
+        description=(
+            "2-3 short things the player might do next, phrased as the player would say "
+            "them (max 6 words each). At least one leads toward the next story beat."
+        ),
+    )
 
 
 class CastResponse(StrictModel):
@@ -105,4 +112,11 @@ class CastResponse(StrictModel):
     reply: str = Field(description="The character's spoken reply, in their voice")
     attitude_update: str = Field(
         default="", description="New attitude toward the player, if it changed"
+    )
+    suggested_actions: list[str] = Field(
+        default_factory=list,
+        description=(
+            "2-3 short things the player might say or do next in this conversation, "
+            "phrased as the player would say them (max 6 words each)."
+        ),
     )

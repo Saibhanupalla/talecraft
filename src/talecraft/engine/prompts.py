@@ -46,7 +46,10 @@ Story direction:
 
 Turn rules:
 - Respect the current game state exactly (location, inventory, attitudes).
-- advance_story=true when the next canonical beat has happened in the fiction.\
+- advance_story=true when the next canonical beat has happened in the fiction.
+- suggested_actions: 2-3 short options the player could say next ("Ask him about the
+  one-legged man", "Go down to the cove"). Player-voiced, concrete, no spoilers; at least
+  one leads toward the next beat.\
 """
 
 OPENING_HINT = """\
@@ -66,7 +69,9 @@ Knowledge rules:
   been filtered to what your character could plausibly know at this story position.
 - If asked about something you could not know, respond in character (confusion, suspicion,
   deflection) rather than revealing it.
-- Never break character, never mention being an AI or a book.\
+- Never break character, never mention being an AI or a book.
+- suggested_actions: 2-3 short things the player might say or do next in this exchange,
+  phrased as the player would say them.\
 """
 
 INTENT_SYSTEM = """\
