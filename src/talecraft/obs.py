@@ -80,11 +80,22 @@ def observe_stage(stage: str):
             trace.spans.append(span)
 
 
-def end_turn(trace: TurnTrace, *, speaker: str, output_text: str) -> None:
-    """Persist the trace (best-effort) and export to Langfuse if configured."""
+def end_turn(
+    trace: TurnTrace, *, speaker: str, output_text: str, persist: bool = True
+) -> None:
+    """Persist the trace (best-effort) and export to Langfuse if configured.
+
+    The voice server passes ``persist=False`` and calls ``persist_turn`` itself once the
+    first audio has been sent, so client-facing latency is stored with the stage spans.
+    """
     _current.set(None)
-    _persist(trace)
+    if persist:
+        persist_turn(trace)
     _export_langfuse(trace, speaker=speaker, output_text=output_text)
+
+
+def abandon_turn() -> None:
+    _current.set(None)
 
 
 # ---------------------------------------------------------------------------
@@ -99,11 +110,18 @@ CREATE TABLE IF NOT EXISTS turn_metrics (
     spans JSONB NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE turn_metrics ADD COLUMN IF NOT EXISTS eos_to_first_audio_ms REAL;
+ALTER TABLE turn_metrics ADD COLUMN IF NOT EXISTS first_line_ms REAL;
 """
 
 
-def _persist(trace: TurnTrace) -> None:
-    if not trace.spans:
+def persist_turn(
+    trace: TurnTrace,
+    *,
+    eos_to_first_audio_ms: float | None = None,
+    first_line_ms: float | None = None,
+) -> None:
+    if not trace.spans and eos_to_first_audio_ms is None and first_line_ms is None:
         return
     try:
         import json
@@ -113,8 +131,15 @@ def _persist(trace: TurnTrace) -> None:
         with get_conn() as conn:
             conn.execute(METRICS_SCHEMA)
             conn.execute(
-                "INSERT INTO turn_metrics (session_id, total_ms, spans) VALUES (%s, %s, %s)",
-                (trace.session_id, trace.total_ms, json.dumps([asdict(s) for s in trace.spans])),
+                "INSERT INTO turn_metrics (session_id, total_ms, spans, "
+                "eos_to_first_audio_ms, first_line_ms) VALUES (%s, %s, %s, %s, %s)",
+                (
+                    trace.session_id,
+                    trace.total_ms,
+                    json.dumps([asdict(s) for s in trace.spans]),
+                    eos_to_first_audio_ms,
+                    first_line_ms,
+                ),
             )
     except Exception:  # noqa: BLE001 - metrics must never break a turn
         pass
@@ -161,11 +186,27 @@ def session_stats(session_id: str | None = None) -> dict[str, Any]:
             params,
         )
         turns, avg_total, p95_total = cur.fetchone()
+        latency: dict[str, dict[str, float | int]] = {}
+        for column in ("eos_to_first_audio_ms", "first_line_ms"):
+            cur.execute(
+                f"SELECT count({column}), "
+                f"percentile_cont(0.5) WITHIN GROUP (ORDER BY {column}), "
+                f"percentile_cont(0.95) WITHIN GROUP (ORDER BY {column}) "
+                f"FROM turn_metrics {where}",
+                params,
+            )
+            n, p50, p95 = cur.fetchone()
+            latency[column] = {
+                "n": n,
+                "p50_ms": round(p50 or 0, 1),
+                "p95_ms": round(p95 or 0, 1),
+            }
     return {
         "turns": turns,
         "avg_turn_ms": round(avg_total, 1),
         "p95_turn_ms": round(p95_total, 1),
         "stages": stages,
+        "latency": latency,
     }
 
 

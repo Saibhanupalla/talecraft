@@ -1,0 +1,14 @@
+{
+  "title": "Treasure Island",
+  "author": "Robert Louis Stevenson",
+  "year": 1883,
+  "protagonist": "Jim Hawkins",
+  "protagonist_aliases": ["Jim", "Hawkins", "Jim Hawkins"],
+  "pitch": "Step inside Treasure Island. Speak, and the story answers.",
+  "premise": "A boy who helps his parents run a lonely inn on the English coast becomes caught up with an old sea captain, a pirate's chart and a voyage in search of buried treasure. Nobody aboard is quite who they seem.",
+  "opening_location": "the Admiral Benbow inn",
+  "opening_hint": "This is the opening beat. The player is young Jim Hawkins at the Admiral Benbow inn on the west English coast. Establish: the lonely inn, the old captain lodging there (Billy Bones), and the fear of a seafaring man with one leg. Have Billy Bones speak at least one line so a second voice is heard. Invite Jim to act.",
+  "language": "en-gb",
+  "narrator_voice": "bm_george",
+  "source": "Project Gutenberg eBook #120 (public domain)"
+}

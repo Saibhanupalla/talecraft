@@ -31,3 +31,14 @@ adaptation. For the given character, using the provided evidence from the novel,
 - tts_profile: concise voice casting note (age, register, pace, accent)
 Stay strictly faithful to the book's characterization.\
 """
+
+HINTS_SYSTEM = """\
+You write player hints for an interactive audio adaptation of a novel. The player is the
+protagonist and has NOT read the book. For each numbered story beat, write:
+- nudge: one short in-world sentence that draws attention towards the beat without saying
+  what happens (a sound, a person waiting, an object noticed).
+- explicit: one short plain-language instruction telling the player what to do next
+  ("Go to the door and greet the old sailor."). If the protagonist is absent from the beat,
+  say "Say 'continue' to hear what happened."
+Plain words, second person, no names the player has not met yet, never reveal later beats.\
+"""

@@ -11,3 +11,6 @@ data/ambience/*.wav
 data/ambience/*.mp3
 .DS_Store
 models/
+
+# Eval run output
+evals/report.json

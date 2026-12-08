@@ -41,13 +41,16 @@ def test_meta_repeat_returns_last_response():
     assert out["output_text"] == "You see the inn."
 
 
-def test_meta_back_pops_turn():
-    game = GameState(turn_count=1)
-    game.recent_turns.append(Turn(player="look", response="You see the inn.", speaker="narrator"))
+def test_meta_back_restores_snapshot():
+    game = GameState(turn_count=0, location="the inn")
+    game.push_undo(game.snapshot())
+    game.turn_count = 1
+    game.location = "the cove"
+    game.recent_turns.append(Turn(player="go to the cove", response="Waves.", speaker="narrator"))
     out = meta_node(_turn("meta_back", game=game))
-    assert "rewound" in out["output_text"]
+    assert "go to the cove" in out["output_text"]
     assert game.recent_turns == []
-    assert game.turn_count == 0
+    assert (game.turn_count, game.location, game.undo_stack) == (0, "the inn", [])
 
 
 def test_state_brief_contains_position_and_inventory():

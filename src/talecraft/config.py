@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     database_url: str = "postgresql://localhost:5432/talecraft"
+    default_book: str = "treasure-island"
 
     # Local LLM inference (Ollama). Model tiers: a mid-size model for
     # narration/dialogue/compilation, a small one for the per-turn fast paths.

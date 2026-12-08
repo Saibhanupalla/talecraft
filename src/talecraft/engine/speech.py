@@ -7,23 +7,28 @@ from typing import Any
 from talecraft.engine.state import GameState, GMResponse, SpokenLine
 from talecraft.world.schema import WorldBible
 
-PROTAGONISTS = {"jim hawkins", "jim", "hawkins"}
+NARRATOR_LABELS = {"narrator", "narrative", "narration", "you", "player"}
 
 
 def normalize_speaker(raw: str, bible: WorldBible | None = None) -> str:
-    """Map a model-emitted speaker label onto a stable identity."""
+    """Map a model-emitted speaker label onto a stable identity.
+
+    The protagonist is the player, so their lines are voiced by the narrator.
+    """
     key = (raw or "").strip()
-    if not key or key.lower() in {"narrator", "narrative", "narration", "you", "player"}:
+    if not key or key.lower() in NARRATOR_LABELS:
         return "narrator"
-    if key.lower() in PROTAGONISTS:
+    if bible is None:
+        return key
+    protagonists = bible.protagonist_names()
+    if key.lower() in protagonists:
         return "narrator"
-    if bible is not None:
-        entry = bible.character_by_name(key)
-        if entry is not None:
-            if entry.canonical_name.lower() in PROTAGONISTS:
-                return "narrator"
-            return entry.canonical_name
-    return key
+    entry = bible.character_by_name(key)
+    if entry is None:
+        return key
+    if entry.canonical_name.lower() in protagonists:
+        return "narrator"
+    return entry.canonical_name
 
 
 def lines_from_gm(gm: GMResponse, bible: WorldBible) -> list[SpokenLine]:
@@ -70,11 +75,12 @@ def situation_payload(game: GameState) -> dict[str, Any]:
     beat = current_beat(bible, game)
     done, total = chapter_progress(bible, game)
     voiced = {sheet.character for sheet in bible.voice_sheets}
+    protagonists = bible.protagonist_names()
     present: list[str] = []
     for character in bible.characters:
         if game.chapter not in character.chapters:
             continue
-        if character.canonical_name.lower() in PROTAGONISTS:
+        if character.canonical_name.lower() in protagonists:
             continue
         if voiced and character.canonical_name not in voiced:
             continue

@@ -4,6 +4,49 @@ All notable changes to Talecraft are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); entries are grouped by date,
 newest first, with short commit hashes.
 
+## 2026-12-08 — V2 M1: engine quality
+
+### Added
+
+- **Curated cast and book data** (`data/world/treasure_island/cast.json`, `book.json`,
+  `hints.json`). The compiler applies them on top of the cached LLM passes, without
+  calling a model. Each chapter's names map to one canonical character, so "the captain"
+  in chapters 1–3 is Billy Bones and groups like "the crew" are dropped. The curation also
+  corrects nine wrong event summaries, removes spoiler aliases, and gives every character
+  a hand-picked Kokoro voice (blends such as `bm_fable:0.4,am_santa:0.6` are allowed). The
+  bible went from 35 characters with duplicates to 25.
+- **Strict compile.** `talecraft compile` fails, and leaves the bible unwritten, when a
+  speaking character is unresolved, unvoiced or has an ambiguous alias. Use
+  `--no-strict` to override.
+- **Streaming turns.** The GM and cast replies are streamed, and each line is spoken as soon
+  as its JSON object is complete. The server sends a `thinking` cue the moment input
+  arrives. Local qwen2.5:14b: first narration line at 3.3 s in an 11.1 s turn. New
+  `eos_to_first_audio_ms` and `first_line_ms` metrics; `talecraft stats` reports p50/p95.
+- **Undo** restores a full state snapshot (up to 5 steps), including location, inventory,
+  attitudes and story position, not just the transcript.
+- **Tiered hints:** first a nudge, then the explicit next step, written per story beat.
+- **Intents:** a rule pre-classifier for control phrases (repeat, back, help, hint,
+  continue/start), so they never depend on the model. New `hide` and `meta_hint` intents.
+  The golden set grew to 48 cases and the gate rose to 0.9. On qwen2.5:3b, five runs scored
+  0.96, 0.98, 0.98, 1.00 and 0.98.
+- **Error frames** `{type: "error", code, message, retryable}` for LLM, ASR and TTS
+  failures, busy sessions, malformed frames, unknown books and over-long input. A failed
+  turn rolls state back and can be retried. If TTS fails, the session continues as text.
+  The legacy client reconnects with backoff and shows a Retry button.
+- **WebSocket protocol tests** covering new game, resume, typed turns, controls, chapter
+  cards, errors, text-only play and spoken input, all with a fake LLM, ASR and TTS.
+
+### Changed
+
+- The GM digest only contains chapters, characters and places the player has reached, and
+  the canon eval has two GM spoiler probes.
+- The book title, protagonist, opening and narrator voice come from `book.json` instead of
+  Treasure Island constants.
+- `GMResponse.lines` is now required. With it optional, qwen2.5:14b under Ollama's schema
+  grammar sometimes returned a turn with no lines at all.
+- Suggested actions that narrate or advise ("This is Billy Bones…", "You could try…") or run
+  past 60 characters are dropped instead of being cut off mid-word.
+
 ## 2026-11-30
 
 ### Fixed

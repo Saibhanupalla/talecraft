@@ -17,11 +17,18 @@ def fetch(book: str = "treasure-island") -> None:
 
 
 @app.command()
-def compile(book: str = "treasure-island") -> None:
-    """Compile the world bible via local-LLM extraction passes."""
-    from talecraft.compiler.pipeline import compile_world
+def compile(
+    book: str = "treasure-island",
+    strict: bool = typer.Option(True, help="Fail on unresolved or unvoiced characters."),
+) -> None:
+    """Compile the world bible via local-LLM extraction passes plus curated fixes."""
+    from talecraft.compiler.pipeline import CompileError, compile_world
 
-    path = compile_world(book)
+    try:
+        path = compile_world(book, strict=strict)
+    except CompileError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1) from exc
     console.print(f"[green]World bible written to {path}[/green]")
 
 
@@ -81,6 +88,19 @@ def stats(session: str | None = None) -> None:
         f"[bold]{scope}[/bold]: {data['turns']} turns, "
         f"avg {data['avg_turn_ms']:.0f}ms, p95 {data['p95_turn_ms']:.0f}ms per turn"
     )
+    labels = {
+        "eos_to_first_audio_ms": "end of speech -> first audio",
+        "first_line_ms": "input -> first narration line",
+    }
+    for column, label in labels.items():
+        stat = data["latency"][column]
+        if stat["n"]:
+            console.print(
+                f"{label}: p50 {stat['p50_ms']:.0f}ms, p95 {stat['p95_ms']:.0f}ms "
+                f"(n={stat['n']})"
+            )
+        else:
+            console.print(f"{label}: no samples yet")
     table = Table(title="Per-stage latency and throughput")
     for col in ("stage", "calls", "avg ms", "p95 ms", "tokens in", "tokens out"):
         table.add_column(col, justify="right" if col != "stage" else "left")

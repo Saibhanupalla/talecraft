@@ -7,7 +7,11 @@ Two layers:
 All models forbid extra fields so the JSON schema sent to the API is strict.
 """
 
+import re
+
 from pydantic import BaseModel, ConfigDict, Field
+
+_HONORIFIC = re.compile(r"^(?:the |old |young |captain |cap'n |mr\.? |mrs\.? |dr\.? |master )+")
 
 
 class StrictModel(BaseModel):
@@ -86,6 +90,12 @@ class VoiceSheet(StrictModel):
             "e.g. 'gravelly, slow, West Country'"
         )
     )
+    gender: str = Field(default="", description="'male', 'female' or '' if not applicable")
+    voice: str = Field(
+        default="",
+        description="Curated TTS voice: a preset name or a blend like 'bm_fable:0.4,am_santa:0.6'",
+    )
+    speed: float = Field(default=1.0, description="Curated TTS speaking rate")
 
 
 class Character(StrictModel):
@@ -124,6 +134,30 @@ class ChapterMeta(StrictModel):
     ambience: str = ""
 
 
+class BookMeta(StrictModel):
+    """Hand-written book metadata (data/world/<book>/book.json), so no book is hard-coded."""
+
+    author: str = ""
+    year: int = 0
+    protagonist: str = ""
+    protagonist_aliases: list[str] = Field(default_factory=list)
+    pitch: str = ""
+    premise: str = Field(default="", description="Non-spoiling outline of the book")
+    opening_location: str = ""
+    opening_hint: str = ""
+    language: str = "en-gb"
+    narrator_voice: str = "bm_george"
+    source: str = ""
+
+
+class BeatHint(StrictModel):
+    """Plain-language hints for one timeline beat: a gentle nudge, then the explicit step."""
+
+    timeline_index: int
+    nudge: str
+    explicit: str
+
+
 class WorldBible(StrictModel):
     book: str
     title: str
@@ -132,10 +166,29 @@ class WorldBible(StrictModel):
     locations: list[Location]
     timeline: list[TimelineEvent]
     voice_sheets: list[VoiceSheet] = Field(default_factory=list)
+    meta: BookMeta = Field(default_factory=BookMeta)
+    hints: list[BeatHint] = Field(default_factory=list)
 
     def character_by_name(self, name: str) -> Character | None:
-        low = name.lower()
+        low = name.lower().strip()
         for c in self.characters:
-            if c.canonical_name.lower() == low or low in (a.lower() for a in c.aliases):
+            if c.canonical_name.lower() == low:
                 return c
+        for c in self.characters:
+            if low in (a.lower() for a in c.aliases):
+                return c
+        # "Captain Silver", "old Pew", "Mr. Hands": retry without the honorific.
+        stripped = _HONORIFIC.sub("", low).strip()
+        if stripped and stripped != low:
+            return self.character_by_name(stripped)
         return None
+
+    def protagonist_names(self) -> set[str]:
+        names = {self.meta.protagonist, *self.meta.protagonist_aliases}
+        return {n.lower() for n in names if n}
+
+    def voice_sheet(self, character: str) -> VoiceSheet | None:
+        return next((v for v in self.voice_sheets if v.character == character), None)
+
+    def hint_for(self, timeline_index: int) -> BeatHint | None:
+        return next((h for h in self.hints if h.timeline_index == timeline_index), None)

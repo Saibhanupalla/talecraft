@@ -16,12 +16,15 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from pydantic import BaseModel
 from rich.console import Console
 
+from talecraft.compiler.curation import NOT_A_CHARACTER, Curation, load_curation
 from talecraft.compiler.gutenberg import Chapter, load_chapters
 from talecraft.compiler.prompts import (
     ALIAS_RESOLUTION_SYSTEM,
     CHAPTER_EXTRACTION_SYSTEM,
+    HINTS_SYSTEM,
     VOICE_SHEET_SYSTEM,
 )
 from talecraft.config import DATA_DIR
@@ -32,6 +35,7 @@ from talecraft.llm.client import (
 )
 from talecraft.world.schema import (
     AliasResolution,
+    BeatHint,
     ChapterExtraction,
     ChapterMeta,
     Character,
@@ -58,7 +62,9 @@ def world_dir(book: str) -> Path:
 # ---------------------------------------------------------------------------
 
 
-def extract_chapters(book: str, chapters: list[Chapter]) -> dict[int, ChapterExtraction]:
+def extract_chapters(
+    book: str, chapters: list[Chapter], *, title: str
+) -> dict[int, ChapterExtraction]:
     cache = world_dir(book) / "chapter_extractions.json"
     if cache.exists():
         raw = json.loads(cache.read_text(encoding="utf-8"))
@@ -70,7 +76,7 @@ def extract_chapters(book: str, chapters: list[Chapter]) -> dict[int, ChapterExt
             output_format=ChapterExtraction,
             system=CHAPTER_EXTRACTION_SYSTEM,
             user=(
-                f"Book: Treasure Island. Chapter {c.number}: {c.title} ({c.part}).\n\n"
+                f"Book: {title}. Chapter {c.number}: {c.title} ({c.part}).\n\n"
                 f"<chapter_text>\n{c.text}\n</chapter_text>"
             ),
         )
@@ -137,7 +143,9 @@ def merge(
     book: str,
     chapters: list[Chapter],
     extractions: dict[int, ChapterExtraction],
+    curation: Curation | None = None,
 ) -> WorldBible:
+    curation = curation or Curation()
     char_names = [
         c.name for e in extractions.values() for c in e.characters
     ] + [a for e in extractions.values() for c in e.characters for a in c.aliases]
@@ -146,8 +154,8 @@ def merge(
     char_map = resolve_aliases(book, "character", char_names)
     loc_map = resolve_aliases(book, "location", loc_names)
 
-    def canon_char(name: str) -> str:
-        return char_map.get(name, name)
+    def canon_char(name: str, chapter: int) -> str:
+        return curation.canonical(name, chapter, char_map)
 
     def canon_loc(name: str) -> str:
         return loc_map.get(name, name)
@@ -160,9 +168,14 @@ def merge(
     for ch in chapters:
         ext = extractions[ch.number]
         for cc in ext.characters:
-            canonical = canon_char(cc.name)
+            canonical = canon_char(cc.name, ch.number)
+            if canonical == NOT_A_CHARACTER:
+                continue
             entry = characters.setdefault(canonical, Character(canonical_name=canonical))
             for alias in [cc.name, *cc.aliases]:
+                # An alias the curation assigns to someone else is not this character's.
+                if canon_char(alias, ch.number) not in (canonical, alias):
+                    continue
                 if alias != canonical and alias not in entry.aliases:
                     entry.aliases.append(alias)
             if not entry.role:
@@ -190,22 +203,29 @@ def merge(
                 entry.chapters.append(ch.number)
 
         for ev in ext.events:
+            participants = {canon_char(p, ch.number) for p in ev.participants}
+            witnesses = {canon_char(w, ch.number) for w in ev.witnesses} - participants
             timeline.append(
                 TimelineEvent(
                     timeline_index=idx,
                     chapter=ch.number,
-                    summary=ev.summary,
-                    participants=sorted({canon_char(p) for p in ev.participants}),
-                    witnesses=sorted({canon_char(w) for w in ev.witnesses}),
+                    summary=curation.event_summaries.get(idx, ev.summary),
+                    participants=sorted(participants - {NOT_A_CHARACTER}),
+                    witnesses=sorted(witnesses - {NOT_A_CHARACTER}),
                     location=canon_loc(ev.location) if ev.location else "",
                     is_secret=ev.is_secret,
                 )
             )
             idx += 1
 
+    for entry in characters.values():
+        curation.apply_character(entry)
+
     return WorldBible(
         book=book,
-        title="Treasure Island",
+        title=curation.title or book.replace("-", " ").title(),
+        meta=curation.meta,
+        hints=curation.hints,
         chapters=[
             ChapterMeta(
                 number=c.number,
@@ -268,9 +288,52 @@ def build_voice_sheets(book: str, bible: WorldBible) -> list[VoiceSheet]:
     return sheets
 
 
+def build_hints(book: str, bible: WorldBible) -> list[BeatHint]:
+    """Plain-language tiered hints per beat (one compile call per chapter, cached)."""
+    cache = world_dir(book) / "hints.json"
+    if cache.exists():
+        return [BeatHint.model_validate(h) for h in json.loads(cache.read_text("utf-8"))["hints"]]
+
+    class ChapterHints(BaseModel):
+        hints: list[BeatHint]
+
+    requests = []
+    for ch in bible.chapters:
+        beats = [ev for ev in bible.timeline if ev.chapter == ch.number]
+        if not beats:
+            continue
+        requests.append(
+            StructuredRequest(
+                custom_id=f"hints-{ch.number}",
+                output_format=ChapterHints,
+                system=HINTS_SYSTEM,
+                user=(
+                    f"Book: {bible.title}. Protagonist: {bible.meta.protagonist or 'unknown'}.\n"
+                    + "\n".join(f"{ev.timeline_index}. {ev.summary}" for ev in beats)
+                ),
+            )
+        )
+    hints: list[BeatHint] = []
+    for parsed in run_many(requests).values():
+        if isinstance(parsed, ChapterHints):
+            hints.extend(parsed.hints)
+    cache.write_text(
+        json.dumps({"hints": [h.model_dump() for h in hints]}, indent=2), encoding="utf-8"
+    )
+    return hints
+
+
 # ---------------------------------------------------------------------------
 # Pass 5: validation + output
 # ---------------------------------------------------------------------------
+
+
+#: Issue prefixes that mean a speaker could end up with the wrong (or no) voice.
+BLOCKING_ISSUES = ("unresolved character", "unvoiced character", "ambiguous alias")
+
+
+class CompileError(RuntimeError):
+    pass
 
 
 def validate(bible: WorldBible) -> list[str]:
@@ -288,7 +351,21 @@ def validate(bible: WorldBible) -> list[str]:
             issues.append(f"event {ev.timeline_index} (ch{ev.chapter}): unknown location "
                           f"'{ev.location}'")
     for name, count in sorted(unknown_participants.items(), key=lambda kv: -kv[1]):
-        issues.append(f"unknown character '{name}' referenced in {count} events")
+        issues.append(f"unresolved character '{name}' referenced in {count} events")
+
+    protagonists = bible.protagonist_names()
+    voiced = {v.character for v in bible.voice_sheets}
+    for c in bible.characters:
+        if c.canonical_name.lower() not in protagonists and c.canonical_name not in voiced:
+            issues.append(f"unvoiced character '{c.canonical_name}' has no voice sheet")
+
+    owners: dict[str, set[str]] = defaultdict(set)
+    for c in bible.characters:
+        for name in [c.canonical_name, *c.aliases]:
+            owners[name.lower()].add(c.canonical_name)
+    for alias, names in sorted(owners.items()):
+        if len(names) > 1:
+            issues.append(f"ambiguous alias '{alias}' names {', '.join(sorted(names))}")
 
     if len(bible.chapters) != len({c.number for c in bible.chapters}):
         issues.append("duplicate chapter numbers")
@@ -301,17 +378,22 @@ def validate(bible: WorldBible) -> list[str]:
     return issues
 
 
-def compile_world(book: str) -> Path:
+def blocking(issues: list[str]) -> list[str]:
+    return [i for i in issues if i.startswith(BLOCKING_ISSUES)]
+
+
+def compile_world(book: str, *, strict: bool = True) -> Path:
+    out_dir = world_dir(book)
+    curation = load_curation(out_dir)
     chapters = load_chapters(book)
-    extractions = extract_chapters(book, chapters)
-    bible = merge(book, chapters, extractions)
-    bible.voice_sheets = build_voice_sheets(book, bible)
+    extractions = extract_chapters(book, chapters, title=curation.title or book)
+    bible = merge(book, chapters, extractions, curation)
+    roster = {c.canonical_name for c in bible.characters}
+    bible.voice_sheets = curation.apply_voice_sheets(build_voice_sheets(book, bible), roster)
+    if not bible.hints:
+        bible.hints = build_hints(book, bible)
 
     issues = validate(bible)
-    out_dir = world_dir(book)
-    (out_dir / "world_bible.json").write_text(
-        bible.model_dump_json(indent=2), encoding="utf-8"
-    )
     (out_dir / "validation_report.txt").write_text(
         "\n".join(issues) if issues else "clean", encoding="utf-8"
     )
@@ -319,5 +401,13 @@ def compile_world(book: str) -> Path:
         f"Compiled: {len(bible.characters)} characters, {len(bible.locations)} locations, "
         f"{len(bible.timeline)} events, {len(bible.voice_sheets)} voice sheets. "
         f"Validation issues: {len(issues)}"
+    )
+    if strict and (problems := blocking(issues)):
+        raise CompileError(
+            f"{len(problems)} unresolved cast issues (see validation_report.txt); fix them in "
+            f"{out_dir / 'cast.json'} or pass --no-strict:\n" + "\n".join(problems)
+        )
+    (out_dir / "world_bible.json").write_text(
+        bible.model_dump_json(indent=2), encoding="utf-8"
     )
     return out_dir / "world_bible.json"

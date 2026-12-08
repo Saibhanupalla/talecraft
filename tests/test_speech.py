@@ -26,6 +26,7 @@ def _bible() -> WorldBible:
         ],
         locations=[],
         timeline=[],
+        meta={"protagonist": "Jim Hawkins", "protagonist_aliases": ["Jim"]},
     )
 
 
@@ -51,6 +52,8 @@ def test_lines_from_gm_prefers_script_over_narration():
 
 
 def test_lines_from_gm_falls_back_to_narration():
-    gm = GMResponse(narration="You stand in the parlour.", location="the parlour")
+    gm = GMResponse.model_construct(
+        lines=[], narration="You stand in the parlour.", location="the parlour"
+    )
     lines = lines_from_gm(gm, _bible())
     assert lines == [SpokenLine(speaker="narrator", text="You stand in the parlour.")]

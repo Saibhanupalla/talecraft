@@ -127,6 +127,7 @@
     <button id="mic" disabled>🎙 Mic off</button>
     <button id="next" disabled title="Play the next story beat">▶ Continue</button>
     <button id="hint" disabled title="What is supposed to happen next?">💡 Hint</button>
+    <button id="retry" hidden title="Try the last thing again">↻ Retry</button>
     <input id="typed" placeholder="…or type an action and press Enter" disabled />
     <span id="status"><span class="meter" id="dot"></span>idle</span>
   </div>
@@ -261,6 +262,7 @@ async function startMic() {
   };
   src.connect(micNode);
   micOn = true;
+  ws?.send(JSON.stringify({ type: "mic", on: true }));
   $("mic").textContent = "🎙 Mic on"; $("mic").classList.add("live");
   setStatus("listening…");
 }
@@ -446,19 +448,33 @@ function connect() {
       $("latency").textContent = parts.join(" · ");
       setTurnBusy(false);
     } else if (m.type === "error") {
-      addSys("error: " + m.message); setStatus("error", true); setTurnBusy(false);
+      addSys(m.message + (m.retryable && m.code === "llm" ? " (press R or the Retry button)" : ""));
+      if (m.retryable && m.code === "llm") $("retry").hidden = false;
+      setStatus(m.retryable ? "try again" : "notice", true); setTurnBusy(false);
     }
+    if (m.type === "ready") { retries = 0; if (micOn) ws.send(JSON.stringify({ type: "mic", on: true })); }
+    if (m.type === "turn_lines") { $("retry").hidden = true; }
   };
-  ws.onclose = () => { setStatus("disconnected", true); $("connect").disabled = false; };
+  ws.onclose = () => {
+    setTurnBusy(false);
+    if (closing) { setStatus("disconnected", true); $("connect").disabled = false; return; }
+    const delay = Math.min(15000, 1000 * 2 ** retries++);
+    setStatus("reconnecting in " + Math.round(delay / 1000) + "s…", true);
+    reconnectTimer = setTimeout(connect, delay);
+  };
   ws.onerror = () => setStatus("connection error", true);
 }
+let retries = 0, closing = false, reconnectTimer = null;
+const send = (m) => { if (ws?.readyState === 1) { setTurnBusy(true); ws.send(JSON.stringify(m)); } };
 
-$("connect").onclick = () => { outCtx.resume(); connect(); };
+$("connect").onclick = () => { outCtx.resume(); closing = false; clearTimeout(reconnectTimer); connect(); };
 $("mic").onclick = () => (micOn ? stopMic() : startMic().catch((e) => setStatus("mic: " + e.message, true)));
-$("next").onclick = () => {
-  if (ws?.readyState === 1) { setTurnBusy(true); ws.send(JSON.stringify({ type: "continue" })); }
-};
-$("hint").onclick = () => addSys(nextBeat ? "Hint — what comes next: " + nextBeat : "The tale has reached its end.");
+$("next").onclick = () => send({ type: "continue" });
+$("hint").onclick = () => send({ type: "hint" });
+$("retry").onclick = () => send({ type: "retry" });
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName !== "INPUT" && e.key.toLowerCase() === "r" && !$("retry").hidden) send({ type: "retry" });
+});
 $("typed").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && e.target.value.trim() && ws?.readyState === 1) {
     ws.send(JSON.stringify({ type: "text", text: e.target.value.trim() }));

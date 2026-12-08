@@ -1,0 +1,483 @@
+{
+  "_comment": "Hand-reviewed cast curation applied on top of the LLM extraction passes. aliases: raw name -> canonical name (null = a group or non-character, dropped from the cast). chapter_aliases override aliases for names that mean different people in different chapters.",
+  "aliases": {
+    "The Old Sailor (Captain)": "Billy Bones",
+    "Old Sailor (Captain)": "Billy Bones",
+    "the old seaman with the sabre cut": "Billy Bones",
+    "Billy Bones (Captain)": "Billy Bones",
+    "Billy Bones": "Billy Bones",
+    "Bill (the dead captain)": "Billy Bones",
+    "Bill (dead)": "Billy Bones",
+    "mate Bill": "Billy Bones",
+    "the old buccaneer": "Billy Bones",
+    "Mother (unnamed)": "Mrs. Hawkins",
+    "Mother Hawkins": "Mrs. Hawkins",
+    "Mother": "Mrs. Hawkins",
+    "Mrs. Hawkins (mother of Jim)": "Mrs. Hawkins",
+    "Pew (the blind beggar)": "Pew",
+    "Old Pew": "Pew",
+    "Pew": "Pew",
+    "Blind Beggar": "Pew",
+    "Black Dog": "Black Dog",
+    "the black-dog": "Black Dog",
+    "Black Dog (deceased)": null,
+    "Doctor": "Doctor Livesey",
+    "Doctor (presumably Dr. Livesey)": "Doctor Livesey",
+    "Mr. Trelawney": "Squire Trelawney",
+    "Squire Trelawney": "Squire Trelawney",
+    "Trelawney": "Squire Trelawney",
+    "squire": "Squire Trelawney",
+    "Mr. Trelawney (Squire)": "Squire Trelawney",
+    "Captain Alexander Smollett": "Captain Smollett",
+    "Captain Smollett": "Captain Smollett",
+    "Smollett": "Captain Smollett",
+    "The Captain": "Captain Smollett",
+    "captain": "Captain Smollett",
+    "Tom Redruth": "Tom Redruth",
+    "Redruth": "Tom Redruth",
+    "John Hunter": "John Hunter",
+    "Hunter": "John Hunter",
+    "Job Anderson (Boatswain)": "Job Anderson",
+    "Job Anderson": "Job Anderson",
+    "Anderson": "Job Anderson",
+    "Anderson (boat commander)": "Job Anderson",
+    "Job": "Job Anderson",
+    "Richard Joyce": "Richard Joyce",
+    "Joyce": "Richard Joyce",
+    "George Merry": "George Merry",
+    "Merry": "George Merry",
+    "Tom Morgan": "Tom Morgan",
+    "Morgan": "Tom Morgan",
+    "Dick (unnamed in text)": "Dick Johnson",
+    "Dick Johnson (wounded)": "Dick Johnson",
+    "Dick": "Dick Johnson",
+    "Dick (the servant)": "Dick Johnson",
+    "Red-cap (O'Brien)": "O'Brien",
+    "Red-cap (O\u2019Brien)": "O'Brien",
+    "Mr. Arrow (mate)": "Mr. Arrow",
+    "Captain Flint (represented by a parrot)": "Captain Flint",
+    "Parrot (Captain Flint)": "Captain Flint",
+    "Jim (Huck)": "Jim Hawkins",
+    "Huck": "Jim Hawkins",
+    "Narrator": "Jim Hawkins",
+    "Ben Gunn (unseen)": "Ben Gunn",
+    "Ben (unnamed)": "Ben Gunn",
+    "Flint (voice only)": "Ben Gunn",
+    "Israel Hands and four other pirates": "Israel Hands",
+    "Keeper of the Admiral Benbow Inn": null,
+    "": null,
+    "All crew on Hispaniola": null,
+    "Another pirate": null,
+    "Captain Smollett's group": null,
+    "Inn patrons": null,
+    "Local Villagers": null,
+    "Local residents": null,
+    "Mutineers": null,
+    "Other Pirates": null,
+    "Other buccaneers": null,
+    "Others": null,
+    "Revenue officers": null,
+    "Scurvy mutineers (indirect)": null,
+    "Silver's crew members": null,
+    "Unknown pirate": null,
+    "Unnamed Crewman": null,
+    "crew": null,
+    "crew members": null,
+    "crew of Hispaniola": null,
+    "other crew members": null,
+    "other loyalists": null,
+    "other mutineers": null,
+    "pirates": null,
+    "steersman": null,
+    "surviving mutineers": null
+  },
+  "chapter_aliases": {
+    "1": {"captain": "Billy Bones", "The Captain": "Billy Bones"},
+    "2": {"captain": "Billy Bones", "The Captain": "Billy Bones"},
+    "3": {"captain": "Billy Bones", "The Captain": "Billy Bones"},
+    "7": {"Tom": "Jim Hawkins"},
+    "14": {"Tom": "Tom"}
+  },
+  "characters": {
+    "Jim Hawkins": {
+      "role": "protagonist; the inn-keeper's son who tells the story",
+      "remove_aliases": ["Tom", "Huck", "Jim (Huck)", "Jim (unnamed in text)", "Narrator"]
+    },
+    "Billy Bones": {
+      "role": "the old sea captain lodging at the Admiral Benbow; Flint's former mate",
+      "aliases": ["the captain", "Bill", "the old sea-dog", "Captain Bones"],
+      "remove_aliases": ["captain", "The Captain", "Bill (dead)", "Bill (the dead captain)", "Billy Bones (Captain)", "The Old Sailor (Captain)", "Old Sailor (Captain)"],
+      "traits": ["rum-soaked", "domineering", "frightened of his old shipmates", "superstitious", "secretive"],
+      "speech_style": "Rough sea-dog bluster, curses, sea songs, orders barked at the boy."
+    },
+    "Mrs. Hawkins": {
+      "role": "Jim's mother, keeper of the Admiral Benbow",
+      "aliases": ["Jim's mother", "mother", "Mrs Hawkins"],
+      "remove_aliases": ["Mother (unnamed)", "Mother Hawkins", "Mother", "Mrs. Hawkins (mother of Jim)"],
+      "traits": ["practical", "brave", "stubbornly honest", "anxious for her son"],
+      "speech_style": "Plain, quick, practical speech of a country inn-keeper's wife.",
+      "extra_chapters": [1, 2, 3]
+    },
+    "Pew": {
+      "role": "blind beggar and buccaneer who brings the black spot",
+      "aliases": ["Blind Pew", "the blind man", "the blind beggar"],
+      "remove_aliases": ["Pew (the blind beggar)", "Old Pew"],
+      "traits": ["blind", "cruel", "menacing", "wheedling"],
+      "speech_style": "Whining, sing-song beggar's patter that turns cold and vicious in an instant.",
+      "extra_chapters": [3]
+    },
+    "Black Dog": {
+      "role": "pale buccaneer missing two fingers who comes looking for Billy Bones",
+      "remove_aliases": ["mate Bill"],
+      "traits": ["tallowy pale", "missing two fingers", "falsely friendly", "dangerous"]
+    },
+    "Doctor Livesey": {
+      "role": "the local doctor and magistrate; a loyal leader of the voyage",
+      "remove_aliases": ["Dr. Livesey (Doctor)", "Doctor (presumably Dr. Livesey)"]
+    },
+    "Squire Trelawney": {
+      "role": "a wealthy, impulsive country squire who finances the voyage",
+      "remove_aliases": ["Mr. Trelawney (Squire)", "squire"],
+      "aliases": ["the squire", "Mr. Trelawney"]
+    },
+    "Captain Smollett": {
+      "role": "the stern, honest captain of the Hispaniola",
+      "aliases": ["Captain Alexander Smollett"],
+      "remove_aliases": ["captain", "The Captain", "the old buccaneer"]
+    },
+    "Long John Silver": {
+      "role": "the one-legged ship's cook of the Hispaniola",
+      "remove_aliases": ["Jack", "John", "Black Dog (deceased)", "Long John Silver (cook)", "Long John Silver (Barbecue)", "Captain Silver", "Captain John Silver"],
+      "aliases": ["Long John", "the sea-cook"]
+    },
+    "Israel Hands": {
+      "role": "coxswain of the Hispaniola, formerly Flint's gunner",
+      "remove_aliases": ["coxswain\u2019s", "Hands (deceased)"]
+    },
+    "Tom Redruth": {
+      "role": "the squire's old gamekeeper",
+      "aliases": ["Redruth"]
+    },
+    "John Hunter": {
+      "role": "the squire's servant",
+      "remove_aliases": ["Tom Redruth"]
+    },
+    "Job Anderson": {
+      "role": "boatswain of the Hispaniola and a ringleader of the mutiny",
+      "remove_aliases": ["Richard Joyce", "Joyce", "Job Anderson (Boatswain)", "Anderson (boat commander)"],
+      "aliases": ["Anderson"]
+    },
+    "Richard Joyce": {
+      "role": "the squire's mild-mannered servant",
+      "aliases": ["Joyce"]
+    },
+    "George Merry": {
+      "role": "a hot-headed mutineer who challenges Silver",
+      "remove_aliases": ["Tom Morgan"]
+    },
+    "Tom Morgan": {
+      "role": "an old mutineer in Silver's company",
+      "aliases": ["Morgan"]
+    },
+    "Dick Johnson": {
+      "role": "the youngest of the mutineers",
+      "aliases": ["Dick"],
+      "remove_aliases": ["Dick (unnamed in text)", "Dick Johnson (wounded)", "Dick (the servant)"]
+    },
+    "O'Brien": {
+      "role": "a mutineer in a red cap left aboard the Hispaniola",
+      "remove_aliases": ["Red-cap (O\u2019Brien)", "Red-cap (O'Brien)"]
+    },
+    "Mr. Arrow": {
+      "role": "first mate of the Hispaniola, a weak man given to drink",
+      "remove_aliases": ["Mr. Arrow (mate)"]
+    },
+    "Captain Flint": {
+      "role": "Long John Silver's parrot, named after the pirate",
+      "aliases": ["the parrot", "Cap'n Flint"],
+      "remove_aliases": ["Captain Flint (represented by a parrot)"]
+    },
+    "Tom": {
+      "role": "an honest seaman of the Hispaniola who refuses to join the mutiny"
+    },
+    "Alan": {
+      "role": "an honest seaman of the Hispaniola"
+    },
+    "Supervisor Dance": {
+      "role": "the revenue officer who rides to the Admiral Benbow"
+    }
+  },
+  "event_summaries": {
+    "15": "Jim tells his mother that the captain is dead.",
+    "19": "Jim and his mother open the captain's sea-chest and find money, pistols, trinkets and an oilskin packet.",
+    "31": "Jim reads Squire Trelawney's letter, brought by the old gamekeeper Tom Redruth.",
+    "32": "Jim travels to Bristol with Tom Redruth and meets the squire, who says the Hispaniola is nearly ready to sail.",
+    "33": "Jim is thrilled at the prospect of the voyage.",
+    "35": "Jim spots Black Dog in Silver's tavern; Silver sends a man after him, but he escapes into the crowd.",
+    "154": "Returning to the dark stockade, Jim hears a shrill voice crying 'Pieces of eight!': Silver's parrot, Captain Flint.",
+    "155": "Jim walks into the block house and is seized by Silver's men.",
+    "186": "Jim and the doctor see Silver on a hilltop.",
+    "187": "Jim and the doctor hear the marooned mutineers shrieking in the distance."
+  },
+  "voice_sheet_renames": {
+    "Mr. Trelawney (Squire Trelawney)": "Squire Trelawney",
+    "Captain Alexander Smollett": "Captain Smollett",
+    "John Hunter (Tom Redruth)": "John Hunter",
+    "Anderson (Job Anderson/Boatswain/Richard Joyce)": "Job Anderson",
+    "George Merry (Tom Morgan)": "George Merry",
+    "Morgan": "Tom Morgan"
+  },
+  "voices": {
+    "Billy Bones": {"voice": "am_onyx", "speed": 0.88},
+    "Mrs. Hawkins": {"voice": "bf_emma", "speed": 1.0},
+    "Pew": {"voice": "bm_fable:0.4,am_santa:0.6", "speed": 0.92},
+    "Black Dog": {"voice": "am_fenrir", "speed": 1.05},
+    "Doctor Livesey": {"voice": "bm_daniel", "speed": 1.0},
+    "Squire Trelawney": {"voice": "bm_lewis", "speed": 1.05},
+    "Supervisor Dance": {"voice": "bm_daniel:0.5,bm_lewis:0.5", "speed": 1.08},
+    "Long John Silver": {"voice": "bm_fable", "speed": 0.95},
+    "Captain Smollett": {"voice": "am_adam", "speed": 0.95},
+    "Tom Redruth": {"voice": "am_santa", "speed": 0.92},
+    "John Hunter": {"voice": "am_liam", "speed": 1.0},
+    "Richard Joyce": {"voice": "am_echo:0.5,bm_lewis:0.5", "speed": 1.05},
+    "Mr. Arrow": {"voice": "am_eric:0.5,bm_lewis:0.5", "speed": 0.95},
+    "Job Anderson": {"voice": "am_onyx:0.5,am_fenrir:0.5", "speed": 1.0},
+    "Israel Hands": {"voice": "am_eric", "speed": 0.92},
+    "Ben Gunn": {"voice": "am_puck", "speed": 1.1},
+    "Abraham Gray": {"voice": "bm_daniel:0.5,am_liam:0.5", "speed": 1.0},
+    "George Merry": {"voice": "am_fenrir:0.6,am_eric:0.4", "speed": 1.08},
+    "Tom Morgan": {"voice": "am_santa:0.5,am_onyx:0.5", "speed": 0.9},
+    "Dick Johnson": {"voice": "am_liam:0.5,am_puck:0.5", "speed": 1.05},
+    "O'Brien": {"voice": "am_echo", "speed": 1.0},
+    "Tom": {"voice": "am_michael", "speed": 1.0},
+    "Alan": {"voice": "am_michael:0.5,am_echo:0.5", "speed": 1.0},
+    "Captain Flint": {"voice": "bf_lily", "speed": 1.25},
+    "Jim Hawkins": {"voice": "bm_lewis:0.5,am_puck:0.5", "speed": 1.05}
+  },
+  "voice_sheets": [
+    {
+      "character": "Billy Bones",
+      "gender": "male",
+      "persona": "A tall, strong, nut-brown old seaman with a livid sabre cut across one cheek, who lodges at the Admiral Benbow and pays in gold. He drinks rum, bullies the house, sings old sea songs, and lives in terror of his former shipmates and of a seafaring man with one leg. He guards his sea-chest above everything.",
+      "speech_style": "Loud, hoarse and commanding; sea slang, oaths, sudden roars for rum. Calls Jim 'matey' or 'boy'. Fear shows through the bluster when old shipmates are mentioned.",
+      "sample_lines": [
+        "Fifteen men on the dead man's chest, yo-ho-ho, and a bottle of rum!",
+        "This is a handy cove, and a pleasant situated grog-shop. Much company, mate?",
+        "You keep your weather-eye open for a seafaring man with one leg, and let me know the moment he appears."
+      ],
+      "tts_profile": "old man, deep, gravelly, slow, rough West Country sea-dog"
+    },
+    {
+      "character": "Mrs. Hawkins",
+      "gender": "female",
+      "persona": "Jim's mother, who keeps the Admiral Benbow with her ailing husband. Practical and brave in a crisis, she is fiercely honest about money: she will take what the captain owes and not a farthing more, even with pirates on the road.",
+      "speech_style": "Quick, plain country English; practical commands to her son; indignant when cheated, tender when frightened.",
+      "sample_lines": [
+        "I'll show these cowards that I'm an honest woman. I'll have my dues and not a farthing over.",
+        "Take the candle, Jim, and come quick. We've not a minute to lose.",
+        "Your father is very poorly, and the captain must be kept quiet."
+      ],
+      "tts_profile": "woman, warm, quick, anxious mother, southern English"
+    },
+    {
+      "character": "Pew",
+      "gender": "male",
+      "persona": "A blind, hunched buccaneer who taps along the road with a stick, wearing a huge old sea-cloak with a hood. He brings the black spot to Billy Bones. His whining beggar's courtesy hides a cruel, iron grip and a vicious temper; he leads the raid on the inn.",
+      "speech_style": "Wheedling, sing-song beggar's patter full of 'kind friend' and 'God bless King George', that snaps without warning into a cold, cruel command.",
+      "sample_lines": [
+        "Will any kind friend inform a poor blind man where or in what part of this country he may now be?",
+        "Now, boy, take me in to the captain, or I'll break your arm.",
+        "Scatter, lads, and find 'em! Turn every stone!"
+      ],
+      "tts_profile": "old man, thin, wheedling, menacing, measured"
+    },
+    {
+      "character": "Black Dog",
+      "gender": "male",
+      "persona": "A pale, tallowy seaman missing two fingers of his left hand, who comes to the Admiral Benbow asking for his 'mate Bill'. Falsely friendly and wheedling at first, he is a dangerous man from Flint's old crew who wants what Billy Bones is hiding.",
+      "speech_style": "Smooth, fawning seaman's talk with a sneer underneath; calls Billy 'Bill' and Jim 'sonny'. Short, sharp sentences when threatened.",
+      "sample_lines": [
+        "Now, is my mate Bill in this here house?",
+        "Come, Bill, you know me; you know an old shipmate, Bill, surely.",
+        "I've a son of my own, sonny, as like you as two blocks."
+      ],
+      "tts_profile": "middle-aged man, sly, sneering, quick, Cockney seaman"
+    },
+    {
+      "character": "Captain Smollett",
+      "gender": "male",
+      "persona": "The captain of the Hispaniola: sharp, stern and scrupulously honest. He distrusts the crew the squire hired and says so bluntly, keeps strict discipline, and is the steadiest head when the mutiny comes.",
+      "speech_style": "Clipped, dry, plain-spoken naval English; short sentences; no flattery and no fuss.",
+      "sample_lines": [
+        "I don't like this cruise; I don't like the men; and I don't like my officer. That's short and sweet.",
+        "Every man to his post, and keep your powder dry.",
+        "I'll have no favourites aboard my ship."
+      ],
+      "tts_profile": "middle-aged man, stern, clipped, measured, English naval officer"
+    },
+    {
+      "character": "Abraham Gray",
+      "gender": "male",
+      "persona": "A ship's carpenter's mate who is drawn toward the mutiny but comes back to Captain Smollett's side when called on. Quiet, steady and brave once he has chosen.",
+      "speech_style": "Few words, plain seaman's English; firm once committed.",
+      "sample_lines": [
+        "I'm with you, sir.",
+        "Aye, aye, Captain.",
+        "I'll not go with them; I'll stand by the ship."
+      ],
+      "tts_profile": "man in his thirties, quiet, steady, English seaman"
+    },
+    {
+      "character": "Tom Redruth",
+      "gender": "male",
+      "persona": "The squire's old gamekeeper, a loyal, grumbling servant who goes on the voyage with his master.",
+      "speech_style": "Slow, grumbling country speech; devoted to the squire.",
+      "sample_lines": [
+        "Aye, sir, I'll keep watch.",
+        "I'm going, Squire, I'm going.",
+        "There's no good comes of strange ships, to my mind."
+      ],
+      "tts_profile": "old man, slow, grumbling, West Country gamekeeper"
+    },
+    {
+      "character": "John Hunter",
+      "gender": "male",
+      "persona": "One of the squire's servants who sails with him; dependable and brave in the fighting on the island.",
+      "speech_style": "Plain and respectful; few words.",
+      "sample_lines": [
+        "Ready, sir.",
+        "I'll go, Doctor.",
+        "They're coming through the trees!"
+      ],
+      "tts_profile": "young man, plain, steady, English servant"
+    },
+    {
+      "character": "Job Anderson",
+      "gender": "male",
+      "persona": "The Hispaniola's boatswain, a big, brutal seaman and one of the ringleaders of the mutiny.",
+      "speech_style": "Loud, rough and bullying; shouted orders and oaths.",
+      "sample_lines": [
+        "At 'em, all hands! All hands!",
+        "Stand by to go about!",
+        "We'll have the lot of 'em out of that house."
+      ],
+      "tts_profile": "big man, loud, rough, fast, English seaman"
+    },
+    {
+      "character": "Richard Joyce",
+      "gender": "male",
+      "persona": "The squire's mild-mannered body servant, more at home brushing a coat than firing a musket, but loyal.",
+      "speech_style": "Polite, nervous, deferential.",
+      "sample_lines": [
+        "Shall I fire, sir?",
+        "Beg pardon, sir, I thought I saw a man.",
+        "Very good, sir."
+      ],
+      "tts_profile": "young man, nervous, polite, quick, English valet"
+    },
+    {
+      "character": "George Merry",
+      "gender": "male",
+      "persona": "A tall, yellow-eyed mutineer, hot-headed and ambitious, who leads the challenge against Silver and brings him the black spot.",
+      "speech_style": "Sneering, aggressive and impatient; argues loudly in front of the crew.",
+      "sample_lines": [
+        "Mates, this here is the black spot, and Silver's deposed.",
+        "You've made a hash of this cruise, John, and you'll answer for it.",
+        "Huzza, mates, all together!"
+      ],
+      "tts_profile": "man, sneering, aggressive, fast, rough seaman"
+    },
+    {
+      "character": "Tom Morgan",
+      "gender": "male",
+      "persona": "An old, weather-beaten mutineer, superstitious and wavering, who follows whoever seems strongest.",
+      "speech_style": "Gruff, fearful mutters; quick to see ghosts and omens.",
+      "sample_lines": [
+        "That was Flint's voice, I'll lay to that.",
+        "I don't like it, mates. It's an evil place.",
+        "Belay that, George."
+      ],
+      "tts_profile": "old man, gruff, slow, superstitious seaman"
+    },
+    {
+      "character": "Dick Johnson",
+      "gender": "male",
+      "persona": "The youngest of the mutineers, who keeps a Bible in his pocket and is frightened of the island and its fevers.",
+      "speech_style": "Young, uncertain, jittery; quick to fear the worst.",
+      "sample_lines": [
+        "It was a Bible, mates. I didn't think no harm.",
+        "Spirits, I tell you. There's no man alive could make that sound.",
+        "I'm main sick, I am."
+      ],
+      "tts_profile": "young man, nervous, quick, rough seaman"
+    },
+    {
+      "character": "O'Brien",
+      "gender": "male",
+      "persona": "A mutineer in a red cap left to guard the Hispaniola with Israel Hands.",
+      "speech_style": "Drunk, quarrelsome seaman's talk.",
+      "sample_lines": [
+        "Pass the bottle, Hands.",
+        "I'll not take orders from you.",
+        "Ahoy there!"
+      ],
+      "tts_profile": "man, drunk, quarrelsome, Irish seaman"
+    },
+    {
+      "character": "Mr. Arrow",
+      "gender": "male",
+      "persona": "The first mate of the Hispaniola, an old sailor too familiar with the men and too fond of drink to keep order.",
+      "speech_style": "Easy-going, slurred when drunk, unwilling to give hard orders.",
+      "sample_lines": [
+        "Aye, aye, sir.",
+        "The men are well enough, Captain.",
+        "Steady as she goes."
+      ],
+      "tts_profile": "middle-aged man, slurred, slow, easy-going sailor"
+    },
+    {
+      "character": "Captain Flint",
+      "gender": "",
+      "persona": "Long John Silver's old green parrot, named after the famous buccaneer; it swears and screeches the cry of the treasure-hunters.",
+      "speech_style": "Screeching parrot cries only.",
+      "sample_lines": [
+        "Pieces of eight! Pieces of eight! Pieces of eight!",
+        "Stand by to go about!",
+        "Pieces of eight!"
+      ],
+      "tts_profile": "parrot, shrill, fast, screeching"
+    },
+    {
+      "character": "Tom",
+      "gender": "male",
+      "persona": "An honest hand on the Hispaniola who flatly refuses to join Silver's mutiny, whatever it costs him.",
+      "speech_style": "Plain, earnest and brave; scorn for treachery.",
+      "sample_lines": [
+        "You're old, and you're honest, or have the name for it. Will you let yourself be led away by that kind of a mess of swabs?",
+        "I'll do my duty, John.",
+        "Not me. Not for any treasure."
+      ],
+      "tts_profile": "man, earnest, firm, plain English seaman"
+    },
+    {
+      "character": "Alan",
+      "gender": "male",
+      "persona": "An honest seaman of the Hispaniola who is heard but not seen on the island.",
+      "speech_style": "A distant cry.",
+      "sample_lines": ["Help!", "No, I won't!", "Mates!"],
+      "tts_profile": "man, distant, frightened"
+    },
+    {
+      "character": "Supervisor Dance",
+      "gender": "male",
+      "persona": "The revenue officer who rides with his men to the Admiral Benbow on the night of the raid, brisk and official.",
+      "speech_style": "Brisk, official, a little pompous.",
+      "sample_lines": [
+        "Ride on, men, to the inn!",
+        "And what might be in that packet, my boy?",
+        "I'll take you to Doctor Livesey's myself."
+      ],
+      "tts_profile": "middle-aged man, brisk, official, fast, English"
+    }
+  ]
+}

@@ -73,17 +73,31 @@ def _kokoro():
 
 @dataclass(frozen=True)
 class VoicePreset:
-    voice: str
+    voice: str  # preset name, or a blend "bm_fable:0.4,am_santa:0.6"
     speed: float = 1.0
+    lang: str = "en-gb"
+
+
+def narrator_preset(bible: WorldBible | None = None) -> VoicePreset:
+    voice = settings().tts_voice_default
+    lang = "en-gb"
+    if bible is not None:
+        voice = bible.meta.narrator_voice or voice
+        lang = bible.meta.language or lang
+    return VoicePreset(voice=voice, speed=1.0, lang=lang)
 
 
 def cast_voices(bible: WorldBible) -> dict[str, VoicePreset]:
-    """Assign a stable, distinct voice preset per major character."""
+    """Stable, distinct voice preset per character: curated voice first, else inferred."""
     presets: dict[str, VoicePreset] = {}
+    lang = bible.meta.language or "en-gb"
     male_i = female_i = 0
     for sheet in bible.voice_sheets:
-        profile = f"{sheet.tts_profile} {sheet.persona}"
-        if FEMALE_HINTS.search(profile):
+        if sheet.voice:
+            presets[sheet.character] = VoicePreset(sheet.voice, sheet.speed, lang)
+            continue
+        profile = f"{sheet.gender} {sheet.tts_profile} {sheet.persona}"
+        if sheet.gender == "female" or (sheet.gender != "male" and FEMALE_HINTS.search(profile)):
             voice = FEMALE_VOICES[female_i % len(FEMALE_VOICES)]
             female_i += 1
         else:
@@ -94,17 +108,30 @@ def cast_voices(bible: WorldBible) -> dict[str, VoicePreset]:
             speed = 0.9
         elif FAST_HINTS.search(sheet.tts_profile):
             speed = 1.1
-        presets[sheet.character] = VoicePreset(voice=voice, speed=speed)
+        presets[sheet.character] = VoicePreset(voice=voice, speed=speed, lang=lang)
     return presets
 
 
 def preset_for(bible: WorldBible, speaker: str) -> VoicePreset:
     if speaker == "narrator":
-        return VoicePreset(voice=settings().tts_voice_default, speed=1.0)
+        return narrator_preset(bible)
     presets = _cached_cast(bible.book)
     entry = bible.character_by_name(speaker)
     name = entry.canonical_name if entry else speaker
-    return presets.get(name, VoicePreset(voice=settings().tts_voice_default, speed=1.0))
+    return presets.get(name, narrator_preset(bible))
+
+
+def _voice_style(voice: str):
+    """A preset name as-is, or a weighted blend of preset style vectors."""
+    if ":" not in voice:
+        return voice
+    kokoro = _kokoro()
+    style = None
+    for part in voice.split(","):
+        name, _, weight = part.partition(":")
+        vec = kokoro.get_voice_style(name.strip()) * float(weight or 1.0)
+        style = vec if style is None else style + vec
+    return style
 
 
 @lru_cache
@@ -144,10 +171,11 @@ class AudioChunk:
 def synthesize_stream(text: str, preset: VoicePreset) -> Iterator[AudioChunk]:
     """Yield one audio chunk per sentence, as soon as each is rendered."""
     kokoro = _kokoro()
+    style = _voice_style(preset.voice)
     for sentence in split_sentences(text):
         t0 = time.perf_counter()
         samples, sample_rate = kokoro.create(
-            sentence, voice=preset.voice, speed=preset.speed, lang="en-gb"
+            sentence, voice=style, speed=preset.speed, lang=preset.lang
         )
         yield AudioChunk(
             pcm=samples.astype(np.float32, copy=False),
@@ -159,5 +187,5 @@ def synthesize_stream(text: str, preset: VoicePreset) -> Iterator[AudioChunk]:
 
 def warm_up() -> None:
     """Load the model and render a short phrase so first playback is fast."""
-    for _ in synthesize_stream("Ready.", VoicePreset(voice=settings().tts_voice_default)):
+    for _ in synthesize_stream("Ready.", narrator_preset()):
         pass

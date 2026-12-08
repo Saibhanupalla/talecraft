@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import time
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -265,6 +265,123 @@ def _parse_openai[T: BaseModel](
         f"Structured output failed validation after {retries + 1} attempts "
         f"({output_format.__name__}, model {model}): {last_error}"
     )
+
+
+class StructuredOutputError(RuntimeError):
+    """The model's JSON failed validation. ``text`` holds what it produced."""
+
+    def __init__(self, message: str, text: str = "", usage: Usage | None = None):
+        super().__init__(message)
+        self.text = text
+        self.usage = usage or Usage()
+
+
+def stream_structured[T: BaseModel](
+    output_format: type[T],
+    *,
+    user: str,
+    system: str | None = None,
+    model: str | None = None,
+    role: str | None = None,
+    max_tokens: int = 8192,
+    on_text: Callable[[str], None],
+) -> tuple[T, Usage]:
+    """Structured call that streams: ``on_text`` gets the accumulated raw JSON after every
+    chunk, so callers can act on fields as soon as they are complete. One attempt only;
+    raises StructuredOutputError (with the partial text) if the final JSON is invalid."""
+    cfg = settings()
+    if role is None:
+        role = "fast" if model == cfg.model_fast else "primary"
+    provider, resolved = resolve_role(role)
+    if provider == "ollama" and model:
+        resolved = model
+    t0 = time.perf_counter()
+    buffer = ""
+    usage = Usage(model=resolved, provider=provider)
+    if provider == "openai":
+        chunks = _stream_openai(output_format, user, system, resolved, max_tokens, usage)
+    else:
+        chunks = _stream_ollama(output_format, user, system, resolved, max_tokens, usage)
+    for chunk in chunks:
+        buffer += chunk
+        on_text(buffer)
+    usage.duration_ms = (time.perf_counter() - t0) * 1000
+    try:
+        return output_format.model_validate_json(buffer), usage
+    except (ValidationError, json.JSONDecodeError) as exc:
+        raise StructuredOutputError(
+            f"Streamed output failed validation ({output_format.__name__}, model {resolved})",
+            text=buffer,
+            usage=usage,
+        ) from exc
+
+
+def _stream_ollama(
+    output_format: type[BaseModel],
+    user: str,
+    system: str | None,
+    model: str,
+    max_tokens: int,
+    usage: Usage,
+) -> Iterator[str]:
+    payload = {
+        "model": model,
+        "messages": _messages(user, system),
+        "stream": True,
+        "format": output_format.model_json_schema(),
+        "options": _options(max_tokens),
+    }
+    with _http().stream("POST", "/api/chat", json=payload) as response:
+        response.raise_for_status()
+        for line in response.iter_lines():
+            if not line:
+                continue
+            data = json.loads(line)
+            if chunk := data.get("message", {}).get("content", ""):
+                yield chunk
+            if data.get("done"):
+                usage.input_tokens = data.get("prompt_eval_count", 0) or 0
+                usage.output_tokens = data.get("eval_count", 0) or 0
+                break
+
+
+def _stream_openai(
+    output_format: type[BaseModel],
+    user: str,
+    system: str | None,
+    model: str,
+    max_tokens: int,
+    usage: Usage,
+) -> Iterator[str]:
+    user_full = (
+        user
+        + "\n\nRespond with a JSON object matching this schema:\n"
+        + json.dumps(output_format.model_json_schema())
+    )
+    payload: dict[str, Any] = {
+        "model": model,
+        "messages": _messages(user_full, system),
+        "temperature": settings().llm_temperature,
+        "max_tokens": max_tokens,
+        "response_format": {"type": "json_object"},
+        "stream": True,
+    }
+    with _openai().stream("POST", "/chat/completions", json=payload) as response:
+        response.raise_for_status()
+        for line in response.iter_lines():
+            if not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if data_str == "[DONE]":
+                break
+            data = json.loads(data_str)
+            raw_usage = data.get("usage") or (data.get("x_groq") or {}).get("usage")
+            if raw_usage:
+                usage.input_tokens = raw_usage.get("prompt_tokens", 0) or 0
+                usage.output_tokens = raw_usage.get("completion_tokens", 0) or 0
+            for choice in data.get("choices") or []:
+                if chunk := (choice.get("delta") or {}).get("content"):
+                    yield chunk
 
 
 def stream_text(

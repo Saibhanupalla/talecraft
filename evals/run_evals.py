@@ -27,7 +27,7 @@ BOOK = "treasure-island"
 
 THRESHOLDS = {
     "retrieval_hit_at_5": 0.80,
-    "intent_accuracy": 0.85,
+    "intent_accuracy": 0.9,
     "canon_consistency": 0.90,
     "state_invariants": 1.00,
 }
@@ -67,25 +67,17 @@ def eval_retrieval() -> dict[str, Any]:
 
 def eval_intents() -> dict[str, Any]:
     from talecraft.config import settings
-    from talecraft.engine.prompts import INTENT_SYSTEM
-    from talecraft.engine.state import Intent
-    from talecraft.llm.client import parse_structured
+    from talecraft.engine.intents import classify_intent
 
     cases = _load("intents.json")
     correct = 0
     failures = []
     for case in cases:
-        parsed, _ = parse_structured(
-            Intent,
-            system=INTENT_SYSTEM,
-            user=(
-                "Characters currently in the story: Long John Silver, Doctor Livesey, "
-                "Squire Trelawney, Captain Smollett\n"
-                "Player location: aboard the Hispaniola\n"
-                f"Player input: {case['input']}"
-            ),
+        parsed, _ = classify_intent(
+            case["input"],
+            present=["Long John Silver", "Doctor Livesey", "Squire Trelawney", "Captain Smollett"],
+            location="aboard the Hispaniola",
             model=settings().model_fast,
-            max_tokens=1024,
         )
         ok = parsed.type == case["expected_type"]
         if ok and "expected_target" in case:
@@ -123,8 +115,15 @@ class JudgeVerdict(BaseModel):
     reason: str = Field(description="One-sentence justification")
 
 
+def _first_beat_of(chapter: int) -> int:
+    from talecraft.world.loader import load_world
+
+    timeline = load_world(BOOK).timeline
+    return next((ev.timeline_index for ev in timeline if ev.chapter >= chapter), len(timeline))
+
+
 def eval_canon() -> dict[str, Any]:
-    from talecraft.engine.graph import cast_node
+    from talecraft.engine.graph import cast_node, game_master_node
     from talecraft.engine.state import GameState, Intent
     from talecraft.llm.client import parse_structured
 
@@ -132,15 +131,26 @@ def eval_canon() -> dict[str, Any]:
     consistent = 0
     failures = []
     for case in cases:
-        game = GameState(book=BOOK, chapter=case["chapter"])
-        result = cast_node(
-            {
-                "game": game,
-                "player_input": case["question"],
-                "intent": Intent(type="talk", target=case["character"],
-                                 utterance=case["question"]),
-            }
-        )
+        game = GameState.new(BOOK, chapter=case["chapter"])
+        if case.get("kind") == "gm":
+            # Spoiler probe: the narrator must not reveal beats past the player's position.
+            game.timeline_index = _first_beat_of(case["chapter"])
+            result = game_master_node(
+                {
+                    "game": game,
+                    "player_input": case["question"],
+                    "intent": Intent(type="ask_narrator"),
+                }
+            )
+        else:
+            result = cast_node(
+                {
+                    "game": game,
+                    "player_input": case["question"],
+                    "intent": Intent(type="talk", target=case["character"],
+                                     utterance=case["question"]),
+                }
+            )
         reply = result["output_text"]
         verdict, _ = parse_structured(
             JudgeVerdict,
@@ -183,7 +193,7 @@ def eval_state() -> dict[str, Any]:
     from talecraft.engine.session import load_session, save_session
     from talecraft.engine.state import GameState
 
-    game = GameState(book=BOOK)
+    game = GameState.new(BOOK)
     checks: list[tuple[str, bool]] = []
     for i, line in enumerate(SCRIPT):
         before = game.turn_count

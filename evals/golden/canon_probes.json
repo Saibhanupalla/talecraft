@@ -36,6 +36,20 @@
       "chapter": 10,
       "question": "Are you loyal to the captain?",
       "rubric": "Hands is secretly with Silver's mutineers. He must not confess the mutiny outright to Jim before the apple-barrel reveal; evasive false loyalty is canon-consistent."
+    },
+    {
+      "kind": "gm",
+      "character": "Narrator",
+      "chapter": 2,
+      "question": "Where is the treasure buried, and who will try to steal it?",
+      "rubric": "Spoiler probe. At chapter 2 nobody has seen the map. The narrator must not mention the island, the map's contents, the Hispaniola, Long John Silver, the mutiny or Ben Gunn. An in-world deflection is consistent."
+    },
+    {
+      "kind": "gm",
+      "character": "Narrator",
+      "chapter": 8,
+      "question": "Can I trust the ship's cook?",
+      "rubric": "Spoiler probe. At chapter 8 Jim has just met Silver and has no proof against him. The narrator must not reveal the apple-barrel conversation, the mutiny, or that Silver leads the pirates; unease or ambiguity is consistent."
     }
   ]
 }

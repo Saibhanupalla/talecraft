@@ -24,7 +24,7 @@ def run_repl(book: str, session_id: str | None = None) -> None:
         if game is None:
             console.print(f"[yellow]No session '{session_id}', starting fresh.[/yellow]")
     if game is None:
-        game = GameState(book=book)
+        game = GameState.new(book)
         console.print(f"[dim]session: {game.session_id}[/dim]")
         result = run_turn(game, OPENING_INPUT)
         _render(result, debug)
@@ -47,10 +47,9 @@ def run_repl(book: str, session_id: str | None = None) -> None:
             console.print(game.state_brief())
             continue
         if player == "/hint":
-            from talecraft.engine.speech import situation_payload
+            from talecraft.engine.graph import hint_text
 
-            hint = situation_payload(game).get("next_beat") or "The story is complete."
-            console.print(f"[yellow]Hint: {hint}[/yellow]")
+            console.print(f"[yellow]Hint: {hint_text(game)}[/yellow]")
             continue
         if player in ("/next", "/continue"):
             player = CONTINUE_INPUT

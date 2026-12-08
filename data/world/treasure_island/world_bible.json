@@ -247,7 +247,7 @@
       "aliases": [
         "Jim"
       ],
-      "role": "narrator",
+      "role": "protagonist; the inn-keeper's son who tells the story",
       "traits": [],
       "speech_style": "Thoughts: 'Well, now,' thought I to myself, 'it is plain I must lie where I am and not disturb the balance;' 'Clumsy fellows,' said I;",
       "first_chapter": 1,
@@ -258,6 +258,7 @@
         4,
         5,
         6,
+        7,
         8,
         10,
         12,
@@ -274,34 +275,47 @@
         26,
         27,
         28,
+        29,
         30,
         31,
         33
       ]
     },
     {
-      "canonical_name": "The Old Sailor (Captain)",
+      "canonical_name": "Billy Bones",
       "aliases": [
         "the old seaman with the sabre cut",
-        "captain"
+        "the old buccaneer",
+        "the captain",
+        "Bill",
+        "the old sea-dog",
+        "Captain Bones"
       ],
-      "role": "mysterious lodger",
-      "traits": [],
-      "speech_style": "",
+      "role": "the old sea captain lodging at the Admiral Benbow; Flint's former mate",
+      "traits": [
+        "rum-soaked",
+        "domineering",
+        "frightened of his old shipmates",
+        "superstitious",
+        "secretive"
+      ],
+      "speech_style": "Rough sea-dog bluster, curses, sea songs, orders barked at the boy.",
       "first_chapter": 1,
       "chapters": [
-        1
+        1,
+        2,
+        3,
+        5
       ]
     },
     {
-      "canonical_name": "Mr. Trelawney",
+      "canonical_name": "Squire Trelawney",
       "aliases": [
-        "Squire Trelawney",
         "Trelawney",
-        "squire",
-        "Mr. Trelawney (Squire)"
+        "Mr. Trelawney",
+        "the squire"
       ],
-      "role": "mentioned in prologue",
+      "role": "a wealthy, impulsive country squire who finances the voyage",
       "traits": [],
       "speech_style": "",
       "first_chapter": 1,
@@ -325,17 +339,18 @@
       "canonical_name": "Doctor Livesey",
       "aliases": [
         "Dr. Livesey",
+        "Doctor",
         "The Doctor",
-        "Dr. Livesey (Doctor)",
         "the doctor"
       ],
-      "role": "intervening doctor",
+      "role": "the local doctor and magistrate; a loyal leader of the voyage",
       "traits": [],
       "speech_style": "",
       "first_chapter": 1,
       "chapters": [
         1,
         2,
+        3,
         6,
         7,
         8,
@@ -351,27 +366,44 @@
         22,
         28,
         30,
-        33
+        33,
+        34
       ]
     },
     {
-      "canonical_name": "Billy Bones (Captain)",
-      "aliases": [],
-      "role": "unpleasant guest at the inn; has a cut on his right cheek and carries weapons",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 2,
+      "canonical_name": "Mrs. Hawkins",
+      "aliases": [
+        "Jim's mother",
+        "mother",
+        "Mrs Hawkins"
+      ],
+      "role": "Jim's mother, keeper of the Admiral Benbow",
+      "traits": [
+        "practical",
+        "brave",
+        "stubbornly honest",
+        "anxious for her son"
+      ],
+      "speech_style": "Plain, quick, practical speech of a country inn-keeper's wife.",
+      "first_chapter": 1,
       "chapters": [
-        2
+        1,
+        2,
+        3,
+        4,
+        5
       ]
     },
     {
       "canonical_name": "Black Dog",
-      "aliases": [
-        "mate Bill"
+      "aliases": [],
+      "role": "pale buccaneer missing two fingers who comes looking for Billy Bones",
+      "traits": [
+        "tallowy pale",
+        "missing two fingers",
+        "falsely friendly",
+        "dangerous"
       ],
-      "role": "mysterious visitor seeking Billy Bones, wounded in shoulder during fight with him",
-      "traits": [],
       "speech_style": "",
       "first_chapter": 2,
       "chapters": [
@@ -381,94 +413,30 @@
       ]
     },
     {
-      "canonical_name": "Captain Alexander Smollett",
+      "canonical_name": "Pew",
       "aliases": [
-        "The Captain",
-        "the old buccaneer",
-        "Captain Smollett",
-        "captain"
+        "Blind Pew",
+        "the blind man",
+        "the blind beggar"
       ],
-      "role": "ailing pirate who confides in Jim about Flint's treasure",
-      "traits": [],
-      "speech_style": "",
+      "role": "blind beggar and buccaneer who brings the black spot",
+      "traits": [
+        "blind",
+        "cruel",
+        "menacing",
+        "wheedling"
+      ],
+      "speech_style": "Whining, sing-song beggar's patter that turns cold and vicious in an instant.",
       "first_chapter": 3,
       "chapters": [
         3,
-        9,
-        10,
-        12,
-        13,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22
-      ]
-    },
-    {
-      "canonical_name": "Doctor",
-      "aliases": [],
-      "role": "medical provider for the captain, not present in this chapter but referenced multiple times",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 3,
-      "chapters": [
-        3
-      ]
-    },
-    {
-      "canonical_name": "Mother (unnamed)",
-      "aliases": [],
-      "role": "not directly interacted with, only mentioned by Jim",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 3,
-      "chapters": [
-        3,
-        4
-      ]
-    },
-    {
-      "canonical_name": "Old Pew",
-      "aliases": [
-        "Pew (the blind beggar)"
-      ],
-      "role": "Leader of the buccaneers",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 5,
-      "chapters": [
-        5
-      ]
-    },
-    {
-      "canonical_name": "Bill (the dead captain)",
-      "aliases": [],
-      "role": "Former resident of Admiral Benbow",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 5,
-      "chapters": [
-        5
-      ]
-    },
-    {
-      "canonical_name": "Mother Hawkins",
-      "aliases": [],
-      "role": "Jim's mother, witness to events",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 5,
-      "chapters": [
         5
       ]
     },
     {
       "canonical_name": "Supervisor Dance",
       "aliases": [],
-      "role": "Revenue officer in charge of the area",
+      "role": "the revenue officer who rides to the Admiral Benbow",
       "traits": [],
       "speech_style": "",
       "first_chapter": 5,
@@ -477,50 +445,31 @@
       ]
     },
     {
-      "canonical_name": "Tom",
-      "aliases": [],
-      "role": "narrator",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 7,
-      "chapters": [
-        7,
-        14
-      ]
-    },
-    {
-      "canonical_name": "John Hunter",
+      "canonical_name": "Tom Redruth",
       "aliases": [
-        "Tom Redruth",
-        "Hunter"
+        "Redruth"
       ],
-      "role": "gamekeeper accompanying Tom",
+      "role": "the squire's old gamekeeper",
       "traits": [],
       "speech_style": "",
       "first_chapter": 7,
       "chapters": [
         7,
         16,
-        18,
-        21,
-        22
+        17,
+        18
       ]
     },
     {
       "canonical_name": "Long John Silver",
       "aliases": [
         "John Silver",
-        "Long John Silver (cook)",
-        "Jack",
-        "Long John Silver (Barbecue)",
         "Barbecue",
-        "John",
         "Silver",
-        "Captain John Silver",
-        "Black Dog (deceased)",
-        "Captain Silver"
+        "Long John",
+        "the sea-cook"
       ],
-      "role": "newly recruited ship’s cook, mentioned in letter",
+      "role": "the one-legged ship's cook of the Hispaniola",
       "traits": [],
       "speech_style": "'Gentlemen of fortune usually trusts little among themselves, and right they are...'",
       "first_chapter": 7,
@@ -545,31 +494,24 @@
       ]
     },
     {
-      "canonical_name": "Mr. Arrow (mate)",
-      "aliases": [],
-      "role": "mates with Squire, but criticized by Captain Smollett for familiarity with crew",
+      "canonical_name": "Captain Smollett",
+      "aliases": [
+        "Captain Alexander Smollett"
+      ],
+      "role": "the stern, honest captain of the Hispaniola",
       "traits": [],
       "speech_style": "",
       "first_chapter": 9,
       "chapters": [
-        9
-      ]
-    },
-    {
-      "canonical_name": "Anderson",
-      "aliases": [
-        "Job Anderson (Boatswain)",
-        "Richard Joyce",
-        "Joyce",
-        "Job"
-      ],
-      "role": "Promoted to mate following Mr. Arrow's disappearance",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 10,
-      "chapters": [
+        9,
         10,
+        12,
+        13,
+        16,
+        17,
         18,
+        19,
+        20,
         21,
         22
       ]
@@ -577,36 +519,55 @@
     {
       "canonical_name": "Mr. Arrow",
       "aliases": [],
-      "role": "First officer; becomes increasingly intoxicated and eventually disappears overboard at sea",
+      "role": "first mate of the Hispaniola, a weak man given to drink",
       "traits": [],
       "speech_style": "",
-      "first_chapter": 10,
+      "first_chapter": 9,
       "chapters": [
+        9,
         10
       ]
     },
     {
-      "canonical_name": "Dick (unnamed in text)",
-      "aliases": [],
-      "role": "young sailor",
+      "canonical_name": "Job Anderson",
+      "aliases": [
+        "Anderson",
+        "Job"
+      ],
+      "role": "boatswain of the Hispaniola and a ringleader of the mutiny",
+      "traits": [],
+      "speech_style": "",
+      "first_chapter": 10,
+      "chapters": [
+        10,
+        22
+      ]
+    },
+    {
+      "canonical_name": "Dick Johnson",
+      "aliases": [
+        "Dick"
+      ],
+      "role": "the youngest of the mutineers",
       "traits": [],
       "speech_style": "“He was the flower of the flock, was Flint!”",
       "first_chapter": 11,
       "chapters": [
-        11
+        11,
+        28,
+        29,
+        32
       ]
     },
     {
       "canonical_name": "Israel Hands",
       "aliases": [
-        "coxswain’s",
         "Flint's gunner",
         "coxswain",
         "Hands",
-        "Hands (deceased)",
         "Handy"
       ],
-      "role": "coxswain",
+      "role": "coxswain of the Hispaniola, formerly Flint's gunner",
       "traits": [],
       "speech_style": "'Why, we’re all seamen aboard here...'",
       "first_chapter": 11,
@@ -620,9 +581,20 @@
       ]
     },
     {
+      "canonical_name": "Tom",
+      "aliases": [],
+      "role": "an honest seaman of the Hispaniola who refuses to join the mutiny",
+      "traits": [],
+      "speech_style": "",
+      "first_chapter": 14,
+      "chapters": [
+        14
+      ]
+    },
+    {
       "canonical_name": "Alan",
       "aliases": [],
-      "role": "victim of murder by another pirate; mentioned only in passing",
+      "role": "an honest seaman of the Hispaniola",
       "traits": [],
       "speech_style": "",
       "first_chapter": 14,
@@ -650,6 +622,22 @@
       ]
     },
     {
+      "canonical_name": "John Hunter",
+      "aliases": [
+        "Hunter"
+      ],
+      "role": "the squire's servant",
+      "traits": [],
+      "speech_style": "",
+      "first_chapter": 16,
+      "chapters": [
+        16,
+        18,
+        21,
+        22
+      ]
+    },
+    {
       "canonical_name": "Abraham Gray",
       "aliases": [
         "Gray",
@@ -670,60 +658,38 @@
       ]
     },
     {
-      "canonical_name": "Redruth",
-      "aliases": [],
-      "role": "serves as a lookout and assists in loading provisions onto the jolly-boat",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 16,
-      "chapters": [
-        16,
-        17
-      ]
-    },
-    {
-      "canonical_name": "Red-cap (O'Brien)",
+      "canonical_name": "Richard Joyce",
       "aliases": [
-        "O'Brien"
+        "Joyce"
       ],
-      "role": "dead body of a watchman found aboard the ship by Jim; indicates he was killed in a fight with Hands",
+      "role": "the squire's mild-mannered servant",
       "traits": [],
       "speech_style": "",
-      "first_chapter": 25,
+      "first_chapter": 18,
       "chapters": [
-        25
+        18,
+        21
       ]
     },
     {
       "canonical_name": "O'Brien",
       "aliases": [],
-      "role": "Dead sailor lying on deck, mentioned but does not speak",
+      "role": "a mutineer in a red cap left aboard the Hispaniola",
       "traits": [],
       "speech_style": "",
-      "first_chapter": 26,
+      "first_chapter": 25,
       "chapters": [
+        25,
         26,
         27
       ]
     },
     {
-      "canonical_name": "Dick Johnson (wounded)",
-      "aliases": [],
-      "role": "Pirate, wounded in the head",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 28,
-      "chapters": [
-        28
-      ]
-    },
-    {
-      "canonical_name": "George Merry",
+      "canonical_name": "Tom Morgan",
       "aliases": [
-        "Tom Morgan",
-        "Merry"
+        "Morgan"
       ],
-      "role": "Pirate, opposes Silver's leadership",
+      "role": "an old mutineer in Silver's company",
       "traits": [],
       "speech_style": "",
       "first_chapter": 28,
@@ -736,71 +702,33 @@
       ]
     },
     {
-      "canonical_name": "Jim (Huck)",
-      "aliases": [],
-      "role": "Witness to events; protagonist observing Silver's actions",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 29,
-      "chapters": [
-        29
-      ]
-    },
-    {
-      "canonical_name": "Morgan",
-      "aliases": [],
-      "role": "Old mutineer supporting Silver; loyal follower",
+      "canonical_name": "George Merry",
+      "aliases": [
+        "Merry"
+      ],
+      "role": "a hot-headed mutineer who challenges Silver",
       "traits": [],
       "speech_style": "",
       "first_chapter": 29,
       "chapters": [
         29,
+        31,
         32,
         33
       ]
     },
     {
-      "canonical_name": "Dick",
-      "aliases": [],
-      "role": "Mutineer who cut out the Bible passage; uneasy about consequences",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 29,
-      "chapters": [
-        29
-      ]
-    },
-    {
-      "canonical_name": "Captain Flint (represented by a parrot)",
-      "aliases": [],
-      "role": "symbolically present, carried on Silver's shoulder",
+      "canonical_name": "Captain Flint",
+      "aliases": [
+        "the parrot",
+        "Cap'n Flint"
+      ],
+      "role": "Long John Silver's parrot, named after the pirate",
       "traits": [],
       "speech_style": "",
       "first_chapter": 31,
       "chapters": [
         31
-      ]
-    },
-    {
-      "canonical_name": "Dick (the servant)",
-      "aliases": [],
-      "role": "Holds the Bible and prays; falls sick during the expedition",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 32,
-      "chapters": [
-        32
-      ]
-    },
-    {
-      "canonical_name": "Doctor (presumably Dr. Livesey)",
-      "aliases": [],
-      "role": "Leader and physician",
-      "traits": [],
-      "speech_style": "",
-      "first_chapter": 34,
-      "chapters": [
-        34
       ]
     }
   ],
@@ -1165,8 +1093,8 @@
       "chapter": 1,
       "summary": "An old sailor arrives at the Admiral Benbow Inn.",
       "participants": [
-        "Jim Hawkins",
-        "Old Sailor (Captain)"
+        "Billy Bones",
+        "Jim Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1177,8 +1105,7 @@
       "chapter": 1,
       "summary": "The captain introduces himself and pays for his stay with gold coins.",
       "participants": [
-        "Keeper of the Admiral Benbow Inn",
-        "Old Sailor (Captain)"
+        "Billy Bones"
       ],
       "witnesses": [],
       "location": "",
@@ -1189,8 +1116,8 @@
       "chapter": 1,
       "summary": "Jim Hawkins is instructed to be alert for a seafaring man with one leg in exchange for monthly silver fourpenny pieces.",
       "participants": [
-        "Jim Hawkins",
-        "Old Sailor (Captain)"
+        "Billy Bones",
+        "Jim Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1201,10 +1128,9 @@
       "chapter": 1,
       "summary": "The captain's behavior is described as unsettling and he avoids speaking to seafaring men who stay at the inn.",
       "participants": [
-        "Old Sailor (Captain)"
+        "Billy Bones"
       ],
       "witnesses": [
-        "Inn patrons",
         "Jim Hawkins"
       ],
       "location": "",
@@ -1215,11 +1141,10 @@
       "chapter": 1,
       "summary": "Dr. Livesey intervenes when the captain disrupts a dinner conversation by singing and threatening others with his knife.",
       "participants": [
-        "Doctor Livesey",
-        "Old Sailor (Captain)"
+        "Billy Bones",
+        "Doctor Livesey"
       ],
       "witnesses": [
-        "Inn patrons",
         "Jim Hawkins"
       ],
       "location": "",
@@ -1275,7 +1200,7 @@
       "witnesses": [
         "Doctor Livesey",
         "Jim Hawkins",
-        "Mrs. Hawkins (mother of Jim)"
+        "Mrs. Hawkins"
       ],
       "location": "",
       "is_secret": false
@@ -1285,7 +1210,7 @@
       "chapter": 3,
       "summary": "Jim brings drinks and medicines to the ill pirate captain.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Billy Bones",
         "Jim Hawkins"
       ],
       "witnesses": [],
@@ -1297,7 +1222,7 @@
       "chapter": 3,
       "summary": "Captain requests Jim to fetch him rum, threatening consequences for denying it.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Billy Bones",
         "Jim Hawkins"
       ],
       "witnesses": [],
@@ -1309,7 +1234,7 @@
       "chapter": 3,
       "summary": "Captain curses doctors and warns of 'the black spot,' a form of disapproval from fellow pirates.",
       "participants": [
-        "Captain Alexander Smollett"
+        "Billy Bones"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -1322,7 +1247,7 @@
       "chapter": 3,
       "summary": "Captain reveals to Jim that Flint's treasure is in his old sea-chest and gives him instructions for dealing with threats (Black Dog, others).",
       "participants": [
-        "Captain Alexander Smollett",
+        "Billy Bones",
         "Jim Hawkins"
       ],
       "witnesses": [],
@@ -1334,9 +1259,9 @@
       "chapter": 3,
       "summary": "A blind beggar arrives and conducts a mysterious transaction with the captain involving rum and an object.",
       "participants": [
-        "Blind Beggar",
-        "Captain Alexander Smollett",
-        "Jim Hawkins"
+        "Billy Bones",
+        "Jim Hawkins",
+        "Pew"
       ],
       "witnesses": [],
       "location": "",
@@ -1347,7 +1272,7 @@
       "chapter": 3,
       "summary": "Captain dies suddenly from apoplexy after the blind beggar leaves.",
       "participants": [
-        "Captain Alexander Smollett"
+        "Billy Bones"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -1358,12 +1283,12 @@
     {
       "timeline_index": 15,
       "chapter": 4,
-      "summary": "Jim informs his mother about Captain Flint's death.",
+      "summary": "Jim tells his mother that the captain is dead.",
       "participants": [
         "Jim Hawkins"
       ],
       "witnesses": [
-        "Mother"
+        "Mrs. Hawkins"
       ],
       "location": "",
       "is_secret": false
@@ -1374,7 +1299,7 @@
       "summary": "Jim and his mother leave the Admiral Benbow Inn to seek help from nearby villagers.",
       "participants": [
         "Jim Hawkins",
-        "Mother"
+        "Mrs. Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1384,12 +1309,10 @@
       "timeline_index": 17,
       "chapter": 4,
       "summary": "Villagers refuse to accompany Jim and his mother back to the inn.",
-      "participants": [
-        "Local Villagers"
-      ],
+      "participants": [],
       "witnesses": [
         "Jim Hawkins",
-        "Mother"
+        "Mrs. Hawkins"
       ],
       "location": "",
       "is_secret": false
@@ -1400,7 +1323,7 @@
       "summary": "Jim and his mother return to the Admiral Benbow Inn at night.",
       "participants": [
         "Jim Hawkins",
-        "Mother"
+        "Mrs. Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1409,10 +1332,10 @@
     {
       "timeline_index": 19,
       "chapter": 4,
-      "summary": "They retrieve a chest from Captain Flint's room containing various items including foreign currency, pistols, and other valuables.",
+      "summary": "Jim and his mother open the captain's sea-chest and find money, pistols, trinkets and an oilskin packet.",
       "participants": [
         "Jim Hawkins",
-        "Mother"
+        "Mrs. Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1424,7 +1347,7 @@
       "summary": "As they count the money, Jim hears approaching footsteps of the blind beggar and warns his mother.",
       "participants": [
         "Jim Hawkins",
-        "Mother"
+        "Mrs. Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1436,7 +1359,7 @@
       "summary": "They hide under a bridge when pursued by the blind man and others who are searching for them.",
       "participants": [
         "Jim Hawkins",
-        "Mother"
+        "Mrs. Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1458,8 +1381,7 @@
       "chapter": 5,
       "summary": "Buccaneers arrive at Admiral Benbow and begin searching for treasure, led by Pew.",
       "participants": [
-        "Bill (dead)",
-        "Other buccaneers",
+        "Billy Bones",
         "Pew"
       ],
       "witnesses": [
@@ -1473,7 +1395,6 @@
       "chapter": 5,
       "summary": "A whistle signal from the hillside warns of approaching danger, causing Pew to order his men to scatter.",
       "participants": [
-        "Other buccaneers",
         "Pew"
       ],
       "witnesses": [
@@ -1487,8 +1408,6 @@
       "chapter": 5,
       "summary": "Horses and riders arrive on the scene, causing Pew to flee towards the hamlet.",
       "participants": [
-        "Local residents",
-        "Revenue officers",
         "Supervisor Dance"
       ],
       "witnesses": [
@@ -1502,8 +1421,6 @@
       "chapter": 5,
       "summary": "Pew is trampled by horses and killed, leading to the arrival of Supervisor Dance.",
       "participants": [
-        "Local residents",
-        "Revenue officers",
         "Supervisor Dance"
       ],
       "witnesses": [
@@ -1533,7 +1450,7 @@
         "Jim Hawkins"
       ],
       "witnesses": [
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -1544,7 +1461,7 @@
       "summary": "Dr. Livesey and Squire Trelawney examine the contents of the oilskin packet, revealing a book detailing Captain Flint's pirate activities and a map showing his buried treasure.",
       "participants": [
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -1558,7 +1475,7 @@
       "summary": "Dr. Livesey and Squire Trelawney plan an expedition to search for Captain Flint's buried treasure.",
       "participants": [
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -1569,10 +1486,10 @@
     {
       "timeline_index": 31,
       "chapter": 7,
-      "summary": "Tom reads Dr. Livesey's letter delivered by Tom Redruth.",
+      "summary": "Jim reads Squire Trelawney's letter, brought by the old gamekeeper Tom Redruth.",
       "participants": [
-        "John Hunter",
-        "Tom"
+        "Jim Hawkins",
+        "Tom Redruth"
       ],
       "witnesses": [],
       "location": "",
@@ -1581,11 +1498,11 @@
     {
       "timeline_index": 32,
       "chapter": 7,
-      "summary": "Squire Trelawney meets Tom and Redruth in Bristol, discussing the imminent departure of Hispaniola.",
+      "summary": "Jim travels to Bristol with Tom Redruth and meets the squire, who says the Hispaniola is nearly ready to sail.",
       "participants": [
-        "John Hunter",
-        "Mr. Trelawney",
-        "Tom"
+        "Jim Hawkins",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "witnesses": [],
       "location": "",
@@ -1594,9 +1511,9 @@
     {
       "timeline_index": 33,
       "chapter": 7,
-      "summary": "Tom expresses excitement about joining Dr. Livesey and Squire Trelawney's adventure aboard Hispaniola.",
+      "summary": "Jim is thrilled at the prospect of the voyage.",
       "participants": [
-        "Tom"
+        "Jim Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -1617,12 +1534,12 @@
     {
       "timeline_index": 35,
       "chapter": 8,
-      "summary": "Silver sends someone after Black Dog who escapes into the crowd.",
+      "summary": "Jim spots Black Dog in Silver's tavern; Silver sends a man after him, but he escapes into the crowd.",
       "participants": [
-        "Ben (unnamed)",
+        "Ben Gunn",
         "Black Dog",
         "Long John Silver",
-        "Morgan"
+        "Tom Morgan"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -1660,7 +1577,7 @@
       "summary": "Back at the inn, Squire Trelawney and Dr. Livesey discuss their impressions of Long John Silver's account.",
       "participants": [
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Jim Hawkins",
@@ -1675,7 +1592,7 @@
       "summary": "Hispaniola docks and Squire Trelawney meets with Mr. Arrow.",
       "participants": [
         "Mr. Arrow",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -1686,10 +1603,10 @@
       "chapter": 9,
       "summary": "Captain Smollett enters the cabin to speak privately with Squire Trelawney, Dr. Livesey and Mr. Arrow about his concerns regarding the voyage.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "Mr. Arrow",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -1700,9 +1617,9 @@
       "chapter": 9,
       "summary": "Captain Smollett expresses dissatisfaction with the secrecy of the voyage, crew selection and potential mutiny risks.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -1713,9 +1630,9 @@
       "chapter": 9,
       "summary": "Captain Smollett proposes security measures to prevent a possible mutiny and protect the cargo of powder and arms.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -1726,13 +1643,12 @@
       "chapter": 9,
       "summary": "Long John Silver arrives on board Hispaniola in a shore-boat with other crew members.",
       "participants": [
-        "Long John Silver",
-        "other crew members"
+        "Long John Silver"
       ],
       "witnesses": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -1741,9 +1657,7 @@
       "timeline_index": 44,
       "chapter": 9,
       "summary": "The ship's layout is changed to reconfigure powder storage and cabin assignments for increased security.",
-      "participants": [
-        "crew of Hispaniola"
-      ],
+      "participants": [],
       "witnesses": [],
       "location": "",
       "is_secret": false
@@ -1752,9 +1666,7 @@
       "timeline_index": 45,
       "chapter": 10,
       "summary": "Preparations and bustle as the Hispaniola sets sail.",
-      "participants": [
-        "crew"
-      ],
+      "participants": [],
       "witnesses": [],
       "location": "",
       "is_secret": false
@@ -1763,12 +1675,8 @@
       "timeline_index": 46,
       "chapter": 10,
       "summary": "Mr. Arrow's behavior deteriorates with increasing drunkenness, leading to his disappearance overboard.",
-      "participants": [
-        ""
-      ],
-      "witnesses": [
-        "crew"
-      ],
+      "participants": [],
+      "witnesses": [],
       "location": "",
       "is_secret": true
     },
@@ -1777,8 +1685,7 @@
       "chapter": 10,
       "summary": "Job Anderson is promoted as the new mate following Mr. Arrow’s disappearance.",
       "participants": [
-        "Captain Alexander Smollett",
-        "crew"
+        "Captain Smollett"
       ],
       "witnesses": [],
       "location": "",
@@ -1792,9 +1699,7 @@
         "Jim Hawkins",
         "Long John Silver"
       ],
-      "witnesses": [
-        "crew"
-      ],
+      "witnesses": [],
       "location": "",
       "is_secret": false
     },
@@ -1803,8 +1708,8 @@
       "chapter": 10,
       "summary": "Squire Trelawney and Captain Smollett maintain a tense relationship due to mutual distrust.",
       "participants": [
-        "Captain Alexander Smollett",
-        "Mr. Trelawney"
+        "Captain Smollett",
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -1828,7 +1733,7 @@
       "chapter": 11,
       "summary": "Silver recounts past pirate adventures, emphasizing his survival skills and caution with money.",
       "participants": [
-        "Dick",
+        "Dick Johnson",
         "Long John Silver"
       ],
       "witnesses": [],
@@ -1856,7 +1761,7 @@
         "Long John Silver"
       ],
       "witnesses": [
-        "Dick"
+        "Dick Johnson"
       ],
       "location": "",
       "is_secret": true
@@ -1866,7 +1771,7 @@
       "chapter": 11,
       "summary": "The trio drinks rum together and discusses future plans under the moonlight.",
       "participants": [
-        "Dick",
+        "Dick Johnson",
         "Israel Hands",
         "Long John Silver"
       ],
@@ -1879,9 +1784,9 @@
       "chapter": 12,
       "summary": "All hands gather on deck as the Hispaniola approaches Skeleton Island.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Jim Hawkins",
@@ -1896,14 +1801,14 @@
       "chapter": 12,
       "summary": "Silver reveals knowledge about Skeleton Island, including its historical significance and anchorage details.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Long John Silver"
       ],
       "witnesses": [
         "Doctor Livesey",
         "Jim Hawkins",
         "John Hunter",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -1913,11 +1818,9 @@
       "chapter": 12,
       "summary": "Captain Smollett commends the crew's efforts and organizes a toast to their health.",
       "participants": [
-        "Captain Alexander Smollett"
+        "Captain Smollett"
       ],
-      "witnesses": [
-        "crew members"
-      ],
+      "witnesses": [],
       "location": "",
       "is_secret": false
     },
@@ -1926,10 +1829,10 @@
       "chapter": 12,
       "summary": "Jim Hawkins informs Dr. Livesey, Captain Smollett, and Squire Trelawney about Silver’s mutinous plans overheard earlier.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "Jim Hawkins",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -1940,9 +1843,9 @@
       "chapter": 12,
       "summary": "The group discusses the current situation and future strategy, acknowledging that only seven crew members are loyal to them.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -1957,9 +1860,7 @@
       "participants": [
         "Jim Hawkins"
       ],
-      "witnesses": [
-        "crew members"
-      ],
+      "witnesses": [],
       "location": "",
       "is_secret": false
     },
@@ -1968,9 +1869,8 @@
       "chapter": 13,
       "summary": "The ship is anchored near Skeleton Island, and Jim volunteers to help with anchoring.",
       "participants": [
-        "Anderson (boat commander)",
         "Jim Hawkins",
-        "crew members"
+        "Job Anderson"
       ],
       "witnesses": [],
       "location": "",
@@ -1981,12 +1881,9 @@
       "chapter": 13,
       "summary": "Long John Silver stands by the steersman and guides the ship through the narrow passage around Skeleton Island.",
       "participants": [
-        "Long John Silver",
-        "steersman"
+        "Long John Silver"
       ],
-      "witnesses": [
-        "crew members"
-      ],
+      "witnesses": [],
       "location": "",
       "is_secret": false
     },
@@ -1995,9 +1892,9 @@
       "chapter": 13,
       "summary": "A council is held in the cabin to discuss the risk of mutiny among the crew.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2008,8 +1905,7 @@
       "chapter": 13,
       "summary": "The captain announces an afternoon ashore for the crew, hoping to ease tensions and prevent a mutiny.",
       "participants": [
-        "Captain Alexander Smollett",
-        "crew members"
+        "Captain Smollett"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -2022,8 +1918,7 @@
       "chapter": 13,
       "summary": "A race ensues as the boats head towards the beach; Jim sneaks away from his boat undetected.",
       "participants": [
-        "Jim Hawkins",
-        "crew members"
+        "Jim Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -2108,12 +2003,10 @@
       "chapter": 15,
       "summary": "A figure flits around the trees, causing Jim to retreat towards the boats.",
       "participants": [
-        "Ben Gunn (unseen)",
+        "Ben Gunn",
         "Jim Hawkins"
       ],
-      "witnesses": [
-        "Jim Hawkins"
-      ],
+      "witnesses": [],
       "location": "",
       "is_secret": true
     },
@@ -2134,7 +2027,7 @@
       "chapter": 15,
       "summary": "Jim recognizes Ben Gunn as a man, reassures himself, and recalls his pistol.",
       "participants": [
-        "Ben Gunn (unseen)",
+        "Ben Gunn",
         "Jim Hawkins"
       ],
       "witnesses": [],
@@ -2205,9 +2098,7 @@
       "timeline_index": 80,
       "chapter": 15,
       "summary": "The sound of a cannon shot is heard, followed by gunfire.",
-      "participants": [
-        "Scurvy mutineers (indirect)"
-      ],
+      "participants": [],
       "witnesses": [
         "Ben Gunn",
         "Jim Hawkins"
@@ -2236,8 +2127,8 @@
         "John Hunter"
       ],
       "witnesses": [
-        "Captain Alexander Smollett",
-        "Mr. Trelawney"
+        "Captain Smollett",
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2285,8 +2176,8 @@
         "John Hunter"
       ],
       "witnesses": [
-        "Captain Alexander Smollett",
-        "Mr. Trelawney"
+        "Captain Smollett",
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2296,13 +2187,13 @@
       "chapter": 16,
       "summary": "Redruth is posted in the galley as lookout while provisions are transferred.",
       "participants": [
-        "Redruth"
+        "Tom Redruth"
       ],
       "witnesses": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "John Hunter",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2325,10 +2216,10 @@
       "summary": "Captain Smollett persuades Abraham Gray to leave the ship by threatening to abandon him.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett"
+        "Captain Smollett"
       ],
       "witnesses": [
-        "Redruth"
+        "Tom Redruth"
       ],
       "location": "",
       "is_secret": false
@@ -2339,10 +2230,10 @@
       "summary": "The jolly-boat is overloaded with five men and supplies.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Mr. Trelawney",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "witnesses": [],
       "location": "",
@@ -2354,10 +2245,10 @@
       "summary": "Strong ebb current threatens to sweep the boat away from its intended landing place.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Mr. Trelawney",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "witnesses": [],
       "location": "",
@@ -2369,10 +2260,10 @@
       "summary": "Captain orders the crew to trim the boat and maintain a steady course despite the tide.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Mr. Trelawney",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "witnesses": [],
       "location": "",
@@ -2383,14 +2274,14 @@
       "chapter": 17,
       "summary": "Pirates are observed retrieving Flint's gun from Hispaniola, threatening the crew.",
       "participants": [
-        "Israel Hands and four other pirates"
+        "Israel Hands"
       ],
       "witnesses": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Mr. Trelawney",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "location": "",
       "is_secret": true
@@ -2400,13 +2291,13 @@
       "chapter": 17,
       "summary": "The captain asks Trelawney to shoot one of the pirates, specifically Israel Hands.",
       "participants": [
-        "Captain Alexander Smollett",
-        "Mr. Trelawney"
+        "Captain Smollett",
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Abraham Gray",
-        "Doctor",
-        "Redruth"
+        "Doctor Livesey",
+        "Tom Redruth"
       ],
       "location": "",
       "is_secret": true
@@ -2416,13 +2307,13 @@
       "chapter": 17,
       "summary": "Trelawney fires a shot, but misses the intended target and hits another pirate.",
       "participants": [
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Tom Redruth"
       ],
       "location": "",
       "is_secret": false
@@ -2434,10 +2325,10 @@
       "participants": [],
       "witnesses": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Mr. Trelawney",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "location": "",
       "is_secret": true
@@ -2448,10 +2339,10 @@
       "summary": "The boat sinks slightly after Trelawney's shot, leaving the crew and supplies in peril.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Mr. Trelawney",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "witnesses": [],
       "location": "",
@@ -2463,10 +2354,10 @@
       "summary": "The crew abandons the sinking boat and wades ashore with reduced supplies.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
-        "Doctor",
-        "Mr. Trelawney",
-        "Redruth"
+        "Captain Smollett",
+        "Doctor Livesey",
+        "Squire Trelawney",
+        "Tom Redruth"
       ],
       "witnesses": [],
       "location": "",
@@ -2478,11 +2369,11 @@
       "summary": "The group makes their way to the stockade, encountering approaching mutineers.",
       "participants": [
         "Abraham Gray",
-        "Anderson",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "John Hunter",
-        "Mr. Trelawney"
+        "Richard Joyce",
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2494,12 +2385,12 @@
       "summary": "Tom Redruth is fatally wounded by a shot from the mutineers.",
       "participants": [
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
-        "Anderson",
-        "Captain Alexander Smollett",
-        "John Hunter"
+        "Captain Smollett",
+        "John Hunter",
+        "Richard Joyce"
       ],
       "location": "",
       "is_secret": true
@@ -2509,15 +2400,14 @@
       "chapter": 18,
       "summary": "The captain sets up a British flag at the corner of the log-house.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "John Hunter"
       ],
       "witnesses": [
         "Abraham Gray",
-        "Anderson",
         "Doctor Livesey",
-        "John Hunter",
-        "Mr. Trelawney"
+        "Richard Joyce",
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2529,11 +2419,11 @@
       "participants": [],
       "witnesses": [
         "Abraham Gray",
-        "Anderson",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "John Hunter",
-        "Mr. Trelawney"
+        "Richard Joyce",
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2547,11 +2437,10 @@
         "John Hunter"
       ],
       "witnesses": [
-        "Anderson",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "John Hunter",
-        "Mr. Trelawney"
+        "Richard Joyce",
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2564,7 +2453,7 @@
       "witnesses": [
         "Doctor Livesey",
         "John Hunter",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": true
@@ -2597,9 +2486,7 @@
       "timeline_index": 107,
       "chapter": 19,
       "summary": "The HISPANIOLA flies the Jolly Roger flag during an attack on the stockade.",
-      "participants": [
-        "Mutineers"
-      ],
+      "participants": [],
       "witnesses": [
         "Ben Gunn",
         "Jim Hawkins"
@@ -2624,11 +2511,11 @@
       "summary": "Captain Smollett organizes the loyalists into watches and assigns duties.",
       "participants": [
         "Abraham Gray",
-        "Anderson",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "John Hunter",
-        "Mr. Trelawney"
+        "Richard Joyce",
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2638,9 +2525,7 @@
       "timeline_index": 110,
       "chapter": 19,
       "summary": "Old Tom Redruth is buried under the Union Jack.",
-      "participants": [
-        "Captain Smollett's group"
-      ],
+      "participants": [],
       "witnesses": [],
       "location": "",
       "is_secret": false
@@ -2650,9 +2535,9 @@
       "chapter": 19,
       "summary": "The loyalists discuss their prospects, including the effect of rum and climate on the mutineers' morale and health.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2666,7 +2551,6 @@
         "Long John Silver"
       ],
       "witnesses": [
-        "Captain Smollett's group",
         "Jim Hawkins"
       ],
       "location": "",
@@ -2677,7 +2561,7 @@
       "chapter": 20,
       "summary": "Two men approach the stockade, one waving a white cloth and the other being Long John Silver.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Long John Silver"
       ],
       "witnesses": [
@@ -2694,7 +2578,7 @@
       "summary": "Captain Smollett gives instructions to his crew to keep watch and load muskets in case of treachery.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "Jim Hawkins"
       ],
@@ -2707,7 +2591,7 @@
       "chapter": 20,
       "summary": "Silver negotiates with Captain Smollett for safe passage inside the stockade and proposes terms to end hostilities.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Long John Silver"
       ],
       "witnesses": [
@@ -2722,7 +2606,7 @@
       "chapter": 20,
       "summary": "The negotiation ends in failure as Captain Smollett refuses Silver's demands and threatens retaliation if the mutineers continue their aggression.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Long John Silver"
       ],
       "witnesses": [
@@ -2738,10 +2622,10 @@
       "summary": "Captain Smollett organizes his men to prepare for an attack.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "John Hunter",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2752,12 +2636,12 @@
       "chapter": 21,
       "summary": "Joyce fires the first shot at a perceived pirate, signaling the start of the attack.",
       "participants": [
-        "Anderson"
+        "Richard Joyce"
       ],
       "witnesses": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2768,9 +2652,9 @@
       "summary": "Pirates launch a volley of gunfire from the surrounding woods.",
       "participants": [],
       "witnesses": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -2781,11 +2665,11 @@
       "summary": "A group of pirates attacks by scaling the stockade, and fighting breaks out inside.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "Job Anderson",
         "John Hunter",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2797,11 +2681,11 @@
       "summary": "Hand-to-hand combat occurs outside the stockade, resulting in several casualties on both sides.",
       "participants": [
         "Abraham Gray",
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
         "Job Anderson",
         "John Hunter",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2814,7 +2698,7 @@
       "participants": [
         "Abraham Gray",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [],
       "location": "",
@@ -2825,9 +2709,9 @@
       "chapter": 22,
       "summary": "No return of the mutineers; quiet time for treatment and recovery.",
       "participants": [
-        "Captain Alexander Smollett",
+        "Captain Smollett",
         "Doctor Livesey",
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -2876,7 +2760,6 @@
       "chapter": 22,
       "summary": "Jim observes Silver and another pirate on the Hispaniola.",
       "participants": [
-        "Another pirate",
         "Long John Silver"
       ],
       "witnesses": [
@@ -2923,8 +2806,7 @@
       "chapter": 23,
       "summary": "Jim hears drunken arguments between Israel Hands and another crewman in the cabin of the Hispaniola.",
       "participants": [
-        "Israel Hands",
-        "Unnamed Crewman"
+        "Israel Hands"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -2948,8 +2830,7 @@
       "chapter": 23,
       "summary": "Jim observes a deadly struggle between Hands and his companion through the cabin window but decides not to intervene.",
       "participants": [
-        "Israel Hands",
-        "Unnamed Crewman"
+        "Israel Hands"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -3040,7 +2921,7 @@
       "summary": "Jim encounters two incapacitated watchmen, Israel Hands and Red-cap (O'Brien).",
       "participants": [
         "Israel Hands",
-        "Red-cap (O'Brien)"
+        "O'Brien"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -3196,10 +3077,10 @@
     {
       "timeline_index": 154,
       "chapter": 27,
-      "summary": "Jim hears Ben Gunn's parrot, 'Captain Flint', announcing his arrival at the stockade.",
+      "summary": "Returning to the dark stockade, Jim hears a shrill voice crying 'Pieces of eight!': Silver's parrot, Captain Flint.",
       "participants": [
-        "Jim Hawkins",
-        "Parrot (Captain Flint)"
+        "Captain Flint",
+        "Jim Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -3208,10 +3089,9 @@
     {
       "timeline_index": 155,
       "chapter": 27,
-      "summary": "Jim is captured by Silver’s crew upon returning to the block house.",
+      "summary": "Jim walks into the block house and is seized by Silver's men.",
       "participants": [
-        "Jim Hawkins",
-        "Silver's crew members"
+        "Jim Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -3222,10 +3102,9 @@
       "chapter": 28,
       "summary": "Jim Hawkins finds himself in the block house occupied by six pirates, one wounded.",
       "participants": [
-        "Dick Johnson (wounded)",
+        "Dick Johnson",
         "Jim Hawkins",
-        "Long John Silver",
-        "Other Pirates"
+        "Long John Silver"
       ],
       "witnesses": [],
       "location": "",
@@ -3249,8 +3128,7 @@
       "summary": "Jim reveals his knowledge of the pirates' plans and actions, threatening them with future consequences if they do not change course.",
       "participants": [
         "Jim Hawkins",
-        "Long John Silver",
-        "Other Pirates"
+        "Long John Silver"
       ],
       "witnesses": [],
       "location": "",
@@ -3261,9 +3139,8 @@
       "chapter": 28,
       "summary": "Tom Morgan challenges Silver's leadership, leading to a council among other pirates against Silver.",
       "participants": [
-        "George Merry",
         "Long John Silver",
-        "Other Pirates"
+        "Tom Morgan"
       ],
       "witnesses": [
         "Jim Hawkins"
@@ -3288,9 +3165,9 @@
       "chapter": 29,
       "summary": "Silver is presented with the Black Spot by mutinying crew members who accuse him of incompetence and endangerment.",
       "participants": [
-        "Dick",
+        "Dick Johnson",
         "George Merry",
-        "Morgan"
+        "Tom Morgan"
       ],
       "witnesses": [
         "Jim Hawkins",
@@ -3307,10 +3184,10 @@
         "Long John Silver"
       ],
       "witnesses": [
-        "Dick",
+        "Dick Johnson",
         "George Merry",
         "Jim Hawkins",
-        "Morgan"
+        "Tom Morgan"
       ],
       "location": "",
       "is_secret": false
@@ -3320,9 +3197,9 @@
       "chapter": 29,
       "summary": "Mutineers continue to be suspicious and confrontational towards Silver despite his manipulation of the chart.",
       "participants": [
-        "Dick",
+        "Dick Johnson",
         "George Merry",
-        "Morgan"
+        "Tom Morgan"
       ],
       "witnesses": [
         "Jim Hawkins",
@@ -3340,9 +3217,9 @@
         "Long John Silver"
       ],
       "witnesses": [
-        "Dick",
+        "Dick Johnson",
         "Jim Hawkins",
-        "Morgan"
+        "Tom Morgan"
       ],
       "location": "",
       "is_secret": false
@@ -3418,9 +3295,7 @@
       "timeline_index": 170,
       "chapter": 31,
       "summary": "The group has breakfast by the fire on the beach before setting out for the treasure hunt.",
-      "participants": [
-        "pirates"
-      ],
+      "participants": [],
       "witnesses": [],
       "location": "",
       "is_secret": false
@@ -3430,8 +3305,7 @@
       "chapter": 31,
       "summary": "Silver reassures and motivates his men, emphasizing their need to be cautious after finding the skeleton clue.",
       "participants": [
-        "Long John Silver",
-        "pirates"
+        "Long John Silver"
       ],
       "witnesses": [],
       "location": "",
@@ -3441,9 +3315,7 @@
       "timeline_index": 172,
       "chapter": 31,
       "summary": "The group sets out with tools and supplies on the boats for the treasure hunt.",
-      "participants": [
-        "pirates"
-      ],
+      "participants": [],
       "witnesses": [],
       "location": "",
       "is_secret": false
@@ -3453,8 +3325,7 @@
       "chapter": 31,
       "summary": "A human skeleton is discovered pointing towards Skeleton Island, confirming Flint's map clues.",
       "participants": [
-        "Long John Silver",
-        "pirates"
+        "Long John Silver"
       ],
       "witnesses": [],
       "location": "",
@@ -3465,10 +3336,10 @@
       "chapter": 32,
       "summary": "Pirates rest on a plateau after ascending.",
       "participants": [
-        "Dick",
+        "Dick Johnson",
         "George Merry",
         "Long John Silver",
-        "Morgan"
+        "Tom Morgan"
       ],
       "witnesses": [],
       "location": "",
@@ -3479,13 +3350,13 @@
       "chapter": 32,
       "summary": "The pirates hear Flint's voice singing, causing fear and confusion.",
       "participants": [
-        "Flint (voice only)"
+        "Ben Gunn"
       ],
       "witnesses": [
-        "Dick",
+        "Dick Johnson",
         "George Merry",
         "Long John Silver",
-        "Morgan"
+        "Tom Morgan"
       ],
       "location": "",
       "is_secret": true
@@ -3495,11 +3366,11 @@
       "chapter": 32,
       "summary": "Pirates are startled by the call of 'Darby M'Graw', leading to a debate about its origin.",
       "participants": [
-        "Dick",
-        "Flint (voice only)",
+        "Ben Gunn",
+        "Dick Johnson",
         "George Merry",
         "Long John Silver",
-        "Morgan"
+        "Tom Morgan"
       ],
       "witnesses": [],
       "location": "",
@@ -3510,10 +3381,10 @@
       "chapter": 32,
       "summary": "Silver attempts to encourage the pirates and resumes their search for treasure, despite fears.",
       "participants": [
-        "Dick",
+        "Dick Johnson",
         "George Merry",
         "Long John Silver",
-        "Morgan"
+        "Tom Morgan"
       ],
       "witnesses": [],
       "location": "",
@@ -3524,10 +3395,10 @@
       "chapter": 32,
       "summary": "Pirates discover an excavation site where the treasure was expected to be found but has been stolen.",
       "participants": [
-        "Dick",
+        "Dick Johnson",
         "George Merry",
         "Long John Silver",
-        "Morgan"
+        "Tom Morgan"
       ],
       "witnesses": [],
       "location": "",
@@ -3551,8 +3422,7 @@
       "summary": "Mutineers discover two guineas in the pit, leading to accusations against Silver.",
       "participants": [
         "George Merry",
-        "Morgan",
-        "other mutineers"
+        "Tom Morgan"
       ],
       "witnesses": [
         "Jim Hawkins",
@@ -3568,8 +3438,7 @@
       "participants": [
         "Abraham Gray",
         "Ben Gunn",
-        "Doctor Livesey",
-        "other loyalists"
+        "Doctor Livesey"
       ],
       "witnesses": [
         "Jim Hawkins",
@@ -3587,8 +3456,7 @@
         "Long John Silver"
       ],
       "witnesses": [
-        "Jim Hawkins",
-        "surviving mutineers"
+        "Jim Hawkins"
       ],
       "location": "",
       "is_secret": false
@@ -3617,7 +3485,7 @@
         "Long John Silver"
       ],
       "witnesses": [
-        "Mr. Trelawney"
+        "Squire Trelawney"
       ],
       "location": "",
       "is_secret": false
@@ -3629,10 +3497,10 @@
       "participants": [
         "Abraham Gray",
         "Ben Gunn",
-        "Doctor"
+        "Doctor Livesey"
       ],
       "witnesses": [
-        "Narrator"
+        "Jim Hawkins"
       ],
       "location": "",
       "is_secret": false
@@ -3640,11 +3508,11 @@
     {
       "timeline_index": 186,
       "chapter": 34,
-      "summary": "Doctor and narrator encounter Silver on a hilltop.",
+      "summary": "Jim and the doctor see Silver on a hilltop.",
       "participants": [
-        "Doctor",
-        "Long John Silver",
-        "Narrator"
+        "Doctor Livesey",
+        "Jim Hawkins",
+        "Long John Silver"
       ],
       "witnesses": [],
       "location": "",
@@ -3653,11 +3521,11 @@
     {
       "timeline_index": 187,
       "chapter": 34,
-      "summary": "The Doctor and narrator hear mutineers singing or shrieking in the distance.",
+      "summary": "Jim and the doctor hear the marooned mutineers shrieking in the distance.",
       "participants": [],
       "witnesses": [
-        "Doctor",
-        "Narrator"
+        "Doctor Livesey",
+        "Jim Hawkins"
       ],
       "location": "",
       "is_secret": false
@@ -3670,8 +3538,8 @@
         "Long John Silver"
       ],
       "witnesses": [
-        "Doctor",
-        "Narrator"
+        "Doctor Livesey",
+        "Jim Hawkins"
       ],
       "location": "",
       "is_secret": false
@@ -3683,8 +3551,7 @@
       "participants": [
         "Abraham Gray",
         "Ben Gunn",
-        "Doctor",
-        "Others"
+        "Doctor Livesey"
       ],
       "witnesses": [],
       "location": "",
@@ -3694,12 +3561,8 @@
       "timeline_index": 190,
       "chapter": 34,
       "summary": "One pirate fires a gunshot as the ship leaves.",
-      "participants": [
-        "Unknown pirate"
-      ],
-      "witnesses": [
-        "All crew on Hispaniola"
-      ],
+      "participants": [],
+      "witnesses": [],
       "location": "",
       "is_secret": false
     },
@@ -3709,8 +3572,8 @@
       "summary": "Ben Gunn confesses to aiding Silver's escape and stealing treasure.",
       "participants": [
         "Ben Gunn",
-        "Doctor",
-        "Narrator"
+        "Doctor Livesey",
+        "Jim Hawkins"
       ],
       "witnesses": [],
       "location": "",
@@ -3728,10 +3591,13 @@
         "'Mother, there's a man with one leg coming along the road. He'll be here by-and-by—'",
         "''He's very bad, mother,' I said; 'I think he ought to have some more rum.'"
       ],
-      "tts_profile": "Age: 12-14 years old, Register: Neutral but youthful, Pace: Moderate with pauses for reflection, Accent: Standard British English with a slight regional accent from the coastal area."
+      "tts_profile": "Age: 12-14 years old, Register: Neutral but youthful, Pace: Moderate with pauses for reflection, Accent: Standard British English with a slight regional accent from the coastal area.",
+      "gender": "",
+      "voice": "bm_lewis:0.5,am_puck:0.5",
+      "speed": 1.05
     },
     {
-      "character": "Mr. Trelawney (Squire Trelawney)",
+      "character": "Squire Trelawney",
       "persona": "Squire Trelawney is an enthusiastic yet somewhat naive aristocrat who dreams of adventure but lacks the practical experience and shrewdness necessary for navigating the complexities of a pirate hunt. He is motivated by a desire to uncover Captain Flint's treasure, driven by his romanticized view of piracy and his own sense of entitlement as a gentleman. His demeanor is grandiose and confident, often overlooking potential dangers or inconveniences.",
       "speech_style": "Squire Trelawney speaks with a pompous tone, characterized by florid diction and an exaggerated sense of propriety. He tends to use formal language and often employs metaphors related to chivalry and nobility. His rhythm is slow and deliberate, as if he were delivering a speech rather than engaging in casual conversation. Catchphrases include 'By Jove!' or 'I say!'. A slight upper-class British accent is notable.",
       "sample_lines": [
@@ -3739,7 +3605,10 @@
         "'Oh, Captain Smollett, you must not be so gloomy! We are on a quest of glory and adventure.'",
         "'By Jove, Dr. Livesey, it seems that Mr. Silver is not as trustworthy as he first appeared!'"
       ],
-      "tts_profile": "Age: Mid-40s; Register: Formal and grandiose; Pace: Slow and deliberate; Accent: Upper-class British"
+      "tts_profile": "Age: Mid-40s; Register: Formal and grandiose; Pace: Slow and deliberate; Accent: Upper-class British",
+      "gender": "",
+      "voice": "bm_lewis",
+      "speed": 1.05
     },
     {
       "character": "Doctor Livesey",
@@ -3751,42 +3620,52 @@
         "“We have found something which may turn out of consequence in our voyage. There is a book and there is a map, both written and drawn by the same hand.”",
         "“Now then, gentlemen,” said Dr. Livesey, “sit down; I will make it as short as I can. You all know how we came to have this treasure on board, Mr. Arrow?”"
       ],
-      "tts_profile": "Age: Mid-50s\nRegister: Professional and authoritative\nPace: Moderate and measured\nAccent: British RP (Received Pronunciation)"
+      "tts_profile": "Age: Mid-50s\nRegister: Professional and authoritative\nPace: Moderate and measured\nAccent: British RP (Received Pronunciation)",
+      "gender": "",
+      "voice": "bm_daniel",
+      "speed": 1.0
     },
     {
       "character": "Black Dog",
-      "persona": "Black Dog is a mysterious and dangerous figure with a strong sense of loyalty to Bill. He is aggressive and confrontational, willing to fight if necessary but also cautious about his own safety. His demeanor is rough and intimidating, and he exudes an aura of unpredictability.",
-      "speech_style": "Black Dog's speech is direct and often menacing. He uses coarse language and short, sharp sentences that convey a sense of urgency and threat. He may use nicknames or aliases to obscure his true identity. The rhythm of his speech is clipped and rapid, reflecting his impatient nature and the need for quick action.",
+      "persona": "A pale, tallowy seaman missing two fingers of his left hand, who comes to the Admiral Benbow asking for his 'mate Bill'. Falsely friendly and wheedling at first, he is a dangerous man from Flint's old crew who wants what Billy Bones is hiding.",
+      "speech_style": "Smooth, fawning seaman's talk with a sneer underneath; calls Billy 'Bill' and Jim 'sonny'. Short, sharp sentences when threatened.",
       "sample_lines": [
-        "I want Billy Bones, and I'll have him if I have to kill every man in this house to get him!",
-        "You think you can fight me? I've faced worse than you before.",
-        "I'm not staying here. I need to find Bill."
+        "Now, is my mate Bill in this here house?",
+        "Come, Bill, you know me; you know an old shipmate, Bill, surely.",
+        "I've a son of my own, sonny, as like you as two blocks."
       ],
-      "tts_profile": "Mid-30s, aggressive register, fast pace, Cockney accent"
+      "tts_profile": "middle-aged man, sly, sneering, quick, Cockney seaman",
+      "gender": "male",
+      "voice": "am_fenrir",
+      "speed": 1.05
     },
     {
-      "character": "Captain Alexander Smollett",
-      "persona": "Captain Smollett is an experienced pirate captain, nearing the end of his life and dealing with a debilitating illness that weakens him but does not diminish his sharp intellect or authoritative demeanor. He has a commanding presence and expects to be treated with respect and obedience. Despite his ailing condition, he remains astute and shrewd, always on guard for signs of treachery among his crew. He confides in Jim Hawkins, the young cabin boy, showing a rare vulnerability and trust that is uncharacteristic of his usual demeanor.",
-      "speech_style": "Captain Smollett speaks with a gravelly voice due to illness, but there's still an underlying edge of authority. His speech is punctuated by curses when frustrated or in pain. He often uses maritime terms and phrases like 'sea-chest' and 'splice the mainbrace.' When addressing Jim, his tone softens slightly, revealing moments of weakness and vulnerability that contrast with his usual commanding style.",
+      "character": "Captain Smollett",
+      "persona": "The captain of the Hispaniola: sharp, stern and scrupulously honest. He distrusts the crew the squire hired and says so bluntly, keeps strict discipline, and is the steadiest head when the mutiny comes.",
+      "speech_style": "Clipped, dry, plain-spoken naval English; short sentences; no flattery and no fuss.",
       "sample_lines": [
-        "Fetch me a bottle of rum, boy! I'll not have my orders crossed. You'll hear from the captain if you don't!",
-        "The black spot, Jim—mind it well. If any man dares to cross me, he’ll face the consequences.",
-        "Flint's treasure lies in my old sea-chest. Keep an eye out for Black Dog and others who might want it more than their own lives.",
-        "I won’t have this secrecy. I need to know every hand on this ship before we set sail.",
-        "You take the watch, Anderson. See that there’s no mutiny. If you let anything happen, your head will be the first to roll."
+        "I don't like this cruise; I don't like the men; and I don't like my officer. That's short and sweet.",
+        "Every man to his post, and keep your powder dry.",
+        "I'll have no favourites aboard my ship."
       ],
-      "tts_profile": "Age: Mid-50s; Register: Commanding yet weakened by illness; Pace: Slow and deliberate with pauses for breath; Accent: British (English) pirate dialect"
+      "tts_profile": "middle-aged man, stern, clipped, measured, English naval officer",
+      "gender": "male",
+      "voice": "am_adam",
+      "speed": 0.95
     },
     {
-      "character": "John Hunter (Tom Redruth)",
-      "persona": "John Hunter, also known as Tom Redruth, is a gamekeeper who acts as Dr. Livesey’s loyal companion and assistant. He is dependable, practical, and cautious, always keeping an eye out for potential threats. His demeanor is serious but not without moments of quiet humor. He is observant and quick to take charge in dangerous situations, showing both bravery and intelligence.",
-      "speech_style": "Hunter's speech is straightforward and matter-of-fact, with a slight Yorkshire accent that hints at his background. He speaks in short sentences, favoring directness over flowery language. His catchphrases include 'That’s the way,' indicating agreement or approval.",
+      "character": "John Hunter",
+      "persona": "One of the squire's servants who sails with him; dependable and brave in the fighting on the island.",
+      "speech_style": "Plain and respectful; few words.",
       "sample_lines": [
-        "“I’ll just go down to the shore and see if there’s any news of the ship.”",
-        "“There was a man watching the boats this morning—I saw him from here.”",
-        "“I don’t like it, doctor. We ought to be on our guard.”"
+        "Ready, sir.",
+        "I'll go, Doctor.",
+        "They're coming through the trees!"
       ],
-      "tts_profile": "Age: Mid-30s; Register: Neutral but slightly formal; Pace: Moderate; Accent: Yorkshire dialect with distinct 'r' sounds."
+      "tts_profile": "young man, plain, steady, English servant",
+      "gender": "male",
+      "voice": "am_liam",
+      "speed": 1.0
     },
     {
       "character": "Long John Silver",
@@ -3795,19 +3674,24 @@
       "sample_lines": [
         "'Gentlemen of fortune usually trusts little among themselves, and right they are...', 'I have seen Skeleton Island in my time, and I know its every secret...', 'Now, Jim lad, let me tell you about ships...' ], "
       ],
-      "tts_profile": "Age: mid-40s; Register: conversational yet authoritative; Pace: moderate to slow for dramatic effect; Accent: British (nautical dialect)"
+      "tts_profile": "Age: mid-40s; Register: conversational yet authoritative; Pace: moderate to slow for dramatic effect; Accent: British (nautical dialect)",
+      "gender": "",
+      "voice": "bm_fable",
+      "speed": 0.95
     },
     {
-      "character": "Anderson (Job Anderson/Boatswain/Richard Joyce)",
-      "persona": "Anderson is a seasoned sailor who has been promoted to mate following Mr. Arrow's disappearance. He is pragmatic and quick-witted, often providing practical advice and leading by example. In tense situations, he remains composed but ready for action. His loyalty lies with Captain Smollett and the loyalists on board. Despite his gruff exterior, Anderson cares deeply about the well-being of those under his command and will go to great lengths to protect them.",
-      "speech_style": "Anderson's speech is straightforward and direct. He uses nautical terms frequently and speaks in short, sharp sentences that convey urgency when necessary. His dialect has a noticeable maritime influence with occasional use of regional slang or colloquialisms. He avoids unnecessary small talk and gets straight to the point.",
+      "character": "Job Anderson",
+      "persona": "The Hispaniola's boatswain, a big, brutal seaman and one of the ringleaders of the mutiny.",
+      "speech_style": "Loud, rough and bullying; shouted orders and oaths.",
       "sample_lines": [
-        "If you don't know me as Anderson, I'm called Richard Joyce.",
-        "Aye, sir! We'll stand our ground here, Captain!",
-        "That man's a pirate, Mr. Smollett! Let him have it!",
-        "We're going to need every hand at the guns, sir."
+        "At 'em, all hands! All hands!",
+        "Stand by to go about!",
+        "We'll have the lot of 'em out of that house."
       ],
-      "tts_profile": "Age: Mid-30s\nRegister: Low\nPace: Moderate-fast\nAccent: Maritime British (with slight regional variations)"
+      "tts_profile": "big man, loud, rough, fast, English seaman",
+      "gender": "male",
+      "voice": "am_onyx:0.5,am_fenrir:0.5",
+      "speed": 1.0
     },
     {
       "character": "Israel Hands",
@@ -3817,7 +3701,10 @@
         "'Why, we’re all seamen aboard here, and no need to be ashamed of that! But I tell you what, Jim Hawkins, if you want to keep your hide whole, you’ll steer clear o’ me when I’m on the goot!’",
         "‘Jim, lad, you do know how to find a man in his hour of need. Give me a drink first and then we can talk.’"
       ],
-      "tts_profile": "Age: Mid-40s; Register: Rough, gravelly voice; Pace: Slow and deliberate (sober), rapid and slurred (drunk); Accent: Strong British seafaring dialect with noticeable regional twang."
+      "tts_profile": "Age: Mid-40s; Register: Rough, gravelly voice; Pace: Slow and deliberate (sober), rapid and slurred (drunk); Accent: Strong British seafaring dialect with noticeable regional twang.",
+      "gender": "",
+      "voice": "am_eric",
+      "speed": 0.92
     },
     {
       "character": "Ben Gunn",
@@ -3828,38 +3715,1199 @@
         "I’ve ben on this isle long enough to know it like the back o’ me hand. The mutineers think they can keep their secrets from me?",
         "Thanky for all yer pains, young Jim; I couldn’t do it without ye, that's a fact."
       ],
-      "tts_profile": "Age: 35-40\nRegister: Relaxed and folksy\nPace: Slow and contemplative\nAccent: West Country with Cockney inflections"
+      "tts_profile": "Age: 35-40\nRegister: Relaxed and folksy\nPace: Slow and contemplative\nAccent: West Country with Cockney inflections",
+      "gender": "",
+      "voice": "am_puck",
+      "speed": 1.1
     },
     {
       "character": "Abraham Gray",
-      "persona": "Abraham Gray is a former mutineer who has been persuaded back to Captain Smollett's side. He is cautious and pragmatic, often thinking about his own survival but also willing to help the loyalists when necessary. His demeanor shifts from hesitant to determined as he finds himself in dangerous situations.",
-      "speech_style": "Gray’s speech style is terse and practical, with a tendency towards short, direct statements. His diction includes nautical terms and colloquial phrases from his previous life on board the Hispaniola. He occasionally slips into a mutinous tone but quickly corrects himself when he realizes who he's speaking to.",
+      "persona": "A ship's carpenter's mate who is drawn toward the mutiny but comes back to Captain Smollett's side when called on. Quiet, steady and brave once he has chosen.",
+      "speech_style": "Few words, plain seaman's English; firm once committed.",
       "sample_lines": [
-        "Captain Smollett, if you leave me here, I'll be done for sure."
+        "I'm with you, sir.",
+        "Aye, aye, Captain.",
+        "I'll not go with them; I'll stand by the ship."
       ],
-      "tts_profile": "Age: Mid-30s; Register: Neutral with occasional rough edges; Pace: Moderate; Accent: General American with a hint of nautical influence"
+      "tts_profile": "man in his thirties, quiet, steady, English seaman",
+      "gender": "male",
+      "voice": "bm_daniel:0.5,am_liam:0.5",
+      "speed": 1.0
     },
     {
-      "character": "George Merry (Tom Morgan)",
-      "persona": "George Merry is a pirate who opposes Captain Silver's leadership due to his perceived incompetence and threats to the crew’s safety. He is impulsive and confrontational, often leading others in mutiny against Silver. His demeanor is brash and confrontational, showing no fear of challenging authority but also harboring deep suspicions and mistrust.",
-      "speech_style": "Merry's speech style is direct and aggressive, with a rhythmic pattern that reflects his urgency and anger. He frequently uses catchphrases like 'Black Spot' and 'Silver’s a traitor.' His diction is rough, with frequent interruptions and expletives, reflecting the pirate life and his rebellious nature.",
+      "character": "George Merry",
+      "persona": "A tall, yellow-eyed mutineer, hot-headed and ambitious, who leads the challenge against Silver and brings him the black spot.",
+      "speech_style": "Sneering, aggressive and impatient; argues loudly in front of the crew.",
       "sample_lines": [
-        "'The black spot! Black spot for Silver, by thunder!'",
-        "'He's a knave and a scoundrel, a false-hearted villain, that's what he is,' Merry shouted.",
-        "'Silver’s a traitor, I tell you. He wants to run us down like dogs.'"
+        "Mates, this here is the black spot, and Silver's deposed.",
+        "You've made a hash of this cruise, John, and you'll answer for it.",
+        "Huzza, mates, all together!"
       ],
-      "tts_profile": "Merry (30s-40s), gruff voice with a fast pace and rough dialect, British English accent with pirate inflections."
+      "tts_profile": "man, sneering, aggressive, fast, rough seaman",
+      "gender": "male",
+      "voice": "am_fenrir:0.6,am_eric:0.4",
+      "speed": 1.08
     },
     {
-      "character": "Morgan",
-      "persona": "Morgan is a seasoned old mutineer who initially joined the crew's mutiny against Captain Smollett but eventually becomes one of Silver’s loyal followers. His loyalty stems from a mix of fear and genuine respect for Silver's cunning and survival instincts. He often provides support to Silver in moments of crisis, helping him maintain control over the increasingly fractious pirates. Morgan is pragmatic and street-smart, quick to recognize when he’s on the losing side of a conflict.",
-      "speech_style": "Morgan speaks with a gruff tone, seasoned by years of hardship and rough living. His diction includes maritime slang and colloquialisms, with an emphasis on phrases like 'by thunder' or 'I tell ye'. He has a tendency to trail off mid-sentence when lost in thought or struggling to find the right words to express his thoughts. His accent is heavily influenced by his time at sea.",
+      "character": "Tom Morgan",
+      "persona": "An old, weather-beaten mutineer, superstitious and wavering, who follows whoever seems strongest.",
+      "speech_style": "Gruff, fearful mutters; quick to see ghosts and omens.",
       "sample_lines": [
-        "'By thunder, Silver, we can't stay here forever!'",
-        "'I tell ye, it's Darby M'Graw all over again.'",
-        "'We've got t'keep on movin', matey, before they catch up with us.'"
+        "That was Flint's voice, I'll lay to that.",
+        "I don't like it, mates. It's an evil place.",
+        "Belay that, George."
       ],
-      "tts_profile": "Age: Mid-50s; Register: Gruff and pragmatic; Pace: Relaxed but urgent when necessary; Accent: Maritime British"
+      "tts_profile": "old man, gruff, slow, superstitious seaman",
+      "gender": "male",
+      "voice": "am_santa:0.5,am_onyx:0.5",
+      "speed": 0.9
+    },
+    {
+      "character": "Billy Bones",
+      "persona": "A tall, strong, nut-brown old seaman with a livid sabre cut across one cheek, who lodges at the Admiral Benbow and pays in gold. He drinks rum, bullies the house, sings old sea songs, and lives in terror of his former shipmates and of a seafaring man with one leg. He guards his sea-chest above everything.",
+      "speech_style": "Loud, hoarse and commanding; sea slang, oaths, sudden roars for rum. Calls Jim 'matey' or 'boy'. Fear shows through the bluster when old shipmates are mentioned.",
+      "sample_lines": [
+        "Fifteen men on the dead man's chest, yo-ho-ho, and a bottle of rum!",
+        "This is a handy cove, and a pleasant situated grog-shop. Much company, mate?",
+        "You keep your weather-eye open for a seafaring man with one leg, and let me know the moment he appears."
+      ],
+      "tts_profile": "old man, deep, gravelly, slow, rough West Country sea-dog",
+      "gender": "male",
+      "voice": "am_onyx",
+      "speed": 0.88
+    },
+    {
+      "character": "Mrs. Hawkins",
+      "persona": "Jim's mother, who keeps the Admiral Benbow with her ailing husband. Practical and brave in a crisis, she is fiercely honest about money: she will take what the captain owes and not a farthing more, even with pirates on the road.",
+      "speech_style": "Quick, plain country English; practical commands to her son; indignant when cheated, tender when frightened.",
+      "sample_lines": [
+        "I'll show these cowards that I'm an honest woman. I'll have my dues and not a farthing over.",
+        "Take the candle, Jim, and come quick. We've not a minute to lose.",
+        "Your father is very poorly, and the captain must be kept quiet."
+      ],
+      "tts_profile": "woman, warm, quick, anxious mother, southern English",
+      "gender": "female",
+      "voice": "bf_emma",
+      "speed": 1.0
+    },
+    {
+      "character": "Pew",
+      "persona": "A blind, hunched buccaneer who taps along the road with a stick, wearing a huge old sea-cloak with a hood. He brings the black spot to Billy Bones. His whining beggar's courtesy hides a cruel, iron grip and a vicious temper; he leads the raid on the inn.",
+      "speech_style": "Wheedling, sing-song beggar's patter full of 'kind friend' and 'God bless King George', that snaps without warning into a cold, cruel command.",
+      "sample_lines": [
+        "Will any kind friend inform a poor blind man where or in what part of this country he may now be?",
+        "Now, boy, take me in to the captain, or I'll break your arm.",
+        "Scatter, lads, and find 'em! Turn every stone!"
+      ],
+      "tts_profile": "old man, thin, wheedling, menacing, measured",
+      "gender": "male",
+      "voice": "bm_fable:0.4,am_santa:0.6",
+      "speed": 0.92
+    },
+    {
+      "character": "Tom Redruth",
+      "persona": "The squire's old gamekeeper, a loyal, grumbling servant who goes on the voyage with his master.",
+      "speech_style": "Slow, grumbling country speech; devoted to the squire.",
+      "sample_lines": [
+        "Aye, sir, I'll keep watch.",
+        "I'm going, Squire, I'm going.",
+        "There's no good comes of strange ships, to my mind."
+      ],
+      "tts_profile": "old man, slow, grumbling, West Country gamekeeper",
+      "gender": "male",
+      "voice": "am_santa",
+      "speed": 0.92
+    },
+    {
+      "character": "Richard Joyce",
+      "persona": "The squire's mild-mannered body servant, more at home brushing a coat than firing a musket, but loyal.",
+      "speech_style": "Polite, nervous, deferential.",
+      "sample_lines": [
+        "Shall I fire, sir?",
+        "Beg pardon, sir, I thought I saw a man.",
+        "Very good, sir."
+      ],
+      "tts_profile": "young man, nervous, polite, quick, English valet",
+      "gender": "male",
+      "voice": "am_echo:0.5,bm_lewis:0.5",
+      "speed": 1.05
+    },
+    {
+      "character": "Dick Johnson",
+      "persona": "The youngest of the mutineers, who keeps a Bible in his pocket and is frightened of the island and its fevers.",
+      "speech_style": "Young, uncertain, jittery; quick to fear the worst.",
+      "sample_lines": [
+        "It was a Bible, mates. I didn't think no harm.",
+        "Spirits, I tell you. There's no man alive could make that sound.",
+        "I'm main sick, I am."
+      ],
+      "tts_profile": "young man, nervous, quick, rough seaman",
+      "gender": "male",
+      "voice": "am_liam:0.5,am_puck:0.5",
+      "speed": 1.05
+    },
+    {
+      "character": "O'Brien",
+      "persona": "A mutineer in a red cap left to guard the Hispaniola with Israel Hands.",
+      "speech_style": "Drunk, quarrelsome seaman's talk.",
+      "sample_lines": [
+        "Pass the bottle, Hands.",
+        "I'll not take orders from you.",
+        "Ahoy there!"
+      ],
+      "tts_profile": "man, drunk, quarrelsome, Irish seaman",
+      "gender": "male",
+      "voice": "am_echo",
+      "speed": 1.0
+    },
+    {
+      "character": "Mr. Arrow",
+      "persona": "The first mate of the Hispaniola, an old sailor too familiar with the men and too fond of drink to keep order.",
+      "speech_style": "Easy-going, slurred when drunk, unwilling to give hard orders.",
+      "sample_lines": [
+        "Aye, aye, sir.",
+        "The men are well enough, Captain.",
+        "Steady as she goes."
+      ],
+      "tts_profile": "middle-aged man, slurred, slow, easy-going sailor",
+      "gender": "male",
+      "voice": "am_eric:0.5,bm_lewis:0.5",
+      "speed": 0.95
+    },
+    {
+      "character": "Captain Flint",
+      "persona": "Long John Silver's old green parrot, named after the famous buccaneer; it swears and screeches the cry of the treasure-hunters.",
+      "speech_style": "Screeching parrot cries only.",
+      "sample_lines": [
+        "Pieces of eight! Pieces of eight! Pieces of eight!",
+        "Stand by to go about!",
+        "Pieces of eight!"
+      ],
+      "tts_profile": "parrot, shrill, fast, screeching",
+      "gender": "",
+      "voice": "bf_lily",
+      "speed": 1.25
+    },
+    {
+      "character": "Tom",
+      "persona": "An honest hand on the Hispaniola who flatly refuses to join Silver's mutiny, whatever it costs him.",
+      "speech_style": "Plain, earnest and brave; scorn for treachery.",
+      "sample_lines": [
+        "You're old, and you're honest, or have the name for it. Will you let yourself be led away by that kind of a mess of swabs?",
+        "I'll do my duty, John.",
+        "Not me. Not for any treasure."
+      ],
+      "tts_profile": "man, earnest, firm, plain English seaman",
+      "gender": "male",
+      "voice": "am_michael",
+      "speed": 1.0
+    },
+    {
+      "character": "Alan",
+      "persona": "An honest seaman of the Hispaniola who is heard but not seen on the island.",
+      "speech_style": "A distant cry.",
+      "sample_lines": [
+        "Help!",
+        "No, I won't!",
+        "Mates!"
+      ],
+      "tts_profile": "man, distant, frightened",
+      "gender": "male",
+      "voice": "am_michael:0.5,am_echo:0.5",
+      "speed": 1.0
+    },
+    {
+      "character": "Supervisor Dance",
+      "persona": "The revenue officer who rides with his men to the Admiral Benbow on the night of the raid, brisk and official.",
+      "speech_style": "Brisk, official, a little pompous.",
+      "sample_lines": [
+        "Ride on, men, to the inn!",
+        "And what might be in that packet, my boy?",
+        "I'll take you to Doctor Livesey's myself."
+      ],
+      "tts_profile": "middle-aged man, brisk, official, fast, English",
+      "gender": "male",
+      "voice": "bm_daniel:0.5,bm_lewis:0.5",
+      "speed": 1.08
+    }
+  ],
+  "meta": {
+    "author": "Robert Louis Stevenson",
+    "year": 1883,
+    "protagonist": "Jim Hawkins",
+    "protagonist_aliases": [
+      "Jim",
+      "Hawkins",
+      "Jim Hawkins"
+    ],
+    "pitch": "Step inside Treasure Island. Speak, and the story answers.",
+    "premise": "A boy who helps his parents run a lonely inn on the English coast becomes caught up with an old sea captain, a pirate's chart and a voyage in search of buried treasure. Nobody aboard is quite who they seem.",
+    "opening_location": "the Admiral Benbow inn",
+    "opening_hint": "This is the opening beat. The player is young Jim Hawkins at the Admiral Benbow inn on the west English coast. Establish: the lonely inn, the old captain lodging there (Billy Bones), and the fear of a seafaring man with one leg. Have Billy Bones speak at least one line so a second voice is heard. Invite Jim to act.",
+    "language": "en-gb",
+    "narrator_voice": "bm_george",
+    "source": "Project Gutenberg eBook #120 (public domain)"
+  },
+  "hints": [
+    {
+      "timeline_index": 0,
+      "nudge": "Listen. Someone is coming up the road from the cove, singing.",
+      "explicit": "Go to the door and greet the old sailor who has come to the inn."
+    },
+    {
+      "timeline_index": 1,
+      "nudge": "The stranger is looking the inn over as if deciding whether to stay.",
+      "explicit": "Ask the old sailor who he is, or show him in. He wants a room."
+    },
+    {
+      "timeline_index": 2,
+      "nudge": "The captain keeps glancing at you, as if he has a job for a sharp-eyed boy.",
+      "explicit": "Talk to the captain. He wants you to keep watch for someone, and he'll pay you for it."
+    },
+    {
+      "timeline_index": 3,
+      "nudge": "Watch how the captain behaves when other seamen come to the inn.",
+      "explicit": "Keep an eye on the captain in the parlour, or say 'continue' to let the weeks pass."
+    },
+    {
+      "timeline_index": 4,
+      "nudge": "The captain is in a foul mood tonight, and the doctor has come to see your father.",
+      "explicit": "Stay in the parlour and watch what happens between the captain and Doctor Livesey."
+    },
+    {
+      "timeline_index": 5,
+      "nudge": "It is a cold January morning, and someone you don't know is at the door.",
+      "explicit": "Go and speak to the pale stranger who has come into the inn."
+    },
+    {
+      "timeline_index": 6,
+      "nudge": "The stranger is waiting for the captain to come back from his walk.",
+      "explicit": "Stay close: the captain is about to meet his visitor in the parlour."
+    },
+    {
+      "timeline_index": 7,
+      "nudge": "There is shouting and the clash of steel in the parlour.",
+      "explicit": "Watch the fight, or run to the door to see where the stranger goes."
+    },
+    {
+      "timeline_index": 8,
+      "nudge": "The captain is unsteady on his feet after the fight.",
+      "explicit": "Go to the captain and help him. Something is badly wrong."
+    },
+    {
+      "timeline_index": 9,
+      "nudge": "The captain lies sick upstairs and calls for you.",
+      "explicit": "Take the captain his medicine and sit with him."
+    },
+    {
+      "timeline_index": 10,
+      "nudge": "The captain is asking for something the doctor has forbidden.",
+      "explicit": "Talk to the captain about the rum he wants. Decide whether to bring it."
+    },
+    {
+      "timeline_index": 11,
+      "nudge": "The captain seems frightened of something he calls by a strange name.",
+      "explicit": "Ask the captain what he is afraid of."
+    },
+    {
+      "timeline_index": 12,
+      "nudge": "The captain wants to trust someone with a secret.",
+      "explicit": "Ask the captain about his old sea-chest and what the men are after."
+    },
+    {
+      "timeline_index": 13,
+      "nudge": "There's a tapping on the frozen road outside, coming closer.",
+      "explicit": "Go out and meet the blind man coming up the road."
+    },
+    {
+      "timeline_index": 14,
+      "nudge": "The captain is staring at something in his hand.",
+      "explicit": "Stay with the captain and see what the blind man left him."
+    },
+    {
+      "timeline_index": 15,
+      "nudge": "You are alone with what has just happened, and your mother needs to know.",
+      "explicit": "Go and tell your mother what happened to the captain."
+    },
+    {
+      "timeline_index": 16,
+      "nudge": "The men who want the captain's chest may come back tonight.",
+      "explicit": "Go with your mother to the village to ask for help."
+    },
+    {
+      "timeline_index": 17,
+      "nudge": "The villagers look frightened at the captain's name.",
+      "explicit": "Ask the villagers to come back to the inn with you."
+    },
+    {
+      "timeline_index": 18,
+      "nudge": "Your mother is determined to have the money the captain owed.",
+      "explicit": "Go back to the inn with your mother in the dark."
+    },
+    {
+      "timeline_index": 19,
+      "nudge": "The captain's chest is upstairs, and the key may be on him.",
+      "explicit": "Find the key and open the captain's sea-chest with your mother."
+    },
+    {
+      "timeline_index": 20,
+      "nudge": "Your mother is counting coins slowly. Too slowly.",
+      "explicit": "Listen at the window. Warn your mother if you hear anyone coming."
+    },
+    {
+      "timeline_index": 21,
+      "nudge": "You both need to get out, and quickly.",
+      "explicit": "Run with your mother and hide by the little bridge."
+    },
+    {
+      "timeline_index": 22,
+      "nudge": "Your mother is safe for the moment, but you want to see what the men do.",
+      "explicit": "Creep back towards the inn and watch from the bank."
+    },
+    {
+      "timeline_index": 23,
+      "nudge": "Lanterns and voices are coming up the road.",
+      "explicit": "Stay hidden and watch the men break into the inn."
+    },
+    {
+      "timeline_index": 24,
+      "nudge": "A whistle sounds from the hill. The men stop.",
+      "explicit": "Keep watching: something has frightened the men."
+    },
+    {
+      "timeline_index": 25,
+      "nudge": "You can hear hooves galloping down the lane.",
+      "explicit": "Watch the road: riders are coming."
+    },
+    {
+      "timeline_index": 26,
+      "nudge": "The blind man is alone in the road, calling for his friends.",
+      "explicit": "Stay hidden and see what happens to the blind man."
+    },
+    {
+      "timeline_index": 27,
+      "nudge": "The riders' leader wants to know what went on here.",
+      "explicit": "Talk to Supervisor Dance and tell him what the men were after."
+    },
+    {
+      "timeline_index": 28,
+      "nudge": "You still have the packet from the captain's chest.",
+      "explicit": "Take the oilskin packet to Doctor Livesey at the squire's hall."
+    },
+    {
+      "timeline_index": 29,
+      "nudge": "The doctor and the squire are itching to see what is inside.",
+      "explicit": "Let the doctor and the squire open the packet."
+    },
+    {
+      "timeline_index": 30,
+      "nudge": "The squire is already talking about ships.",
+      "explicit": "Listen to the squire and the doctor make their plans, or ask to come along."
+    },
+    {
+      "timeline_index": 31,
+      "nudge": "A letter has come for you, carried by the squire's old gamekeeper.",
+      "explicit": "Read the squire's letter that Tom Redruth has brought."
+    },
+    {
+      "timeline_index": 32,
+      "nudge": "It's time to leave home for Bristol.",
+      "explicit": "Say goodbye and travel to Bristol to meet the squire."
+    },
+    {
+      "timeline_index": 33,
+      "nudge": "Bristol docks are full of ships, and one of them is yours.",
+      "explicit": "Talk to the squire about the voyage, or say 'continue'."
+    },
+    {
+      "timeline_index": 34,
+      "nudge": "The squire has a note for the ship's cook, who keeps a tavern by the docks.",
+      "explicit": "Take the squire's note to Long John Silver at the Spy-glass tavern."
+    },
+    {
+      "timeline_index": 35,
+      "nudge": "There's a face in the tavern you have seen before.",
+      "explicit": "Point out the pale man with missing fingers to Silver."
+    },
+    {
+      "timeline_index": 36,
+      "nudge": "Silver seems eager to explain himself.",
+      "explicit": "Ask Silver about the man who ran off."
+    },
+    {
+      "timeline_index": 37,
+      "nudge": "Silver offers to walk back with you along the quay.",
+      "explicit": "Walk with Silver and ask him about the ships."
+    },
+    {
+      "timeline_index": 38,
+      "nudge": "The squire and the doctor want to hear about the cook.",
+      "explicit": "Tell the squire and the doctor what happened at the tavern."
+    },
+    {
+      "timeline_index": 39,
+      "nudge": "The Hispaniola is ready, and her officers are aboard.",
+      "explicit": "Go aboard the ship and meet the mate, Mr. Arrow."
+    },
+    {
+      "timeline_index": 40,
+      "nudge": "The captain wants a private word with the squire.",
+      "explicit": "Stay in the cabin and listen to what Captain Smollett has to say."
+    },
+    {
+      "timeline_index": 41,
+      "nudge": "The captain is not happy, and he is not hiding it.",
+      "explicit": "Listen to the captain's complaints about the voyage."
+    },
+    {
+      "timeline_index": 42,
+      "nudge": "The captain has some ideas about keeping the ship safe.",
+      "explicit": "Hear out the captain's plan for the powder and arms."
+    },
+    {
+      "timeline_index": 43,
+      "nudge": "A boat is coming out from the shore.",
+      "explicit": "Watch Long John Silver come aboard."
+    },
+    {
+      "timeline_index": 44,
+      "nudge": "The men are moving the powder and changing the cabins.",
+      "explicit": "Help with the changes below decks, or say 'continue'."
+    },
+    {
+      "timeline_index": 45,
+      "nudge": "The anchor is coming up.",
+      "explicit": "Go on deck as the Hispaniola sets sail."
+    },
+    {
+      "timeline_index": 46,
+      "nudge": "The mate seems unwell more often than not.",
+      "explicit": "Keep an eye on Mr. Arrow, or say 'continue' to let the days pass."
+    },
+    {
+      "timeline_index": 47,
+      "nudge": "The ship needs a new mate.",
+      "explicit": "Say 'continue' to see who takes Mr. Arrow's place."
+    },
+    {
+      "timeline_index": 48,
+      "nudge": "Silver's galley is the friendliest place on the ship.",
+      "explicit": "Visit Silver in the galley and meet his parrot."
+    },
+    {
+      "timeline_index": 49,
+      "nudge": "The squire and the captain are barely speaking.",
+      "explicit": "Talk to the squire or the captain about how the voyage is going."
+    },
+    {
+      "timeline_index": 50,
+      "nudge": "You fancy an apple from the barrel on deck before you sleep.",
+      "explicit": "Climb into the apple barrel on deck."
+    },
+    {
+      "timeline_index": 51,
+      "nudge": "Voices close by. Silver is talking to one of the young hands.",
+      "explicit": "Stay still in the barrel and listen to Silver."
+    },
+    {
+      "timeline_index": 52,
+      "nudge": "Another man has joined them, impatient and rough.",
+      "explicit": "Keep listening. Don't let them know you are there."
+    },
+    {
+      "timeline_index": 53,
+      "nudge": "Silver is laying out what he means to do, and when.",
+      "explicit": "Listen closely to Silver's plan."
+    },
+    {
+      "timeline_index": 54,
+      "nudge": "They are passing a cup between them. You must not move.",
+      "explicit": "Stay hidden until they leave, or say 'continue'."
+    },
+    {
+      "timeline_index": 55,
+      "nudge": "Land has been sighted, and everyone is on deck.",
+      "explicit": "Go on deck and look at the island."
+    },
+    {
+      "timeline_index": 56,
+      "nudge": "Silver knows this coast better than he should.",
+      "explicit": "Listen to Silver talk about the island."
+    },
+    {
+      "timeline_index": 57,
+      "nudge": "The captain has something to say to the crew.",
+      "explicit": "Stay on deck for the captain's words to the men."
+    },
+    {
+      "timeline_index": 58,
+      "nudge": "You must tell someone what you heard in the barrel, without the crew noticing.",
+      "explicit": "Tell the doctor you need to speak with him, the captain and the squire in the cabin."
+    },
+    {
+      "timeline_index": 59,
+      "nudge": "The captain wants to know who can be trusted.",
+      "explicit": "Talk with them about how many men are loyal."
+    },
+    {
+      "timeline_index": 60,
+      "nudge": "The wind has died. The island is close, and it smells of rot.",
+      "explicit": "Look at the island from the deck."
+    },
+    {
+      "timeline_index": 61,
+      "nudge": "The crew need hands at the anchor.",
+      "explicit": "Help with anchoring the ship."
+    },
+    {
+      "timeline_index": 62,
+      "nudge": "Silver is at the helm, guiding the ship in.",
+      "explicit": "Watch Silver bring the ship into the anchorage."
+    },
+    {
+      "timeline_index": 63,
+      "nudge": "The captain calls the gentlemen to the cabin.",
+      "explicit": "Join the council in the cabin."
+    },
+    {
+      "timeline_index": 64,
+      "nudge": "The crew are sullen. The captain has an idea to calm them.",
+      "explicit": "Listen to the captain's announcement to the crew."
+    },
+    {
+      "timeline_index": 65,
+      "nudge": "The boats are going ashore, and nobody is watching you closely.",
+      "explicit": "Slip into one of the boats going ashore, then get away from the men."
+    },
+    {
+      "timeline_index": 66,
+      "nudge": "You are alone on the island for the first time.",
+      "explicit": "Explore the island away from the pirates."
+    },
+    {
+      "timeline_index": 67,
+      "nudge": "Voices through the trees. One of them is Silver's.",
+      "explicit": "Creep closer and listen to Silver and the sailor."
+    },
+    {
+      "timeline_index": 68,
+      "nudge": "The sailor is refusing Silver to his face.",
+      "explicit": "Stay hidden and watch."
+    },
+    {
+      "timeline_index": 69,
+      "nudge": "Silver has a whistle in his hand.",
+      "explicit": "Keep out of sight. Silver is calling his men."
+    },
+    {
+      "timeline_index": 70,
+      "nudge": "You need to get away from here, now.",
+      "explicit": "Run deeper into the island, away from Silver."
+    },
+    {
+      "timeline_index": 71,
+      "nudge": "Something moved on the hillside.",
+      "explicit": "Stop and look around carefully."
+    },
+    {
+      "timeline_index": 72,
+      "nudge": "A shape flits between the trees, too fast to see.",
+      "explicit": "Watch the figure, or back away towards the boats."
+    },
+    {
+      "timeline_index": 73,
+      "nudge": "The figure is trying to get between you and the shore.",
+      "explicit": "Stand your ground; the figure is coming towards you."
+    },
+    {
+      "timeline_index": 74,
+      "nudge": "It is a man. And you have a pistol.",
+      "explicit": "Walk towards the man."
+    },
+    {
+      "timeline_index": 75,
+      "nudge": "The wild man looks more frightened than you are.",
+      "explicit": "Speak to the man kneeling in front of you."
+    },
+    {
+      "timeline_index": 76,
+      "nudge": "You don't even know his name.",
+      "explicit": "Ask the man who he is."
+    },
+    {
+      "timeline_index": 77,
+      "nudge": "He looks as if he hasn't seen another soul in years.",
+      "explicit": "Ask Ben Gunn how he came to be on the island."
+    },
+    {
+      "timeline_index": 78,
+      "nudge": "Ben wants to know whose ship that is in the anchorage.",
+      "explicit": "Tell Ben Gunn about the ship and your trouble with Silver."
+    },
+    {
+      "timeline_index": 79,
+      "nudge": "Ben keeps hinting that he is a rich man.",
+      "explicit": "Ask Ben Gunn about Flint and what he knows."
+    },
+    {
+      "timeline_index": 80,
+      "nudge": "A boom rolls across the island.",
+      "explicit": "Listen: that was a cannon."
+    },
+    {
+      "timeline_index": 81,
+      "nudge": "There is fighting somewhere near the anchorage.",
+      "explicit": "Run with Ben towards the sound of the guns."
+    },
+    {
+      "timeline_index": 82,
+      "nudge": "Meanwhile, back on the ship, the doctor is making plans.",
+      "explicit": "Say 'continue' to hear what the doctor did while you were ashore."
+    },
+    {
+      "timeline_index": 83,
+      "nudge": "The doctor has gone ashore with Hunter.",
+      "explicit": "Say 'continue' to follow the doctor's story."
+    },
+    {
+      "timeline_index": 84,
+      "nudge": "The doctor has found a stockade on the island.",
+      "explicit": "Say 'continue' to hear about the stockade."
+    },
+    {
+      "timeline_index": 85,
+      "nudge": "A cry rings out over the island.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 86,
+      "nudge": "The doctor hurries back to the ship.",
+      "explicit": "Say 'continue' to hear the doctor's plan."
+    },
+    {
+      "timeline_index": 87,
+      "nudge": "Someone has to keep watch while the stores go ashore.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 88,
+      "nudge": "The jolly-boat is loaded to the gunwales.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 89,
+      "nudge": "There's still one honest hand left on board with the mutineers.",
+      "explicit": "Say 'continue' to hear the captain's last call to the crew."
+    },
+    {
+      "timeline_index": 90,
+      "nudge": "Five men in a small boat, sitting very low in the water.",
+      "explicit": "Say 'continue' to follow the last trip ashore."
+    },
+    {
+      "timeline_index": 91,
+      "nudge": "The tide is running hard.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 92,
+      "nudge": "The captain is giving orders in the boat.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 93,
+      "nudge": "There's movement aboard the Hispaniola, around the big gun.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 94,
+      "nudge": "The squire is the best shot in the boat.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 95,
+      "nudge": "The squire raises his gun.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 96,
+      "nudge": "Voices from the shore.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 97,
+      "nudge": "The boat is shipping water.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 98,
+      "nudge": "There's no saving the boat now.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 99,
+      "nudge": "They must reach the stockade before the mutineers.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 100,
+      "nudge": "Shots ring out at the edge of the wood.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 101,
+      "nudge": "The captain has a flag with him.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 102,
+      "nudge": "The ship's gun is firing at the stockade.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 103,
+      "nudge": "The stores left on the beach are in danger.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 104,
+      "nudge": "Someone is calling at the stockade gate.",
+      "explicit": "Say 'continue' to hear who has arrived."
+    },
+    {
+      "timeline_index": 105,
+      "nudge": "Back with you and Ben Gunn: a flag is flying over the trees.",
+      "explicit": "Ask Ben Gunn about the flag over the stockade."
+    },
+    {
+      "timeline_index": 106,
+      "nudge": "A cannonball crashes through the trees nearby.",
+      "explicit": "Run for cover."
+    },
+    {
+      "timeline_index": 107,
+      "nudge": "Look out to the anchorage. The ship has changed her colours.",
+      "explicit": "Look at the Hispaniola's flag."
+    },
+    {
+      "timeline_index": 108,
+      "nudge": "Your friends are in the stockade.",
+      "explicit": "Go to the stockade and call out to your friends."
+    },
+    {
+      "timeline_index": 109,
+      "nudge": "The captain is organising everyone.",
+      "explicit": "Ask the captain what your duty is."
+    },
+    {
+      "timeline_index": 110,
+      "nudge": "The squire's old servant is to be laid to rest.",
+      "explicit": "Stand with the others for Tom Redruth's burial."
+    },
+    {
+      "timeline_index": 111,
+      "nudge": "The doctor and the captain are weighing your chances.",
+      "explicit": "Listen to them talk about the mutineers."
+    },
+    {
+      "timeline_index": 112,
+      "nudge": "Someone is coming towards the stockade with a white flag.",
+      "explicit": "Look out over the wall at who is coming."
+    },
+    {
+      "timeline_index": 113,
+      "nudge": "Two men stand outside the stockade. One is on a crutch.",
+      "explicit": "Watch the visitors."
+    },
+    {
+      "timeline_index": 114,
+      "nudge": "The captain doesn't trust a flag of truce.",
+      "explicit": "Do as the captain says: take a musket and keep watch."
+    },
+    {
+      "timeline_index": 115,
+      "nudge": "Silver wants to talk terms.",
+      "explicit": "Listen to Silver's offer to the captain."
+    },
+    {
+      "timeline_index": 116,
+      "nudge": "The captain has heard enough.",
+      "explicit": "Hear the captain's answer to Silver."
+    },
+    {
+      "timeline_index": 117,
+      "nudge": "Silver left in a fury. They will come soon.",
+      "explicit": "Take your post and get ready for an attack."
+    },
+    {
+      "timeline_index": 118,
+      "nudge": "Something moves at the edge of the trees.",
+      "explicit": "Keep watch at your loophole."
+    },
+    {
+      "timeline_index": 119,
+      "nudge": "Smoke puffs from the woods.",
+      "explicit": "Take cover. The attack has begun."
+    },
+    {
+      "timeline_index": 120,
+      "nudge": "Men are coming over the fence.",
+      "explicit": "Fight back, or grab a cutlass and defend the log-house."
+    },
+    {
+      "timeline_index": 121,
+      "nudge": "There's fighting outside the walls.",
+      "explicit": "Fight alongside your friends."
+    },
+    {
+      "timeline_index": 122,
+      "nudge": "The attack is broken, for now.",
+      "explicit": "Go back inside the log-house and see who is hurt."
+    },
+    {
+      "timeline_index": 123,
+      "nudge": "It's quiet. The wounded need tending.",
+      "explicit": "Help the doctor with the wounded, or say 'continue'."
+    },
+    {
+      "timeline_index": 124,
+      "nudge": "The doctor has taken his hat and pistols and is heading into the woods.",
+      "explicit": "Ask the doctor where he is going."
+    },
+    {
+      "timeline_index": 125,
+      "nudge": "You're restless. Nobody is watching the bread bag or the pistols.",
+      "explicit": "Take some biscuits and a brace of pistols while no one is looking."
+    },
+    {
+      "timeline_index": 126,
+      "nudge": "The stockade wall isn't high, and you have an idea.",
+      "explicit": "Slip out of the stockade and head for the east coast."
+    },
+    {
+      "timeline_index": 127,
+      "nudge": "There are people aboard the Hispaniola.",
+      "explicit": "Watch the ship from the shore."
+    },
+    {
+      "timeline_index": 128,
+      "nudge": "Ben Gunn mentioned a boat he had hidden near a white rock.",
+      "explicit": "Look for Ben Gunn's boat by the white rock."
+    },
+    {
+      "timeline_index": 129,
+      "nudge": "The ship is held by a single cable.",
+      "explicit": "Make a plan to cut the Hispaniola adrift tonight."
+    },
+    {
+      "timeline_index": 130,
+      "nudge": "It is dark, and the tide is with you.",
+      "explicit": "Paddle the little boat out to the ship."
+    },
+    {
+      "timeline_index": 131,
+      "nudge": "There are angry voices in the cabin.",
+      "explicit": "Listen to the men in the cabin."
+    },
+    {
+      "timeline_index": 132,
+      "nudge": "Your knife is sharp, and the cable is taut.",
+      "explicit": "Cut the anchor cable."
+    },
+    {
+      "timeline_index": 133,
+      "nudge": "There's a light at the cabin window.",
+      "explicit": "Look through the cabin window."
+    },
+    {
+      "timeline_index": 134,
+      "nudge": "You've drifted all night. It's morning.",
+      "explicit": "Look around to see where you are."
+    },
+    {
+      "timeline_index": 135,
+      "nudge": "The cliffs here look dangerous.",
+      "explicit": "Decide where to land, away from the cliffs."
+    },
+    {
+      "timeline_index": 136,
+      "nudge": "There's sand to the north.",
+      "explicit": "Paddle north along the coast."
+    },
+    {
+      "timeline_index": 137,
+      "nudge": "A ship is sailing strangely nearby.",
+      "explicit": "Look at the Hispaniola."
+    },
+    {
+      "timeline_index": 138,
+      "nudge": "Nobody seems to be steering her.",
+      "explicit": "Paddle towards the ship."
+    },
+    {
+      "timeline_index": 139,
+      "nudge": "She's swinging right over you.",
+      "explicit": "Jump for the ship."
+    },
+    {
+      "timeline_index": 140,
+      "nudge": "You've made it aboard, just.",
+      "explicit": "Pull yourself up on deck."
+    },
+    {
+      "timeline_index": 141,
+      "nudge": "There are two men on deck. Neither is moving much.",
+      "explicit": "Look at the two watchmen."
+    },
+    {
+      "timeline_index": 142,
+      "nudge": "One of them groans and asks for brandy.",
+      "explicit": "Help Israel Hands."
+    },
+    {
+      "timeline_index": 143,
+      "nudge": "You can't sail the ship alone.",
+      "explicit": "Make a bargain with Hands to help you sail."
+    },
+    {
+      "timeline_index": 144,
+      "nudge": "Time to get under way.",
+      "explicit": "Take the helm and set sail along the coast."
+    },
+    {
+      "timeline_index": 145,
+      "nudge": "Hands is watching you very carefully.",
+      "explicit": "Steer for the North Inlet, but watch Hands."
+    },
+    {
+      "timeline_index": 146,
+      "nudge": "Hands suddenly wants something from below.",
+      "explicit": "Fetch Hands his wine, but keep an eye on him."
+    },
+    {
+      "timeline_index": 147,
+      "nudge": "Why did he really want you below?",
+      "explicit": "Watch what Hands is doing."
+    },
+    {
+      "timeline_index": 148,
+      "nudge": "He is out of his place and coming closer.",
+      "explicit": "Get away from Hands."
+    },
+    {
+      "timeline_index": 149,
+      "nudge": "Up is the only way.",
+      "explicit": "Climb the shrouds."
+    },
+    {
+      "timeline_index": 150,
+      "nudge": "Hands is climbing after you, with a dirk in his teeth.",
+      "explicit": "Hold on, and ready your pistols."
+    },
+    {
+      "timeline_index": 151,
+      "nudge": "Your shoulder burns. Hands is gone from the shrouds.",
+      "explicit": "Look down at the water."
+    },
+    {
+      "timeline_index": 152,
+      "nudge": "You are alone on the ship with a dead man.",
+      "explicit": "Deal with O'Brien's body."
+    },
+    {
+      "timeline_index": 153,
+      "nudge": "The sails are flapping.",
+      "explicit": "Bring the sails down and make the ship safe."
+    },
+    {
+      "timeline_index": 154,
+      "nudge": "You head back for the stockade in the dark. Something is calling.",
+      "explicit": "Go back to the stockade."
+    },
+    {
+      "timeline_index": 155,
+      "nudge": "It's very dark in the log-house.",
+      "explicit": "Step inside the log-house."
+    },
+    {
+      "timeline_index": 156,
+      "nudge": "The torchlight shows you who is in the log-house now.",
+      "explicit": "Look around at who is here."
+    },
+    {
+      "timeline_index": 157,
+      "nudge": "Silver wants a word.",
+      "explicit": "Listen to Silver's offer."
+    },
+    {
+      "timeline_index": 158,
+      "nudge": "You have a choice to make, and something to tell them.",
+      "explicit": "Tell the pirates what you've done to them."
+    },
+    {
+      "timeline_index": 159,
+      "nudge": "The pirates are angry with Silver.",
+      "explicit": "Watch the pirates argue."
+    },
+    {
+      "timeline_index": 160,
+      "nudge": "Silver lowers his voice to you.",
+      "explicit": "Talk quietly with Silver."
+    },
+    {
+      "timeline_index": 161,
+      "nudge": "The pirates come back from their council.",
+      "explicit": "Watch the pirates confront Silver."
+    },
+    {
+      "timeline_index": 162,
+      "nudge": "Silver has a card up his sleeve.",
+      "explicit": "See what Silver shows them."
+    },
+    {
+      "timeline_index": 163,
+      "nudge": "The pirates still don't trust Silver.",
+      "explicit": "Watch Silver deal with them."
+    },
+    {
+      "timeline_index": 164,
+      "nudge": "Silver has a warning for George Merry.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 165,
+      "nudge": "A voice calls from the edge of the wood in the morning.",
+      "explicit": "Look out to see who has come."
+    },
+    {
+      "timeline_index": 166,
+      "nudge": "The doctor wants to speak with you.",
+      "explicit": "Go and talk with the doctor."
+    },
+    {
+      "timeline_index": 167,
+      "nudge": "The doctor doesn't know about the ship.",
+      "explicit": "Tell the doctor where the Hispaniola is."
+    },
+    {
+      "timeline_index": 168,
+      "nudge": "Silver has something to say to the doctor.",
+      "explicit": "Listen to Silver and the doctor."
+    },
+    {
+      "timeline_index": 169,
+      "nudge": "Silver keeps you close.",
+      "explicit": "Talk with Silver."
+    },
+    {
+      "timeline_index": 170,
+      "nudge": "The pirates are eating breakfast.",
+      "explicit": "Sit by the fire and eat."
+    },
+    {
+      "timeline_index": 171,
+      "nudge": "Silver is speaking to his men.",
+      "explicit": "Listen to Silver's speech."
+    },
+    {
+      "timeline_index": 172,
+      "nudge": "They're setting out with picks and shovels.",
+      "explicit": "Go with the pirates."
+    },
+    {
+      "timeline_index": 173,
+      "nudge": "Someone at the front has stopped and shouted.",
+      "explicit": "Go and see what they've found."
+    },
+    {
+      "timeline_index": 174,
+      "nudge": "The pirates are tired from the climb.",
+      "explicit": "Rest with the pirates."
+    },
+    {
+      "timeline_index": 175,
+      "nudge": "There is singing in the trees.",
+      "explicit": "Listen."
+    },
+    {
+      "timeline_index": 176,
+      "nudge": "The voice calls out a name.",
+      "explicit": "Watch how the pirates react."
+    },
+    {
+      "timeline_index": 177,
+      "nudge": "Silver is urging them on.",
+      "explicit": "Follow Silver."
+    },
+    {
+      "timeline_index": 178,
+      "nudge": "They're running ahead.",
+      "explicit": "Go and see what's at the top."
+    },
+    {
+      "timeline_index": 179,
+      "nudge": "Silver presses something into your hand.",
+      "explicit": "Take what Silver gives you and stay by him."
+    },
+    {
+      "timeline_index": 180,
+      "nudge": "The pirates are scrabbling in the pit.",
+      "explicit": "Stay ready by Silver's side."
+    },
+    {
+      "timeline_index": 181,
+      "nudge": "Shots from the thicket!",
+      "explicit": "Take cover."
+    },
+    {
+      "timeline_index": 182,
+      "nudge": "One pirate is still struggling.",
+      "explicit": "Watch Silver."
+    },
+    {
+      "timeline_index": 183,
+      "nudge": "Your friends come out of the trees.",
+      "explicit": "Follow your friends to the boats."
+    },
+    {
+      "timeline_index": 184,
+      "nudge": "The doctor and Silver are speaking at the cave.",
+      "explicit": "Listen to Silver and the doctor."
+    },
+    {
+      "timeline_index": 185,
+      "nudge": "There's a lot of gold to carry.",
+      "explicit": "Help carry the treasure."
+    },
+    {
+      "timeline_index": 186,
+      "nudge": "Someone is on the hill.",
+      "explicit": "Go up the hill with the doctor."
+    },
+    {
+      "timeline_index": 187,
+      "nudge": "There are cries in the distance.",
+      "explicit": "Listen to the cries."
+    },
+    {
+      "timeline_index": 188,
+      "nudge": "Silver has an opinion.",
+      "explicit": "Listen to Silver's warning."
+    },
+    {
+      "timeline_index": 189,
+      "nudge": "It's time to go home.",
+      "explicit": "Help load the ship and say farewell to the island."
+    },
+    {
+      "timeline_index": 190,
+      "nudge": "A last shot rings out from the shore.",
+      "explicit": "Say 'continue'."
+    },
+    {
+      "timeline_index": 191,
+      "nudge": "Ben Gunn looks guilty about something.",
+      "explicit": "Ask Ben Gunn what he did."
     }
   ]
 }
